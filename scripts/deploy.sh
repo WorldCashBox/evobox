@@ -8,6 +8,9 @@ export NVM_DIR="/root/.nvm"
 
 cd "$APP_DIR"
 
+echo "==> Ensure SSH git remote"
+git remote set-url origin git@github.com:WorldCashBox/evobox.git
+
 echo "==> Fetch latest main"
 export GIT_SSH_COMMAND='ssh -i /root/.ssh/evobox_deploy -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes'
 git fetch origin main
