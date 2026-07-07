@@ -29,7 +29,14 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
+.env.production
+docker.env
 .env*.local
+
+# ssh credentials (local)
+.ssh/credentials.local.txt
+_*.py
 
 # vercel
 .vercel

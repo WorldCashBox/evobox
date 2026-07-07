@@ -10,6 +10,7 @@
     "lint": "next lint",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\" \"*.{json,mjs,md}\"",
     "import:products": "node scripts/import-evotor-products.mjs",
+    "download:images": "node scripts/download-product-images.mjs",
     "hero:cutout": "node scripts/knockout-hero-white.mjs"
   },
   "dependencies": {
