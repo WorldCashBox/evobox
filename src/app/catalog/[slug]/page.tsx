@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatProductPrice, getProductBySlug, products } from "@/data/products";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, baseUrl } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { ProductLeadSection } from "@/components/catalog/ProductLeadSection";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/ui/LeadForm";
+import { productJsonLd } from "@/lib/schema";
 
 type PageProps = { params: { slug: string } };
 
@@ -21,6 +23,7 @@ export function generateMetadata({ params }: PageProps) {
     title: `${product.name} — купить у партнёра EVOBOX`,
     description: product.shortDescription,
     path: `/catalog/${product.slug}`,
+    image: `${baseUrl.replace(/\/$/, "")}${product.image}`,
   });
 }
 
@@ -32,6 +35,7 @@ export default function ProductPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd data={productJsonLd(product)} />
       <section className="border-b border-slate-200 bg-slate-50 py-10">
         <Container>
           <nav className="text-sm text-slate-500">

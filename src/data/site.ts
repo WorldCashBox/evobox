@@ -16,6 +16,18 @@ export const siteConfig = {
   workingHours: "Пн–Пт: 9:00–18:00 (время уточняйте по телефону)",
   companyDescription:
     "EVOBOX — официальный партнёр по решениям Эвотор: подбор смарт-терминалов и POS-систем, подключение, регистрация ККТ, обучение и техподдержка.",
+  legal: {
+    name: 'ООО "ВОРЛДКЭШБОКС"',
+    brand: "WorldCashBox",
+    inn: "2543082240",
+    kpp: "253601001",
+    ogrn: "1152543020629",
+    city: "Владивосток",
+    region: "Приморский край",
+    postalCode: "690014",
+    streetAddress: "ул. Толстого, д. 32А, офис 308",
+  },
+  parentSite: "https://worldcashbox.ru",
   social: {
     vk: "",
     telegram: "",
@@ -33,6 +45,7 @@ export const siteConfig = {
       "партнёр Эвотор",
       "смарт-терминал Эвотор",
     ],
+    ogImage: "/images/hero-terminal-photoroom.png",
   },
 } as const;
 

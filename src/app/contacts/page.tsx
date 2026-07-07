@@ -1,4 +1,4 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
@@ -68,6 +68,52 @@ export default function ContactsPage() {
                   </div>
                 </li>
               </ul>
+              <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="flex gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                    <Building2 className="size-5" aria-hidden />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-900">Юридическое лицо</h3>
+                    <p className="mt-2 text-sm text-slate-600">
+                      Бренд <strong>EVOBOX</strong> — направление {siteConfig.legal.brand} (
+                      <a
+                        href={siteConfig.parentSite}
+                        className="text-[var(--brand-accent)] hover:underline"
+                        rel="noopener noreferrer"
+                      >
+                        worldcashbox.ru
+                      </a>
+                      ).
+                    </p>
+                    <dl className="mt-4 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+                      <div>
+                        <dt className="text-slate-500">Наименование</dt>
+                        <dd className="font-medium">{siteConfig.legal.name}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-slate-500">ИНН</dt>
+                        <dd className="font-medium">{siteConfig.legal.inn}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-slate-500">КПП</dt>
+                        <dd className="font-medium">{siteConfig.legal.kpp}</dd>
+                      </div>
+                      <div>
+                        <dt className="text-slate-500">ОГРН</dt>
+                        <dd className="font-medium">{siteConfig.legal.ogrn}</dd>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <dt className="text-slate-500">Юридический адрес</dt>
+                        <dd className="font-medium">
+                          {siteConfig.legal.postalCode}, {siteConfig.legal.region}, г. {siteConfig.legal.city},{" "}
+                          {siteConfig.legal.streetAddress}
+                        </dd>
+                      </div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
               <div className="mt-10">
                 <YandexMapEmbed title="Офис EVOBOX на карте" />
               </div>

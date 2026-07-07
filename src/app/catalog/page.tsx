@@ -31,9 +31,6 @@ export default function CatalogPage({ searchParams }: PageProps) {
           <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Каталог Эвотор</h1>
           <p className="mt-4 max-w-2xl text-slate-600">
             Модельный ряд и ориентиры по ценам «от» — для быстрого выбора. Точные условия и комплектацию согласуем с вами.
-            Контент каталога можно обновить в{" "}
-            <code className="rounded bg-slate-100 px-1 text-sm">src/data/products.imported.json</code>{" "}
-            (для разработчиков).
           </p>
           <div className="mt-8 flex flex-wrap gap-2">
             <FilterPill href="/catalog" active={!active}>
