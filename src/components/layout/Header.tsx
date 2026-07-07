@@ -100,7 +100,7 @@ export function Header() {
             </Button>
             <button
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-700"
+              className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700"
               aria-expanded={open}
               aria-label={open ? "Закрыть меню" : "Открыть меню"}
               onClick={() => setOpen((o) => !o)}

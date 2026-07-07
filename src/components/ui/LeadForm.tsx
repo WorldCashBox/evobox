@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, type FieldErrors } from "react-hook-form";
 import { z } from "zod";
 import type { LeadFormType } from "@/types/lead";
 import { getPartnerServiceBySlug } from "@/data/partner-services-data";
@@ -44,6 +44,45 @@ const formSchema = z
   });
 
 export type LeadFormValues = z.infer<typeof formSchema>;
+
+const defaultFieldOrder: (keyof LeadFormValues)[] = [
+  "name",
+  "city",
+  "phone",
+  "email",
+  "comment",
+  "consent",
+];
+
+function fieldElementId(field: keyof LeadFormValues, compact: boolean): string {
+  if (compact) {
+    const compactIds: Partial<Record<keyof LeadFormValues, string>> = {
+      name: "lead-modal-name",
+      city: "lead-modal-city",
+      phone: "lead-modal-phone",
+      consent: "lead-modal-consent",
+    };
+    return compactIds[field] ?? field;
+  }
+
+  const defaultIds: Partial<Record<keyof LeadFormValues, string>> = {
+    name: "lead-name",
+    city: "lead-city",
+    phone: "lead-phone",
+    email: "lead-email",
+    comment: "lead-comment",
+    consent: "lead-consent",
+  };
+  return defaultIds[field] ?? field;
+}
+
+function focusFirstError(errors: FieldErrors<LeadFormValues>, compact: boolean) {
+  for (const field of defaultFieldOrder) {
+    if (!errors[field]) continue;
+    document.getElementById(fieldElementId(field, compact))?.focus();
+    break;
+  }
+}
 
 type LeadFormProps = {
   formType: LeadFormType;
@@ -197,6 +236,8 @@ function LeadFormInner({
   if (status === "success" && !redirectToThanks) {
     return (
       <div
+        role="status"
+        aria-live="polite"
         className={cn(
           "rounded-2xl border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] text-center shadow-sm",
           compact ? "p-4" : "p-8",
@@ -227,7 +268,7 @@ function LeadFormInner({
         <Button
           type="button"
           variant="secondary"
-          className={compact ? "mt-4 h-9 text-sm" : "mt-6"}
+          className={compact ? "mt-4 min-h-11 text-sm" : "mt-6"}
           onClick={() => {
             setStatus("idle");
             setSubmittedServiceTitle(null);
@@ -240,14 +281,14 @@ function LeadFormInner({
     );
   }
 
-  const inputSm = compact ? "h-9 text-sm" : "";
+  const inputSm = compact ? "min-h-11 text-sm" : "";
   const labelSm = compact ? "text-xs" : "";
 
   return (
     <div className={cn("rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8", className)}>
       {title ? <h3 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h3> : null}
       {!compact && selectedService ? (
-        <p className="mt-3 border-l-[3px] border-[var(--evo-orange)] pl-3 text-sm leading-snug text-slate-700">
+        <p className="mt-3 rounded-lg bg-[var(--brand-accent-soft)] px-3 py-2 text-sm leading-snug text-slate-700">
           <span className="font-semibold text-slate-900">Услуга:</span> {selectedService.title}
         </p>
       ) : null}
@@ -261,7 +302,7 @@ function LeadFormInner({
 
       <form
         className={cn("relative", compact ? "mt-0 space-y-2.5" : "mt-6 space-y-4")}
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={form.handleSubmit(onSubmit, (errors) => focusFirstError(errors, compact))}
         noValidate
       >
         <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden>
@@ -283,6 +324,7 @@ function LeadFormInner({
             <Input
               id={compact ? "lead-modal-name" : "lead-name"}
               className={inputSm}
+              autoComplete="name"
               placeholder="Имя"
               {...form.register("name")}
             />
@@ -300,6 +342,7 @@ function LeadFormInner({
             <Input
               id={compact ? "lead-modal-city" : "lead-city"}
               className={inputSm}
+              autoComplete="address-level2"
               placeholder="Город"
               {...form.register("city")}
             />
@@ -345,7 +388,7 @@ function LeadFormInner({
           <>
             <div className="space-y-2">
               <Label htmlFor="lead-email">Email</Label>
-              <Input id="lead-email" type="email" placeholder="Необязательно" {...form.register("email")} />
+              <Input id="lead-email" type="email" autoComplete="email" spellCheck={false} placeholder="Необязательно" {...form.register("email")} />
               {form.formState.errors.email && (
                 <p className="text-sm text-red-600">{form.formState.errors.email.message}</p>
               )}
@@ -369,7 +412,7 @@ function LeadFormInner({
             htmlFor={compact ? "lead-modal-consent" : "lead-consent"}
             className={cn(
               "cursor-pointer font-normal text-slate-600",
-              compact ? "text-[11px] leading-snug" : "leading-snug",
+              compact ? "text-xs leading-snug" : "leading-snug",
             )}
           >
             Согласен на обработку ПДн по{" "}
@@ -403,7 +446,7 @@ function LeadFormInner({
 
         <Button
           type="submit"
-          className={cn("w-full", !compact && "sm:w-auto", compact && "h-9 text-sm")}
+          className={cn("w-full", !compact && "sm:w-auto", compact && "min-h-11 text-sm")}
           disabled={status === "loading" || !form.watch("consent")}
         >
           {status === "loading" ? "Отправка…" : submitLabel}

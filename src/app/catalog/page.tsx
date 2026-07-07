@@ -54,6 +54,11 @@ export default function CatalogPage({ searchParams }: PageProps) {
           {filteredCurrent.length === 0 && (
             <p className="text-center text-slate-600">В этой категории нет актуальных моделей.</p>
           )}
+          {filteredCurrent.length > 0 && (
+            <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
+              Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
+            </p>
+          )}
         </Container>
       </section>
       {archived.length > 0 && (
@@ -95,7 +100,7 @@ function FilterPill({
     <Link
       href={href}
       className={cn(
-        "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+        "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors min-h-11 inline-flex items-center",
         active
           ? "border-[var(--brand-accent)] bg-[var(--brand-accent)] text-white"
           : "border-slate-200 bg-white text-slate-700 hover:border-[var(--brand-accent)]/50",

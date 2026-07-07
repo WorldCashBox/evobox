@@ -10,7 +10,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={cn("py-16 sm:py-24", className)}>
+    <section id={id} className={cn("py-16 sm:py-24", id && "scroll-mt-24", className)}>
       {children}
     </section>
   );

@@ -30,6 +30,18 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-light-refract,
+  .hero-light-refract-rim,
+  .animate-pulse {
+    animation: none;
+  }
+}
+
 body {
   color: var(--foreground);
   background: var(--background);

@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id={homeAnchors.hero}
-      className="relative min-h-[min(92vh,920px)] overflow-hidden bg-[var(--brand-dark)] pb-20 pt-14 sm:pb-28 sm:pt-20"
+      className="relative scroll-mt-24 min-h-[min(92vh,920px)] overflow-hidden bg-[var(--brand-dark)] pb-20 pt-14 sm:pb-28 sm:pt-20"
     >
       {/* Декоративный фон без фото — чтобы не перекрывать терминал */}
       <div

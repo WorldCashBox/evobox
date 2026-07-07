@@ -10,6 +10,9 @@ type ProductCardProps = {
   product: Product;
 };
 
+const cardLinkClass =
+  "font-medium text-slate-600 underline-offset-2 transition-colors hover:text-[var(--brand-accent)]";
+
 export function ProductCard({ product }: ProductCardProps) {
   const priceLabel = formatProductPrice(product);
   const isDiscontinued = product.status === "discontinued";
@@ -37,35 +40,35 @@ export function ProductCard({ product }: ProductCardProps) {
         {product.statusNote && (
           <p className="mt-2 text-xs text-amber-800">{product.statusNote}</p>
         )}
-        <p className="mt-3 text-xs text-slate-400">
-          Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
-        </p>
-        <div className="mt-5 flex w-full flex-col gap-2">
-          <Button asChild variant="secondary" size="sm" className="w-full">
-            <Link href={`/catalog/${product.slug}`} className="w-full">
-              Подробнее
-            </Link>
-          </Button>
-          {!isDiscontinued && (
+        <div className="mt-5 flex w-full flex-col gap-3">
+          {!isDiscontinued ? (
             <>
-              <Button asChild size="sm" className="w-full">
-                <Link href={`/catalog/${product.slug}#zayavka`} className="w-full">
-                  Оставить заявку
-                </Link>
+              <Button asChild className="w-full">
+                <Link href={`/catalog/${product.slug}#lead-form`}>Оставить заявку</Link>
               </Button>
-              <Button asChild variant="outline" size="sm" className="w-full">
-                <Link href={`/?intent=consultation#${homeAnchors.leadForm}`} className="w-full">
+              <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
+                <Link href={`/catalog/${product.slug}`} className={cardLinkClass}>
+                  Подробнее
+                </Link>
+                <span className="text-slate-300" aria-hidden>
+                  ·
+                </span>
+                <Link href={`/?intent=consultation#${homeAnchors.leadForm}`} className={cardLinkClass}>
                   Консультация
                 </Link>
-              </Button>
+              </div>
             </>
-          )}
-          {isDiscontinued && (
-            <Button asChild size="sm" className="w-full">
-              <Link href="/catalog/evotor-7-3" className="w-full">
-                Смотреть Эвотор 7.3
-              </Link>
-            </Button>
+          ) : (
+            <>
+              <Button asChild className="w-full">
+                <Link href="/catalog/evotor-7-3">Смотреть Эвотор 7.3</Link>
+              </Button>
+              <div className="text-center">
+                <Link href={`/catalog/${product.slug}`} className={cardLinkClass}>
+                  Подробнее об архивной модели
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </div>

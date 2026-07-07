@@ -29,6 +29,9 @@ export function EquipmentSection() {
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
+        <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
+          Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
+        </p>
       </Container>
     </Section>
   );
