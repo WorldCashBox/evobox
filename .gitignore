@@ -36,6 +36,7 @@ docker.env
 
 # ssh credentials (local)
 .ssh/credentials.local.txt
+.deploy-keys/
 _*.py
 
 # vercel
