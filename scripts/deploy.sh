@@ -19,6 +19,22 @@ git reset --hard origin/main
 echo "==> Install dependencies"
 npm ci
 
+echo "==> Ensure analytics env for Next.js build"
+ENV_FILE=".env.production"
+touch "$ENV_FILE"
+set_env() {
+  local key="$1"
+  local val="$2"
+  if grep -q "^${key}=" "$ENV_FILE" 2>/dev/null; then
+    sed -i "s|^${key}=.*|${key}=${val}|" "$ENV_FILE"
+  else
+    echo "${key}=${val}" >> "$ENV_FILE"
+  fi
+}
+set_env NEXT_PUBLIC_SITE_URL "https://evoboxvl.ru"
+set_env NEXT_PUBLIC_YANDEX_METRIKA_ID "110560113"
+set_env YANDEX_WEBMASTER_VERIFICATION "3697b590ffb8ed6b"
+
 echo "==> Build (SKIP_STANDALONE for small VPS)"
 SKIP_STANDALONE=1 npm run build
 
