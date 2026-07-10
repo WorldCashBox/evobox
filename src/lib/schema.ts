@@ -1,6 +1,7 @@
+import type { Article } from "@/types/article";
 import type { Product } from "@/types/product";
 import { siteConfig } from "@/data/site";
-import { baseUrl } from "@/lib/seo";
+import { articleOgImageUrl, baseUrl } from "@/lib/seo";
 
 function abs(path: string): string {
   return `${baseUrl.replace(/\/$/, "")}${path.startsWith("/") ? path : `/${path}`}`;
@@ -46,6 +47,75 @@ export function organizationJsonLd() {
       ],
     },
     sameAs: [siteConfig.parentSite],
+  };
+}
+
+export function articlePageJsonLd(article: Article) {
+  const url = abs(`/blog/${article.slug}`);
+  const image = articleOgImageUrl(article.slug);
+
+  const graph: Record<string, unknown>[] = [
+    {
+      "@type": "Article",
+      headline: article.title,
+      description: article.description,
+      datePublished: article.publishedAt,
+      dateModified: article.updatedAt,
+      url,
+      image,
+      author: {
+        "@type": "Organization",
+        name: siteConfig.siteName,
+      },
+      publisher: {
+        "@type": "Organization",
+        name: siteConfig.siteName,
+        url: baseUrl,
+      },
+      keywords: article.keywords.join(", "),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Главная",
+          item: baseUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Полезные материалы",
+          item: abs("/blog"),
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: article.title,
+          item: url,
+        },
+      ],
+    },
+  ];
+
+  if (article.faq.length > 0) {
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: article.faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    });
+  }
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": graph,
   };
 }
 

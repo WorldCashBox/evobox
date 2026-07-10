@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/button";
 import { Container } from "./Container";
 
-/** Якоря на главной (пункт «Контакты» только в mainNav → /contacts, без дубля) */
+/** Якоря главной — только в мобильном меню на главной странице */
 const anchorItems = [
   { href: `/#${homeAnchors.equipment}`, label: "Оборудование" },
   { href: `/#${homeAnchors.audience}`, label: "Ниши" },
@@ -34,20 +34,24 @@ export function Header() {
     setOpen(false);
   }
 
+  function closeMenu() {
+    setOpen(false);
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <Container className="grid min-h-14 grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 py-2 sm:min-h-16 sm:gap-x-4 sm:py-2.5 lg:min-h-[4.25rem] lg:grid-cols-[auto_minmax(0,1fr)_auto]">
+      <Container className="flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-2 font-bold tracking-tight"
-          onClick={() => setOpen(false)}
+          className="flex shrink-0 items-center gap-1.5 font-bold tracking-tight"
+          onClick={closeMenu}
         >
-          <span className="rounded-lg bg-[var(--evo-orange)] px-2 py-1 text-sm text-white">ЭВО</span>
-          <span className="rounded-lg bg-[var(--evo-green)] px-2 py-1 text-sm text-white">BOX</span>
+          <span className="rounded-md bg-[var(--evo-orange)] px-2 py-0.5 text-sm text-white">ЭВО</span>
+          <span className="rounded-md bg-[var(--evo-green)] px-2 py-0.5 text-sm text-white">BOX</span>
         </Link>
 
         <nav
-          className="hidden min-w-0 items-center justify-center gap-x-3 overflow-x-auto whitespace-nowrap [-ms-overflow-style:none] [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex"
           aria-label="Основное меню"
         >
           {mainNav.map((item) => (
@@ -55,95 +59,101 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "shrink-0 text-sm font-medium transition-colors hover:text-[var(--brand-accent)]",
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-slate-50 hover:text-[var(--brand-accent)]",
                 pathname === item.href ? "text-[var(--brand-accent)]" : "text-slate-600",
               )}
             >
               {item.label}
             </Link>
           ))}
-          {anchorItems.map((item) => (
-            <Link
-              key={item.href}
-              href={isHome ? item.href.replace("/", "") : item.href}
-              className="shrink-0 text-sm font-medium text-slate-600 transition-colors hover:text-[var(--brand-accent)]"
-            >
-              {item.label}
-            </Link>
-          ))}
         </nav>
 
-        <div className="col-start-3 row-start-1 flex shrink-0 items-center justify-end gap-2 lg:gap-3">
-          <div className="hidden items-center gap-3 lg:flex">
-            <div className="hidden flex-col items-end text-right leading-tight xl:flex">
-              <a
-                href={formatPhoneHref(siteConfig.phone)}
-                className="whitespace-nowrap text-xl font-bold tracking-tight text-[var(--brand-accent)] hover:text-[var(--brand-accent-hover)]"
-              >
-                {siteConfig.phone}
-              </a>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="mt-1 max-w-[14rem] truncate text-xs text-slate-600 hover:text-[var(--brand-accent)]"
-                title={siteConfig.email}
-              >
-                {siteConfig.email}
-              </a>
-            </div>
-            <Button type="button" size="sm" className="shrink-0" onClick={() => openLeadModal()}>
-              Оставить заявку
-            </Button>
-          </div>
-          <div className="flex items-center gap-2 lg:hidden">
-            <Button type="button" size="sm" className="px-3" onClick={() => openLeadModal()}>
-              Заявка
-            </Button>
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700"
-              aria-expanded={open}
-              aria-label={open ? "Закрыть меню" : "Открыть меню"}
-              onClick={() => setOpen((o) => !o)}
-            >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </div>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a
+            href={formatPhoneHref(siteConfig.phone)}
+            className="hidden items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-semibold text-[var(--brand-accent)] transition-colors hover:bg-orange-50 hover:text-[var(--brand-accent-hover)] md:inline-flex"
+            title={siteConfig.phone}
+          >
+            <Phone className="size-4 shrink-0" aria-hidden />
+            <span className="hidden xl:inline">{siteConfig.phone}</span>
+            <span className="xl:hidden">Позвонить</span>
+          </a>
+
+          <Button
+            type="button"
+            size="sm"
+            className="hidden shrink-0 sm:inline-flex"
+            onClick={() => openLeadModal()}
+          >
+            <span className="hidden lg:inline">Оставить заявку</span>
+            <span className="lg:hidden">Заявка</span>
+          </Button>
+
+          <button
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 lg:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
         </div>
       </Container>
 
       {open && (
-        <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
-          <nav className="flex flex-col gap-3" aria-label="Мобильное меню">
-            {mainNav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="text-base font-medium text-slate-800"
-                onClick={() => setOpen(false)}
+        <div id="mobile-nav" className="border-t border-slate-200 bg-white lg:hidden">
+          <Container className="py-4">
+            <nav className="flex flex-col gap-1" aria-label="Мобильное меню">
+              {mainNav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
+                    pathname === item.href
+                      ? "bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]"
+                      : "text-slate-800 hover:bg-slate-50",
+                  )}
+                  onClick={closeMenu}
+                >
+                  {item.label}
+                </Link>
+              ))}
+
+              {isHome && (
+                <>
+                  <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                    На главной
+                  </p>
+                  {anchorItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href.replace("/", "")}
+                      className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                      onClick={closeMenu}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </>
+              )}
+            </nav>
+
+            <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
+              <a
+                href={formatPhoneHref(siteConfig.phone)}
+                className="inline-flex items-center gap-2 px-3 py-2 text-base font-semibold text-[var(--brand-accent)]"
               >
-                {item.label}
-              </Link>
-            ))}
-            {anchorItems.map((item) => (
-              <Link
-                key={item.href}
-                href={isHome ? item.href.replace("/", "") : item.href}
-                className="text-base font-medium text-slate-800"
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-            <a
-              href={formatPhoneHref(siteConfig.phone)}
-              className="text-lg font-bold text-[var(--brand-accent)]"
-            >
-              {siteConfig.phone}
-            </a>
-            <a href={`mailto:${siteConfig.email}`} className="text-sm text-slate-600">
-              {siteConfig.email}
-            </a>
-          </nav>
+                <Phone className="size-4" aria-hidden />
+                {siteConfig.phone}
+              </a>
+              <Button type="button" className="w-full" onClick={() => openLeadModal()}>
+                Оставить заявку
+              </Button>
+            </div>
+          </Container>
         </div>
       )}
     </header>

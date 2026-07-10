@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { ClientShell } from "@/components/layout/ClientShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/data/site";
 import { baseUrl } from "@/lib/seo";
 import { organizationJsonLd } from "@/lib/schema";
 import "./globals.css";
+
+const yandexVerification = process.env.YANDEX_WEBMASTER_VERIFICATION?.trim();
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -46,6 +49,13 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
   alternates: { canonical: baseUrl },
+  ...(yandexVerification
+    ? {
+        verification: {
+          yandex: yandexVerification,
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({
@@ -59,6 +69,7 @@ export default function RootLayout({
         className={`${geistSans.variable} min-h-screen font-[family-name:var(--font-geist-sans),system-ui,sans-serif] antialiased`}
       >
         <JsonLd data={organizationJsonLd()} />
+        <YandexMetrika />
         <ClientShell>{children}</ClientShell>
       </body>
     </html>

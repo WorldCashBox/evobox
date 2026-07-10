@@ -24,7 +24,7 @@ SKIP_STANDALONE=1 npm run build
 
 echo "==> Restart PM2"
 if pm2 describe evobox >/dev/null 2>&1; then
-  pm2 restart evobox
+  pm2 restart ecosystem.config.js --update-env
 else
   pm2 start ecosystem.config.js
 fi

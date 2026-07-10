@@ -9,4 +9,9 @@ services:
       - docker.env
     environment:
       NODE_ENV: production
+    volumes:
+      - articles-data:/app/data/articles
     restart: unless-stopped
+
+volumes:
+  articles-data:

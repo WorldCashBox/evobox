@@ -8,28 +8,38 @@ function ogImageUrl(): string {
   return `${baseUrl.replace(/\/$/, "")}${path}`;
 }
 
+export function articleOgImageUrl(slug: string): string {
+  return `${baseUrl.replace(/\/$/, "")}/blog/${slug}/opengraph-image`;
+}
+
 export function buildMetadata(override: {
   title: string;
   description: string;
   path?: string;
   keywords?: string[];
   image?: string;
+  type?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
 }): Metadata {
   const url = `${baseUrl.replace(/\/$/, "")}${override.path || ""}`;
   const image = override.image ?? ogImageUrl();
+  const ogType = override.type ?? "website";
   return {
     title: override.title,
     description: override.description,
     keywords: override.keywords ?? [...siteConfig.seo.keywords],
     alternates: { canonical: url },
     openGraph: {
-      type: "website",
+      type: ogType,
       locale: "ru_RU",
       url,
       siteName: siteConfig.siteName,
       title: override.title,
       description: override.description,
-      images: [{ url: image, width: 1200, height: 630, alt: siteConfig.siteName }],
+      ...(override.publishedTime ? { publishedTime: override.publishedTime } : {}),
+      ...(override.modifiedTime ? { modifiedTime: override.modifiedTime } : {}),
+      images: [{ url: image, width: 1200, height: 630, alt: override.title }],
     },
     twitter: {
       card: "summary_large_image",

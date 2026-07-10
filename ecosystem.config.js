@@ -9,6 +9,9 @@ module.exports = {
       env: {
         NODE_ENV: "production",
         PORT: 3000,
+        NEXT_PUBLIC_SITE_URL: "https://evoboxvl.ru",
+        NEXT_PUBLIC_YANDEX_METRIKA_ID: "110560113",
+        YANDEX_WEBMASTER_VERIFICATION: "3697b590ffb8ed6b",
       },
       autorestart: true,
       max_restarts: 10,

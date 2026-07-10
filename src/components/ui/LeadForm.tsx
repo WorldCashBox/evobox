@@ -9,6 +9,7 @@ import { z } from "zod";
 import type { LeadFormType } from "@/types/lead";
 import { getPartnerServiceBySlug } from "@/data/partner-services-data";
 import { formatRuPhoneMask, isCompleteRuPhone } from "@/lib/utils/formatPhoneMask";
+import { trackLeadForm } from "@/lib/yandex-metrika";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
@@ -205,6 +206,13 @@ function LeadFormInner({
 
       setSubmittedServiceTitle(serviceTitle ?? null);
 
+      trackLeadForm({
+        form_type: payload.formType,
+        source_page: sourcePage,
+        service_topic: serviceTitle,
+        product_slug: productSlug,
+      });
+
       if (serviceFromQuery) {
         const p = new URLSearchParams(searchParams.toString());
         p.delete("service");
@@ -281,6 +289,19 @@ function LeadFormInner({
     );
   }
 
+  const formDescription = useMemo(() => {
+    if (selectedService) {
+      return "Оставьте контакты — перезвоним и согласуем сроки и формат работ.";
+    }
+    if (sourcePage.startsWith("/blog")) {
+      return "Ответим по теме материала и подскажем по кассам и настройке Эвотор.";
+    }
+    if (resolvedFormType === "consultation") {
+      return "Перезвоним и ответим на ваш вопрос.";
+    }
+    return "Перезвоним и уточним детали по оборудованию Эвотор.";
+  }, [selectedService, sourcePage, resolvedFormType]);
+
   const inputSm = compact ? "min-h-11 text-sm" : "";
   const labelSm = compact ? "text-xs" : "";
 
@@ -293,11 +314,7 @@ function LeadFormInner({
         </p>
       ) : null}
       {!compact ? (
-        <p className="mt-1 text-sm text-slate-600">
-          {selectedService
-            ? "Оставьте контакты — перезвоним и согласуем сроки и формат работ."
-            : "Перезвоним и уточним детали по оборудованию Эвотор."}
-        </p>
+        <p className="mt-1 text-sm text-slate-600">{formDescription}</p>
       ) : null}
 
       <form
