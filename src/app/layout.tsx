@@ -53,9 +53,14 @@ export const metadata: Metadata = {
     ? {
         verification: {
           yandex: yandexVerification,
+          google: "x758QRWXvTuQ23CFLSjjeCgkx1I6UI5BOr5NpgUhhgE",
         },
       }
-    : {}),
+    : {
+        verification: {
+          google: "x758QRWXvTuQ23CFLSjjeCgkx1I6UI5BOr5NpgUhhgE",
+        },
+      }),
 };
 
 export default function RootLayout({
