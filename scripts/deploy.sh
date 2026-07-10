@@ -16,6 +16,14 @@ export GIT_SSH_COMMAND='ssh -i /root/.ssh/evobox_deploy -o StrictHostKeyChecking
 git fetch origin main
 git reset --hard origin/main
 
+# Re-run deploy script if it changed during git pull (bash already loaded the old file).
+NEW_SCRIPT_SHA="$(sha256sum scripts/deploy.sh | awk '{print $1}')"
+if [ "${DEPLOY_SCRIPT_SHA:-}" != "$NEW_SCRIPT_SHA" ]; then
+  echo "==> Deploy script updated, re-running"
+  export DEPLOY_SCRIPT_SHA="$NEW_SCRIPT_SHA"
+  exec bash scripts/deploy.sh
+fi
+
 echo "==> Install dependencies"
 npm ci
 
