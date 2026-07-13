@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-200 bg-slate-50">
       <Container className="py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <div className="flex items-center gap-2 font-bold">
               <span className="rounded-lg bg-[var(--evo-orange)] px-2 py-0.5 text-xs text-white">ЭВО</span>
@@ -49,6 +49,29 @@ export function Footer() {
                 </a>
               </li>
               <li className="leading-snug">{siteConfig.address}</li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-slate-900">Экосистема</p>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <a
+                  href={siteConfig.ecosystemSites.main.url}
+                  className="text-slate-600 hover:text-[var(--brand-accent)]"
+                  rel="noopener noreferrer"
+                >
+                  {siteConfig.ecosystemSites.main.label}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.ecosystemSites.digital.url}
+                  className="text-slate-600 hover:text-[var(--brand-accent)]"
+                  rel="noopener noreferrer"
+                >
+                  {siteConfig.ecosystemSites.digital.label}
+                </a>
+              </li>
             </ul>
           </div>
           <div>

@@ -139,6 +139,26 @@ export function Header() {
                   ))}
                 </>
               )}
+
+              <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
+                Экосистема
+              </p>
+              <a
+                href={siteConfig.ecosystemSites.main.url}
+                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+              >
+                {siteConfig.ecosystemSites.main.label}
+              </a>
+              <a
+                href={siteConfig.ecosystemSites.digital.url}
+                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                rel="noopener noreferrer"
+                onClick={closeMenu}
+              >
+                {siteConfig.ecosystemSites.digital.label}
+              </a>
             </nav>
 
             <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">

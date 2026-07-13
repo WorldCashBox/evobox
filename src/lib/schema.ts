@@ -46,7 +46,10 @@ export function organizationJsonLd() {
         { "@type": "PropertyValue", name: "КПП", value: legal.kpp },
       ],
     },
-    sameAs: [siteConfig.parentSite],
+    sameAs: [
+      siteConfig.parentSite,
+      siteConfig.ecosystemSites.digital.url.replace(/\/$/, ""),
+    ],
   };
 }
 

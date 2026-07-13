@@ -28,6 +28,10 @@ export const siteConfig = {
     streetAddress: "ул. Толстого, д. 32А, офис 308",
   },
   parentSite: "https://worldcashbox.ru",
+  ecosystemSites: {
+    main: { label: "Кассы и оборудование", url: "https://worldcashbox.ru/" },
+    digital: { label: "Разработка и CRM", url: "https://digital.worldcashbox.ru/" },
+  },
   social: {
     vk: "",
     telegram: "",
