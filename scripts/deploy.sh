@@ -46,6 +46,7 @@ set_env() {
 set_env NEXT_PUBLIC_SITE_URL "https://evoboxvl.ru"
 set_env NEXT_PUBLIC_YANDEX_METRIKA_ID "110560113"
 set_env YANDEX_WEBMASTER_VERIFICATION "3697b590ffb8ed6b"
+set_env NEXT_PUBLIC_GA_MEASUREMENT_ID "G-M4Z2M91TCD"
 
 echo "==> Build (SKIP_STANDALONE for small VPS)"
 SKIP_STANDALONE=1 npm run build

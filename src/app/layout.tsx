@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
+import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ClientShell } from "@/components/layout/ClientShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/data/site";
@@ -75,6 +76,7 @@ export default function RootLayout({
       >
         <JsonLd data={organizationJsonLd()} />
         <YandexMetrika />
+        <GoogleAnalytics />
         <ClientShell>{children}</ClientShell>
       </body>
     </html>
