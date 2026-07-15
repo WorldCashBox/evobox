@@ -19,6 +19,10 @@
 # product import scratch (npm run import:products)
 /src/data/import-debug.json
 
+# Content Hub publishes articles at runtime (Hub = source of truth)
+/data/articles/*
+!/data/articles/.gitkeep
+
 # misc
 .DS_Store
 *.pem

@@ -14,7 +14,20 @@ git remote set-url origin git@github.com:WorldCashBox/evobox.git
 echo "==> Fetch latest main"
 export GIT_SSH_COMMAND='ssh -i /root/.ssh/evobox_deploy -o StrictHostKeyChecking=accept-new -o IdentitiesOnly=yes'
 git fetch origin main
+
+ARTICLES_DIR="$APP_DIR/data/articles"
+BACKUP_DIR="$APP_DIR/backups/articles-$(date +%Y%m%d_%H%M%S)"
+if [[ -d "$ARTICLES_DIR" ]]; then
+  mkdir -p "$(dirname "$BACKUP_DIR")"
+  cp -a "$ARTICLES_DIR" "$BACKUP_DIR"
+fi
+
 git reset --hard origin/main
+
+mkdir -p "$ARTICLES_DIR"
+if [[ -d "$BACKUP_DIR" ]]; then
+  cp -a "$BACKUP_DIR/." "$ARTICLES_DIR/"
+fi
 
 # Re-run deploy script if it changed during git pull (bash already loaded the old file).
 NEW_SCRIPT_SHA="$(sha256sum scripts/deploy.sh | awk '{print $1}')"
