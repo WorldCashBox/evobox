@@ -73,7 +73,14 @@ def main() -> int:
         print("Using existing CONTENT_HUB_API_KEY from server")
 
     run(client, f"mkdir -p {ARTICLES_DIR}")
-    run(client, f"cd {APP_DIR} && pm2 restart evobox --update-env && pm2 save")
+    pm2_cmd = (
+        f"export NVM_DIR=/root/.nvm && "
+        f"[ -s \"$NVM_DIR/nvm.sh\" ] && . \"$NVM_DIR/nvm.sh\"; "
+        f"cd {APP_DIR} && pm2 restart evobox --update-env && pm2 save"
+    )
+    code, _ = run(client, pm2_cmd)
+    if code != 0:
+        print("WARN: pm2 restart failed (site may still be running)", file=sys.stderr)
 
     code, health = run(client, "curl -sf http://127.0.0.1:3000/api/health || curl -sf https://evoboxvl.ru/api/health")
     if code != 0:
