@@ -1,4 +1,4 @@
-# EVOBOX — корпоративный сайт
+﻿# EVOBOX — корпоративный сайт
 
 Production-ready лендинг и многостраничный сайт для **EVOBOX** (evobox.ru): официальные данные по кассам **Эвотор** (каталог, цены «от», ссылки на evotor.ru), блоки услуг партнёра на главной и заявки с отправкой на email. Архитектура рассчитана на последующее подключение CRM SBIS.
 
@@ -94,6 +94,8 @@ npm run import:products
 **Cron:** GitHub Actions `.github/workflows/import-evotor-products.yml` — пн/чт **08:00 Владивосток**; при изменениях коммит в `main` → autodeploy.
 
 **Новости:** ingest с `evotor.ru/news/` → Content Hub drafts (адаптация, не копипаст) — cron в репо Content Hub (`ingest-evotor-news.yml`, ежедневно **09:00 Владивосток**).
+
+Что можно править руками, а что лучше не трогать: [docs/CONTENT_PIPELINE.md](docs/CONTENT_PIPELINE.md).
 ## Заявки и email
 
 - Обработка: `src/lib/lead/submitLead.ts` (валидация → email → SBIS-заглушка)
