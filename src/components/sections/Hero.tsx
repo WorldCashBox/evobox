@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { Sparkles } from "lucide-react";
 import { homeAnchors } from "@/data/navigation";
+import { BrandMark } from "@/components/layout/BrandMark";
 import { Container } from "@/components/layout/Container";
 import { HeroActions } from "@/components/sections/HeroActions";
 
@@ -10,60 +10,47 @@ export function Hero() {
   return (
     <section
       id={homeAnchors.hero}
-      className="relative scroll-mt-24 min-h-[min(92vh,920px)] overflow-hidden bg-[var(--brand-dark)] pb-20 pt-14 sm:pb-28 sm:pt-20"
+      className="relative scroll-mt-24 min-h-[min(90vh,880px)] overflow-hidden bg-[var(--ink)] pb-16 pt-12 text-white sm:pb-24 sm:pt-16"
     >
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-black via-[#1a1208] to-[#2d1800]"
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-gradient-to-t from-black via-black/55 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_85%_35%,rgba(255,102,0,0.16),transparent_55%)]"
-        aria-hidden
-      />
-      <div className="hero-light-refract" aria-hidden />
-      <div className="hero-light-refract-rim" aria-hidden />
+      <div className="hero-ambient" aria-hidden />
 
       <Container className="relative z-10">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-x-14">
-          <div className="text-center lg:text-left">
-            <p className="text-4xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
-              <span className="text-[var(--brand-accent)]">EVO</span>BOX
-            </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-orange-100 backdrop-blur-md">
-              <Sparkles className="size-3.5 text-[var(--brand-accent-bright)]" aria-hidden />
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <div className="text-center lg:col-span-6 lg:text-left">
+            <div className="hero-rise">
+              <BrandMark href={null} size="lg" className="text-white" />
+            </div>
+            <p className="hero-rise hero-rise-delay-1 mt-4 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
               Партнёр Эвотор · Владивосток
             </p>
-            <h1 className="mt-6 text-balance text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-              Кассы Эвотор с ценами как на официальном сайте
+            <h1 className="hero-rise hero-rise-delay-2 mt-6 font-display text-balance text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-[2.35rem] lg:leading-[1.15]">
+              Кассы Эвотор — цены как на официальном сайте
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-pretty text-base leading-relaxed text-white/90 sm:text-lg lg:mx-0">
-              Полный каталог, акции, рассрочка и запуск под ключ. Эва поможет подобрать модель за минуту.
+            <p className="hero-rise hero-rise-delay-2 mx-auto mt-5 max-w-md text-pretty text-base leading-relaxed text-white/75 sm:text-lg lg:mx-0">
+              Подбор, ФН, регистрация и поддержка. Эва поможет выбрать модель за минуту.
             </p>
             <HeroActions />
           </div>
 
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none lg:justify-self-end">
+          <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
             <div
-              className="pointer-events-none absolute inset-0 -z-10 scale-110 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(255,102,0,0.22),transparent_68%)] blur-2xl"
+              className="pointer-events-none absolute inset-8 -z-0 rounded-full bg-[radial-gradient(circle,rgba(255,102,0,0.25),transparent_65%)] blur-2xl"
               aria-hidden
             />
-            <div className="relative aspect-[555/352] w-full max-w-lg lg:ml-auto lg:max-w-xl">
+            <div className="hero-rise hero-rise-delay-2 relative aspect-[555/352] w-full">
               <Image
                 src={HERO_TERMINAL}
                 alt="Смарт-терминал Эвотор"
                 fill
-                className="object-contain object-center drop-shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
-                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-contain object-center drop-shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+                sizes="(max-width: 1024px) 100vw, 48vw"
                 priority
               />
             </div>
           </div>
         </div>
       </Container>
+      <div className="receipt-edge absolute inset-x-0 bottom-0" aria-hidden />
     </section>
   );
 }

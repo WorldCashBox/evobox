@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Onest, Unbounded } from "next/font/google";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ClientShell } from "@/components/layout/ClientShell";
@@ -11,10 +11,18 @@ import "./globals.css";
 
 const yandexVerification = process.env.YANDEX_WEBMASTER_VERIFICATION?.trim();
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const display = Unbounded({
+  subsets: ["cyrillic", "latin"],
+  variable: "--font-display",
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
+const body = Onest({
+  subsets: ["cyrillic", "latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -70,10 +78,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru">
-      <body
-        className={`${geistSans.variable} min-h-screen font-[family-name:var(--font-geist-sans),system-ui,sans-serif] antialiased`}
-      >
+    <html lang="ru" className={`${display.variable} ${body.variable}`}>
+      <body className="font-body min-h-screen antialiased">
         <JsonLd data={organizationJsonLd()} />
         <YandexMetrika />
         <GoogleAnalytics />

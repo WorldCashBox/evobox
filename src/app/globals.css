@@ -3,30 +3,50 @@
 @tailwind utilities;
 
 /*
- * Фирменный стиль ближе к Эвотор: оранжевый акцент (#ff6600), тёмные блоки, белый фон.
- * Зелёный оставлен для бейджа BOX / вторичных акцентов экосистемы.
+ * EVOBOX — retail hardware
+ * Ink floor, paper surfaces, Evotor signal orange.
+ * Text on paper uses --ink-accent (darker) for WCAG; buttons keep bright --signal.
  */
 :root {
-  --background: #f7f6f4;
-  --foreground: #1a1a1a;
+  --ink: #12100e;
+  --ink-soft: #2a2622;
+  --paper: #faf8f5;
+  --paper-muted: #efebe4;
+  --line: rgba(18, 16, 14, 0.1);
+  --signal: #ff6600;
+  --signal-hover: #e85c00;
+  --signal-bright: #ff8533;
+  --ink-accent: #b84700;
+  --ink-accent-soft: rgba(184, 71, 0, 0.12);
+  --mint: #0d8a4a;
+  --mint-dark: #0a6e3b;
+
+  /* Compat aliases used across the codebase */
+  --background: var(--paper);
+  --foreground: var(--ink);
   --surface: #ffffff;
-  --surface-muted: #f0eeeb;
-  --brand-dark: #0d0d0d;
-  --brand-dark-soft: #141414;
-  /* Оранжевый Эвотор */
-  --brand-accent: #ff6600;
-  --brand-accent-hover: #e65c00;
-  --brand-accent-bright: #ff8533;
-  --brand-accent-soft: rgba(255, 102, 0, 0.12);
-  /* Совместимость со старыми именами */
-  --brand-yellow: #ff6600;
-  --brand-yellow-bright: #ff8533;
+  --surface-muted: var(--paper-muted);
+  --brand-dark: var(--ink);
+  --brand-dark-soft: var(--ink-soft);
+  --brand-accent: var(--signal);
+  --brand-accent-hover: var(--signal-hover);
+  --brand-accent-bright: var(--signal-bright);
+  --brand-accent-soft: var(--ink-accent-soft);
+  --brand-yellow: var(--signal);
+  --brand-yellow-bright: var(--signal-bright);
   --brand-amber-glow: rgba(255, 102, 0, 0.35);
-  --evo-green: #00a651;
-  --evo-green-dark: #008c45;
-  --evo-orange: #ff6600;
-  --evo-orange-hover: #e65c00;
+  --evo-green: var(--mint);
+  --evo-green-dark: var(--mint-dark);
+  --evo-orange: var(--signal);
+  --evo-orange-hover: var(--signal-hover);
   --eva-glow: rgba(255, 102, 0, 0.28);
+
+  --z-header: 50;
+  --z-eva: 90;
+  --z-modal: 100;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
 }
 
 html {
@@ -38,10 +58,12 @@ html {
     scroll-behavior: auto;
   }
 
-  .hero-light-refract,
-  .hero-light-refract-rim,
-  .animate-pulse {
-    animation: none;
+  .hero-ambient,
+  .hero-rise,
+  .reveal-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -50,65 +72,89 @@ body {
   background: var(--background);
 }
 
-/* Мягкие блики в hero */
-.hero-light-refract {
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-body {
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Hero atmosphere — slow light sweep, not purple glow */
+.hero-ambient {
   position: absolute;
-  inset: -20%;
+  inset: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 70% 40%, rgba(255, 102, 0, 0.18), transparent 55%),
+    radial-gradient(ellipse 45% 40% at 15% 80%, rgba(255, 140, 60, 0.08), transparent 50%),
+    linear-gradient(165deg, #0a0908 0%, #1a140f 48%, #0d0b0a 100%);
+}
+
+.hero-ambient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: linear-gradient(
-      118deg,
-      transparent 0%,
-      rgba(255, 102, 0, 0.08) 38%,
-      rgba(255, 153, 102, 0.12) 49.5%,
-      rgba(255, 102, 0, 0.06) 61%,
-      transparent 100%
-    ),
-    linear-gradient(302deg, transparent 25%, rgba(255, 102, 0, 0.04) 48%, transparent 72%);
-  mix-blend-mode: screen;
-  animation: hero-refract-drift 16s ease-in-out infinite;
-}
-
-.hero-light-refract-rim {
-  position: absolute;
-  inset: -30% -10% 40% -10%;
-  pointer-events: none;
-  background: conic-gradient(
-    from 200deg at 50% 100%,
-    transparent 0deg,
-    rgba(255, 102, 0, 0.1) 55deg,
-    rgba(255, 140, 90, 0.14) 95deg,
-    rgba(255, 120, 60, 0.08) 140deg,
-    transparent 200deg
+    105deg,
+    transparent 40%,
+    rgba(255, 102, 0, 0.06) 50%,
+    transparent 60%
   );
-  filter: blur(48px);
-  opacity: 0.85;
-  mix-blend-mode: screen;
-  animation: hero-refract-rim 22s ease-in-out infinite alternate;
+  animation: hero-sweep 14s ease-in-out infinite;
 }
 
-@keyframes hero-refract-drift {
+@keyframes hero-sweep {
   0%,
   100% {
-    transform: translateX(-6%) skewX(-2deg) scale(1.05);
-    opacity: 0.75;
+    transform: translateX(-8%);
+    opacity: 0.5;
   }
   50% {
-    transform: translateX(7%) skewX(1deg) scale(1.08);
+    transform: translateX(10%);
     opacity: 1;
   }
 }
 
-@keyframes hero-refract-rim {
-  0% {
-    transform: rotate(-2deg) scale(1);
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
   }
-  100% {
-    transform: rotate(3deg) scale(1.06);
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
+}
+
+.hero-rise {
+  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-rise-delay-1 {
+  animation-delay: 0.1s;
+}
+.hero-rise-delay-2 {
+  animation-delay: 0.2s;
+}
+.hero-rise-delay-3 {
+  animation-delay: 0.32s;
+}
+
+/* Thin “receipt / cash drawer” edge */
+.receipt-edge {
+  height: 3px;
+  background: linear-gradient(90deg, var(--signal) 0%, var(--signal-bright) 40%, transparent 100%);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .text-ink-accent {
+    color: var(--ink-accent);
   }
 }

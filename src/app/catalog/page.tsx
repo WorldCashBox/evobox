@@ -88,20 +88,20 @@ export default function CatalogPage({ searchParams }: PageProps) {
             ))}
           </div>
           {current.length === 0 && (
-            <p className="text-center text-slate-600">Ничего не найдено. Смягчите фильтр или спросите Эву.</p>
+            <p className="text-center text-[var(--ink-soft)]">Ничего не найдено. Смягчите фильтр или спросите Эву.</p>
           )}
           {current.length > 0 && (
-            <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
+            <p className="mt-8 text-center text-xs leading-relaxed text-[var(--ink-soft)]/70">
               Цены «от» и комплектация — ориентир; итоговую стоимость уточнит менеджер EVOBOX.
             </p>
           )}
         </Container>
       </section>
       {archived.length > 0 && !query && !active && (
-        <section className="border-t border-slate-200 bg-amber-50/40 py-14">
+        <section className="border-t border-[var(--line)] bg-amber-50/50 py-14">
           <Container>
-            <h2 className="text-xl font-semibold text-slate-900">Архив и снятые с производства</h2>
-            <p className="mt-2 max-w-2xl text-sm text-slate-600">
+            <h2 className="font-display text-xl font-bold text-[var(--ink)]">Архив и снятые с производства</h2>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--ink-soft)]">
               Модели для справки. Для новых заказов рекомендуем актуальные позиции.
             </p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -112,10 +112,10 @@ export default function CatalogPage({ searchParams }: PageProps) {
           </Container>
         </section>
       )}
-      <section className="border-t border-slate-200 bg-slate-50 py-14">
+      <section className="border-t border-[var(--line)] bg-[var(--paper-muted)] py-14">
         <Container className="max-w-xl">
-          <h2 className="text-xl font-semibold text-slate-900">Не определились с моделью?</h2>
-          <p className="mt-2 text-sm text-slate-600">Опишите нишу — подберём терминал или POS-комплект Эвотор.</p>
+          <h2 className="font-display text-xl font-bold text-[var(--ink)]">Не определились с моделью?</h2>
+          <p className="mt-2 text-sm text-[var(--ink-soft)]">Опишите нишу — подберём терминал или POS-комплект Эвотор.</p>
           <LeadForm formType="equipment" className="mt-6" title="Подобрать оборудование" submitLabel="Отправить" />
         </Container>
       </section>
@@ -138,8 +138,8 @@ function FilterPill({
       className={cn(
         "inline-flex min-h-11 items-center rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
         active
-          ? "border-[var(--brand-accent)] bg-[var(--brand-accent)] text-white"
-          : "border-slate-200 bg-white text-slate-700 hover:border-[var(--brand-accent)]/50",
+          ? "border-[var(--signal)] bg-[var(--signal)] text-white"
+          : "border-[var(--line)] bg-white text-[var(--ink-soft)] hover:border-[var(--signal)]/50",
       )}
     >
       {children}

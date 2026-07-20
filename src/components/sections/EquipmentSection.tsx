@@ -2,22 +2,25 @@ import Link from "next/link";
 import { homeAnchors } from "@/data/navigation";
 import { getLandingEquipment } from "@/data/products";
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ui/ProductCard";
 
 export function EquipmentSection() {
-  const list = getLandingEquipment();
+  const list = getLandingEquipment().slice(0, 6);
 
   return (
-    <Section id={homeAnchors.equipment} className="bg-white">
+    <section id={homeAnchors.equipment} className="scroll-mt-24 bg-[var(--paper-muted)] py-16 sm:py-20">
       <Container>
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Оборудование Эвотор</h2>
-            <p className="mt-3 text-slate-600">
-              Названия моделей, ориентиры по ценам «от» и внешний вид терминалов — чтобы было проще сравнить линейку.
-              Итоговое предложение сформируем под вашу нишу и нагрузку.
+          <div className="max-w-xl">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink-accent">
+              Оборудование
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+              Линейка Эвотор
+            </h2>
+            <p className="mt-3 text-pretty text-[var(--ink-soft)]">
+              Цены «от» — как на официальном сайте. Комплект и акции уточним под вашу точку.
             </p>
           </div>
           <Button asChild variant="outline">
@@ -29,10 +32,7 @@ export function EquipmentSection() {
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
-        <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
-          Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
-        </p>
       </Container>
-    </Section>
+    </section>
   );
 }

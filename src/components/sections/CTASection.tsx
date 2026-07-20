@@ -5,38 +5,25 @@ import { LeadForm } from "@/components/ui/LeadForm";
 
 export function CTASection() {
   return (
-    <Section
-      id={homeAnchors.leadForm}
-      className="bg-gradient-to-br from-slate-900 via-slate-800 to-[#8b2d00] text-white"
-    >
+    <Section id={homeAnchors.leadForm} className="bg-[var(--paper-muted)]">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Заявка на Эвотор</h2>
-            <p className="mt-4 text-base leading-relaxed text-white/85">
-              Оставьте контакты — подберём модель по ниши и нагрузке, уточним комплект и сроки. Работаем как партнёр
-              экосистемы Эвотор: оборудование, подключение, регистрация ККТ и дальнейшее сопровождение.
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink-accent">
+              Заявка
             </p>
-            <ul className="mt-8 space-y-2 text-sm text-white/80">
-              <li className="flex gap-2">
-                <span className="text-[var(--evo-orange)]">✓</span>
-                Актуальные цены «от» и комплекты уточняем перед сделкой
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[var(--evo-orange)]">✓</span>
-                Подбор кассы, Power-СТ или POS-комплекта
-              </li>
-              <li className="flex gap-2">
-                <span className="text-[var(--evo-orange)]">✓</span>
-                Настройка, обучение, поддержка
-              </li>
-            </ul>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+              Перезвоним и подберём кассу
+            </h2>
+            <p className="mt-4 max-w-md text-pretty leading-relaxed text-[var(--ink-soft)]">
+              Опишите нишу — предложим модель Эвотор, ФН и сроки запуска. Без лишней бюрократии.
+            </p>
           </div>
           <LeadForm
             formType="request"
-            className="border-slate-200 bg-white text-slate-900 shadow-xl [&_h3]:text-slate-900 [&_p]:text-slate-600"
+            className="border-[var(--line)] bg-white shadow-sm"
             title="Оставить заявку"
-            submitLabel="Отправить заявку"
+            submitLabel="Отправить"
           />
         </div>
       </Container>

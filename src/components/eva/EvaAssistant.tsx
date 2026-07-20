@@ -10,6 +10,7 @@ import { businessTypes, evaFaq, matchEvaFaq } from "@/data/eva";
 import { formatProductPrice, getProductBySlug } from "@/data/products";
 import { trackEvaLead } from "@/lib/yandex-metrika";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils/cn";
 
 type Step = "welcome" | "business" | "needs" | "result" | "chat";
@@ -67,7 +68,7 @@ export function EvaAssistant() {
     const faq = matchEvaFaq(text);
     const answer =
       faq?.answer ??
-      "Могу подсказать по моделям, ценам, ФН, регистрации и маркировке. Или давайте подберём кассу по вопросам — нажмите «Подобрать».";
+      "Могу подсказать по моделям, ценам, ФН, регистрации и маркировке. Или давайте подберём кассу по вопросам.";
     setMessages((m) => [...m, { role: "user", text }, { role: "eva", text: answer }]);
     setInput("");
   }
@@ -84,49 +85,56 @@ export function EvaAssistant() {
         type="button"
         onClick={() => openEva(false)}
         className={cn(
-          "fixed bottom-5 right-5 z-[90] flex items-center gap-2 rounded-full bg-[var(--brand-accent)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:bg-[var(--brand-accent-hover)]",
+          "fixed bottom-5 right-5 z-[var(--z-eva)] flex items-center gap-2 rounded-full bg-[var(--signal)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[var(--signal-hover)]",
           isOpen && "pointer-events-none opacity-0",
         )}
         aria-label="Открыть ассистента Эву"
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
       >
         <Sparkles className="size-4" aria-hidden />
         Эва
       </button>
 
-      {isOpen ? (
-        <div
-          className="fixed bottom-5 right-5 z-[95] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
-          role="dialog"
-          aria-label="Ассистент Эва"
+      <Dialog
+        open={isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            closeEva();
+            setTimeout(reset, 200);
+          }
+        }}
+      >
+        <DialogContent
+          showCloseButton={false}
+          className={cn(
+            "fixed bottom-5 right-5 left-auto top-auto z-[var(--z-eva)] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl border border-[var(--line)] p-0 shadow-2xl",
+          )}
         >
-          <div className="flex items-center justify-between border-b border-slate-100 bg-[var(--brand-dark)] px-4 py-3 text-white">
+          <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--ink)] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-[var(--brand-accent)] text-lg font-bold">
+              <div className="flex size-10 items-center justify-center rounded-full bg-[var(--signal)] font-display text-lg font-bold">
                 Э
               </div>
               <div>
-                <p className="text-sm font-semibold">Эва</p>
-                <p className="text-xs text-white/70">Ассистент EVOBOX · Эвотор</p>
+                <DialogTitle className="font-display text-sm font-semibold text-white">Эва</DialogTitle>
+                <p className="text-xs text-white/65">Ассистент EVOBOX · Эвотор</p>
               </div>
             </div>
-            <button
-              type="button"
+            <DialogClose
               className="rounded-lg p-2 text-white/80 hover:bg-white/10 hover:text-white"
               aria-label="Закрыть"
-              onClick={() => {
-                closeEva();
-                setTimeout(reset, 200);
-              }}
             >
               <X className="size-5" />
-            </button>
+            </DialogClose>
           </div>
 
           <div className="flex-1 overflow-y-auto p-4">
             {step === "welcome" && (
               <div className="space-y-4">
-                <p className="text-sm leading-relaxed text-slate-700">
-                  Привет! Я <strong>Эва</strong> — помогу подобрать кассу Эвотор под ваш бизнес во Владивостоке.
+                <p className="text-sm leading-relaxed text-[var(--ink-soft)]">
+                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong> — помогу подобрать кассу
+                  Эвотор под ваш бизнес во Владивостоке.
                 </p>
                 <Button type="button" className="w-full" onClick={() => setStep("business")}>
                   Подобрать кассу
@@ -136,12 +144,14 @@ export function EvaAssistant() {
                   Задать вопрос
                 </Button>
                 <div className="space-y-2">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Частые вопросы</p>
+                  <p className="font-display text-[0.65rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]/50">
+                    Частые вопросы
+                  </p>
                   {evaFaq.slice(0, 4).map((f) => (
                     <button
                       key={f.question}
                       type="button"
-                      className="block w-full rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-left text-sm text-slate-700 hover:border-[var(--brand-accent)]/40"
+                      className="block w-full rounded-lg border border-[var(--line)] bg-[var(--paper-muted)] px-3 py-2.5 text-left text-sm text-[var(--ink)] hover:border-[var(--signal)]/40"
                       onClick={() => {
                         setStep("chat");
                         setMessages((m) => [
@@ -160,12 +170,12 @@ export function EvaAssistant() {
 
             {step === "business" && (
               <div className="space-y-3">
-                <p className="text-sm font-medium text-slate-900">Какой у вас бизнес?</p>
+                <p className="text-sm font-medium text-[var(--ink)]">Какой у вас бизнес?</p>
                 {businessTypes.map((b) => (
                   <button
                     key={b.id}
                     type="button"
-                    className="w-full rounded-xl border border-slate-200 px-4 py-3 text-left text-sm font-medium text-slate-800 hover:border-[var(--brand-accent)] hover:bg-[var(--brand-accent-soft)]"
+                    className="w-full rounded-xl border border-[var(--line)] px-4 py-3 text-left text-sm font-medium text-[var(--ink)] hover:border-[var(--signal)] hover:bg-[var(--ink-accent-soft)]"
                     onClick={() => {
                       setBusinessId(b.id);
                       setStep("needs");
@@ -179,7 +189,7 @@ export function EvaAssistant() {
 
             {step === "needs" && (
               <div className="space-y-3">
-                <p className="text-sm font-medium text-slate-900">Что важно? (можно несколько)</p>
+                <p className="text-sm font-medium text-[var(--ink)]">Что важно? (можно несколько)</p>
                 {NEED_OPTIONS.map((n) => (
                   <button
                     key={n.id}
@@ -187,8 +197,8 @@ export function EvaAssistant() {
                     className={cn(
                       "w-full rounded-xl border px-4 py-3 text-left text-sm font-medium",
                       needs.includes(n.id)
-                        ? "border-[var(--brand-accent)] bg-[var(--brand-accent-soft)] text-[var(--brand-accent-hover)]"
-                        : "border-slate-200 text-slate-800 hover:border-[var(--brand-accent)]/50",
+                        ? "border-[var(--signal)] bg-[var(--ink-accent-soft)] text-ink-accent"
+                        : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--signal)]/50",
                     )}
                     onClick={() => toggleNeed(n.id)}
                   >
@@ -203,7 +213,9 @@ export function EvaAssistant() {
 
             {step === "result" && (
               <div className="space-y-4">
-                <p className="text-sm text-slate-700">Вот что обычно подходит. Цены — «от», как у Эвотор.</p>
+                <p className="text-sm text-[var(--ink-soft)]">
+                  Вот что обычно подходит. Цены — «от», как у Эвотор.
+                </p>
                 <div className="space-y-3">
                   {recommendations.map((p) =>
                     p ? (
@@ -211,14 +223,14 @@ export function EvaAssistant() {
                         key={p.id}
                         href={`/catalog/${p.slug}`}
                         onClick={closeEva}
-                        className="flex gap-3 rounded-xl border border-slate-200 p-3 hover:border-[var(--brand-accent)]/50"
+                        className="flex gap-3 rounded-xl border border-[var(--line)] p-3 hover:border-[var(--signal)]/50"
                       >
-                        <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-slate-50">
+                        <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-[var(--paper-muted)]">
                           <Image src={p.image} alt="" fill className="object-contain p-1" sizes="64px" />
                         </div>
                         <div className="min-w-0">
-                          <p className="font-semibold text-slate-900">{p.name}</p>
-                          <p className="text-sm text-[var(--brand-accent)]">{formatProductPrice(p)}</p>
+                          <p className="font-semibold text-[var(--ink)]">{p.name}</p>
+                          <p className="text-sm tabular-nums text-ink-accent">{formatProductPrice(p)}</p>
                         </div>
                       </Link>
                     ) : null,
@@ -234,28 +246,26 @@ export function EvaAssistant() {
             )}
 
             {step === "chat" && (
-              <div className="flex h-full flex-col">
-                <div className="flex-1 space-y-3">
-                  {messages.map((m, i) => (
-                    <div
-                      key={`${m.role}-${i}`}
-                      className={cn(
-                        "max-w-[90%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
-                        m.role === "eva"
-                          ? "bg-slate-100 text-slate-800"
-                          : "ml-auto bg-[var(--brand-accent)] text-white",
-                      )}
-                    >
-                      {m.text}
-                    </div>
-                  ))}
-                </div>
+              <div className="space-y-3" aria-live="polite">
+                {messages.map((m, i) => (
+                  <div
+                    key={`${m.role}-${i}`}
+                    className={cn(
+                      "max-w-[90%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
+                      m.role === "eva"
+                        ? "bg-[var(--paper-muted)] text-[var(--ink)]"
+                        : "ml-auto bg-[var(--signal)] text-white",
+                    )}
+                  >
+                    {m.text}
+                  </div>
+                ))}
               </div>
             )}
           </div>
 
           {step === "chat" ? (
-            <div className="border-t border-slate-100 p-3">
+            <div className="border-t border-[var(--line)] p-3">
               <form
                 className="flex gap-2"
                 onSubmit={(e) => {
@@ -263,27 +273,31 @@ export function EvaAssistant() {
                   sendChat();
                 }}
               >
+                <label className="sr-only" htmlFor="eva-chat-input">
+                  Вопрос Эве
+                </label>
                 <input
+                  id="eva-chat-input"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ваш вопрос…"
-                  className="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none ring-[var(--brand-accent)] focus:ring-2"
+                  className="min-w-0 flex-1 rounded-xl border border-[var(--line)] px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
                 />
                 <Button type="submit" size="sm">
-                  Отпр.
+                  Отправить
                 </Button>
               </form>
               <button
                 type="button"
-                className="mt-2 text-xs font-medium text-[var(--brand-accent)]"
+                className="mt-2 text-xs font-medium text-ink-accent"
                 onClick={() => setStep("business")}
               >
                 Или подобрать кассу по шагам →
               </button>
             </div>
           ) : null}
-        </div>
-      ) : null}
+        </DialogContent>
+      </Dialog>
     </>
   );
 }

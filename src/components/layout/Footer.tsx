@@ -1,34 +1,32 @@
 import Link from "next/link";
-import { mainNav } from "@/data/navigation";
+import { mainNav, secondaryNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
+import { BrandMark } from "./BrandMark";
 import { Container } from "./Container";
 
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50">
+    <footer className="border-t border-[var(--line)] bg-[var(--ink)] text-white">
+      <div className="receipt-edge" aria-hidden />
       <Container className="py-14">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex items-center gap-2 font-bold">
-              <span className="rounded-lg bg-[var(--evo-orange)] px-2 py-0.5 text-xs text-white">ЭВО</span>
-              <span className="rounded-lg bg-[var(--evo-green)] px-2 py-0.5 text-xs text-white">BOX</span>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">{siteConfig.companyDescription}</p>
+            <BrandMark href="/" size="md" className="text-white" />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
+              {siteConfig.companyDescription}
+            </p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-900">Меню</p>
+            <p className="font-display text-xs font-semibold uppercase tracking-wider text-white/45">
+              Разделы
+            </p>
             <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href="/" className="text-slate-600 hover:text-[var(--brand-accent)]">
-                  Главная
-                </Link>
-              </li>
-              {mainNav.map((item) => (
+              {[...mainNav, ...secondaryNav].map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="text-slate-600 hover:text-[var(--brand-accent)]">
+                  <Link href={item.href} className="text-white/75 transition hover:text-white">
                     {item.label}
                   </Link>
                 </li>
@@ -36,15 +34,17 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-900">Контакты</p>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <p className="font-display text-xs font-semibold uppercase tracking-wider text-white/45">
+              Контакты
+            </p>
+            <ul className="mt-3 space-y-2 text-sm text-white/75">
               <li>
-                <a href={formatPhoneHref(siteConfig.phone)} className="hover:text-[var(--brand-accent)]">
+                <a href={formatPhoneHref(siteConfig.phone)} className="hover:text-white">
                   {siteConfig.phone}
                 </a>
               </li>
               <li>
-                <a href={`mailto:${siteConfig.email}`} className="hover:text-[var(--brand-accent)]">
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-white">
                   {siteConfig.email}
                 </a>
               </li>
@@ -52,12 +52,14 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold text-slate-900">Экосистема</p>
+            <p className="font-display text-xs font-semibold uppercase tracking-wider text-white/45">
+              Экосистема
+            </p>
             <ul className="mt-3 space-y-2 text-sm">
               <li>
                 <a
                   href={siteConfig.ecosystemSites.main.url}
-                  className="text-slate-600 hover:text-[var(--brand-accent)]"
+                  className="text-white/75 hover:text-white"
                   rel="noopener noreferrer"
                 >
                   {siteConfig.ecosystemSites.main.label}
@@ -66,32 +68,22 @@ export function Footer() {
               <li>
                 <a
                   href={siteConfig.ecosystemSites.digital.url}
-                  className="text-slate-600 hover:text-[var(--brand-accent)]"
+                  className="text-white/75 hover:text-white"
                   rel="noopener noreferrer"
                 >
                   {siteConfig.ecosystemSites.digital.label}
                 </a>
               </li>
-            </ul>
-          </div>
-          <div>
-            <p className="text-sm font-semibold text-slate-900">Документы</p>
-            <ul className="mt-3 space-y-2 text-sm">
               <li>
-                <Link href="/privacy-policy" className="text-slate-600 hover:text-[var(--brand-accent)]">
+                <Link href="/privacy-policy" className="text-white/75 hover:text-white">
                   Политика конфиденциальности
-                </Link>
-              </li>
-              <li>
-                <Link href="/personal-data" className="text-slate-600 hover:text-[var(--brand-accent)]">
-                  Обработка персональных данных
                 </Link>
               </li>
             </ul>
           </div>
         </div>
-        <p className="mt-12 border-t border-slate-200 pt-8 text-center text-xs text-slate-500">
-          © {year} {siteConfig.siteName}. Партнёр Эвотор. Онлайн-кассы, POS и сервисы во Владивостоке.
+        <p className="mt-12 border-t border-white/10 pt-8 text-center text-xs text-white/45">
+          © {year} {siteConfig.siteName}. Партнёр Эвотор · Владивосток
         </p>
       </Container>
     </footer>
