@@ -7,7 +7,7 @@ import { MessageCircle, Sparkles, X } from "lucide-react";
 import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 import { businessTypes, evaFaq, matchEvaFaq } from "@/data/eva";
-import { formatProductPrice, getProductBySlug } from "@/data/products";
+import { formatProductPrice, getProductBySlug as getSeedProduct } from "@/data/products";
 import { trackEvaLead } from "@/lib/yandex-metrika";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
@@ -15,6 +15,18 @@ import { cn } from "@/lib/utils/cn";
 type Step = "welcome" | "business" | "needs" | "result" | "chat";
 
 type ChatMsg = { role: "eva" | "user"; text: string };
+
+type CatalogProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  priceFromRub: number;
+  status: "current" | "archive" | "discontinued";
+  category: string;
+  image: string;
+  shortDescription: string;
+  priceNote?: string;
+};
 
 const NEED_OPTIONS = [
   { id: "marking", label: "Маркировка / ЕГАИС" },
@@ -30,6 +42,7 @@ export function EvaAssistant() {
   const [step, setStep] = useState<Step>("welcome");
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
+  const [catalog, setCatalog] = useState<CatalogProduct[]>([]);
   const [messages, setMessages] = useState<ChatMsg[]>([
     { role: "eva", text: "Я Эва — помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
   ]);
@@ -41,11 +54,44 @@ export function EvaAssistant() {
     }
   }, [isOpen, skipWelcome]);
 
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/catalog")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { products?: CatalogProduct[] } | null) => {
+        if (!cancelled && data?.products) setCatalog(data.products);
+      })
+      .catch(() => {
+        /* seed fallback below */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const recommendations = useMemo(() => {
     const bt = businessTypes.find((b) => b.id === businessId);
     const slugs = bt?.productSlugs ?? ["evotor-7-3", "evotor-6", "evotor-5i"];
-    return slugs.map((s) => getProductBySlug(s)).filter(Boolean);
-  }, [businessId]);
+    return slugs
+      .map((s) => {
+        const live = catalog.find((p) => p.slug === s);
+        if (live) return live;
+        const seed = getSeedProduct(s);
+        if (!seed) return null;
+        return {
+          id: seed.id,
+          slug: seed.slug,
+          name: seed.name,
+          priceFromRub: seed.priceFromRub,
+          status: seed.status,
+          category: seed.category,
+          image: seed.image,
+          shortDescription: seed.shortDescription,
+          priceNote: seed.priceNote,
+        } satisfies CatalogProduct;
+      })
+      .filter((p): p is CatalogProduct => Boolean(p));
+  }, [businessId, catalog]);
 
   function reset() {
     setStep("welcome");

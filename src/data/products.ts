@@ -1,3 +1,7 @@
+/**
+ * Sync seed helpers for client components (Eva) and build-time fallbacks.
+ * Server pages should prefer async helpers from `@/lib/catalog` (seed + runtime).
+ */
 import type { Product } from "@/types/product";
 import imported from "./products.imported.json";
 
@@ -41,7 +45,7 @@ export function searchProducts(query: string): Product[] {
   });
 }
 
-export function formatProductPrice(p: Product): string {
+export function formatProductPrice(p: Pick<Product, "status" | "priceFromRub" | "priceNote">): string {
   if (p.status === "discontinued" && p.priceFromRub <= 0) {
     return "—";
   }
@@ -50,7 +54,6 @@ export function formatProductPrice(p: Product): string {
   return p.priceNote ? `${base} (${p.priceNote})` : base;
 }
 
-/** Для превью на главной — актуальные терминалы */
 export function getLandingEquipment(): Product[] {
   const order = [
     "evotor-6",

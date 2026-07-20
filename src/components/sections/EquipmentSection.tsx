@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { homeAnchors } from "@/data/navigation";
-import { getLandingEquipment } from "@/data/products";
+import { getLandingEquipment } from "@/lib/catalog";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/button";
 import { ProductCard } from "@/components/ui/ProductCard";
 
-export function EquipmentSection() {
-  const list = getLandingEquipment();
+export async function EquipmentSection() {
+  const list = await getLandingEquipment();
 
   return (
     <Section id={homeAnchors.equipment} className="bg-white">

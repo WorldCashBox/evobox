@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { getCurrentProducts } from "@/data/products";
+import { getCurrentProducts } from "@/lib/catalog";
 import { Container } from "@/components/layout/Container";
 
 /** Быстрый переход к моделям в каталоге (аналог блока «Онлайн-кассы» в меню) */
-export function CatalogQuickLinks() {
-  const products = getCurrentProducts();
+export async function CatalogQuickLinks() {
+  const products = await getCurrentProducts();
 
   return (
     <section className="border-b border-slate-200/90 bg-slate-50 py-4 sm:py-5" aria-label="Модели в каталоге">

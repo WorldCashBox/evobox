@@ -1,9 +1,8 @@
 name: Import Evotor products
 
 on:
-  schedule:
-    # Пн и Чт 08:00 Asia/Vladivostok (UTC+10) → 22:00 UTC предыдущего дня (вс/ср)
-    - cron: "0 22 * * 0,3"
+  # Catalog sync moved to Content Hub → POST /api/content/catalog
+  # Keep manual dispatch as emergency fallback.
   workflow_dispatch:
 
 permissions:

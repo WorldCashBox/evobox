@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { productCategories } from "@/data/products";
+import { getProductCategories } from "@/lib/catalog";
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 
-export function HomeCategoriesSection() {
+export async function HomeCategoriesSection() {
+  const productCategories = await getProductCategories();
   return (
     <Section id={homeAnchors.categories} className="bg-white">
       <Container>

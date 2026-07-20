@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BLOG_REVALIDATE_SECONDS, listArticles } from "@/lib/articles";
-import { products } from "@/data/products";
+import { listProducts } from "@/lib/catalog";
 import { getActivePromotions } from "@/data/promotions";
 import { offers } from "@/data/offers";
 import { solutions } from "@/data/solutions";
@@ -24,7 +24,7 @@ const staticRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = await listArticles();
+  const [articles, products] = await Promise.all([listArticles(), listProducts()]);
   const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((path) => ({
       url: `${base}${path === "" ? "/" : path}`,

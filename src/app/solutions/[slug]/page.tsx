@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getSolutionBySlug, solutions } from "@/data/solutions";
-import { getProductBySlug, formatProductPrice } from "@/data/products";
+import { getProductBySlug, formatProductPrice } from "@/lib/catalog";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
@@ -25,13 +25,13 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function SolutionDetailPage({ params }: Props) {
+export default async function SolutionDetailPage({ params }: Props) {
   const solution = getSolutionBySlug(params.slug);
   if (!solution) notFound();
 
-  const products = solution.recommendedProductSlugs
-    .map((s) => getProductBySlug(s))
-    .filter(Boolean);
+  const products = (
+    await Promise.all(solution.recommendedProductSlugs.map((s) => getProductBySlug(s)))
+  ).filter(Boolean);
 
   return (
     <>
