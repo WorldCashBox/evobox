@@ -28,9 +28,11 @@ export async function POST(request: Request) {
 
   try {
     await saveArticle(article);
+    revalidatePath("/news");
+    revalidatePath(`/news/${article.slug}`);
+    revalidatePath(`/news/${article.slug}/opengraph-image`);
     revalidatePath("/blog");
     revalidatePath(`/blog/${article.slug}`);
-    revalidatePath(`/blog/${article.slug}/opengraph-image`);
     revalidatePath("/sitemap.xml");
   } catch {
     return NextResponse.json({ error: "Failed to save article" }, { status: 500 });
@@ -38,6 +40,6 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    url: `/blog/${article.slug}`,
+    url: `/news/${article.slug}`,
   });
 }

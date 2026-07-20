@@ -1,0 +1,31 @@
+{
+  "changed": true,
+  "updatedAt": "2026-07-20T07:46:23.801Z",
+  "diff": [
+    {
+      "slug": "evotor-power-fr",
+      "type": "added",
+      "priceFromRub": 45000
+    },
+    {
+      "slug": "evotor-6-lite",
+      "type": "added",
+      "priceFromRub": 19900
+    },
+    {
+      "slug": "evoskan-012d-bt",
+      "type": "added",
+      "priceFromRub": 7500
+    },
+    {
+      "slug": "evopoint-white",
+      "type": "added",
+      "priceFromRub": 0
+    },
+    {
+      "slug": "evopoint-black",
+      "type": "added",
+      "priceFromRub": 0
+    }
+  ]
+}

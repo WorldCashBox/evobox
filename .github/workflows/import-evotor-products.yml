@@ -1,0 +1,54 @@
+name: Import Evotor products
+
+on:
+  schedule:
+    # Пн и Чт 06:00 Europe/Moscow (UTC+3) → 03:00 UTC
+    - cron: "0 3 * * 1,4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-evotor-products
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Scrape and merge prices
+        run: node scripts/import-evotor-products.mjs
+
+      - name: Commit catalog updates
+        id: commit
+        run: |
+          set -euo pipefail
+          if [ ! -f src/data/.import-changed ] || [ "$(cat src/data/.import-changed)" != "1" ]; then
+            echo "No catalog changes"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "evobox-bot"
+          git config user.email "bot@evoboxvl.ru"
+          git add src/data/products.imported.json src/data/import-diff.json
+          # debug dump can be large / noisy — keep only if useful locally
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore(catalog): sync Evotor prices from official site"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        if: steps.commit.outputs.changed == 'true'
+        run: git push origin HEAD:main

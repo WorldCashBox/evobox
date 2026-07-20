@@ -18,6 +18,9 @@
 
 # product import scratch (npm run import:products)
 /src/data/import-debug.json
+/src/data/.import-changed
+/scripts/_probe-evotor.mjs
+/scripts/_blog-sample.html
 
 # Content Hub publishes articles at runtime (Hub = source of truth)
 /data/articles/*

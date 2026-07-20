@@ -783,5 +783,83 @@
       "evotor-power-pos-base",
       "scanner-2d"
     ]
+  },
+  {
+    "id": "evotor-power-fr",
+    "slug": "evotor-power-fr",
+    "name": "Power-ФР",
+    "shortDescription": "Power-ФР — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
+    "fullDescription": "Power-ФР. Цену и комплектацию сверяем с официальным прайсом Эвотор. Оставьте заявку — подскажем, подходит ли модель под вашу точку.",
+    "image": "https://evotor.ru/static/c33159bf29168ab10c01227b6ff80cc2/power_fr_2_10b73d40e0.png",
+    "priceFromRub": 45000,
+    "specifications": [
+      {
+        "label": "Производитель",
+        "value": "Эвотор"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/product/power-fr/",
+    "category": "Линейка Power",
+    "highlights": [
+      "Официальный прайс",
+      "Подбор EVOBOX"
+    ],
+    "tags": [
+      "линейка power",
+      "evotor-power-fr"
+    ]
+  },
+  {
+    "id": "evotor-6-lite",
+    "slug": "evotor-6-lite",
+    "name": "Эвотор 6 lite",
+    "shortDescription": "Эвотор 6 lite — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
+    "fullDescription": "Эвотор 6 lite. Цену и комплектацию сверяем с официальным прайсом Эвотор. Оставьте заявку — подскажем, подходит ли модель под вашу точку.",
+    "image": "https://evotor.ru/static/a4b1d1d5177886bbfb6eb8422109ef19/5st_cover_c16091f4ec.png",
+    "priceFromRub": 19900,
+    "specifications": [
+      {
+        "label": "Производитель",
+        "value": "Эвотор"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/product/evotor-6-lite/",
+    "category": "Смарт-терминалы",
+    "highlights": [
+      "Официальный прайс",
+      "Подбор EVOBOX"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-6-lite"
+    ]
+  },
+  {
+    "id": "evoskan-012d-bt",
+    "slug": "evoskan-012d-bt",
+    "name": "Сканер ЭвоСкан 012D BT",
+    "shortDescription": "Сканер ЭвоСкан 012D BT — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
+    "fullDescription": "Сканер ЭвоСкан 012D BT. Цену и комплектацию сверяем с официальным прайсом Эвотор. Оставьте заявку — подскажем, подходит ли модель под вашу точку.",
+    "image": "https://evotor.ru/static/a4b1d1d5177886bbfb6eb8422109ef19/5st_cover_c16091f4ec.png",
+    "priceFromRub": 7500,
+    "specifications": [
+      {
+        "label": "Производитель",
+        "value": "Эвотор"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/product/evoskan-012d-bt/",
+    "category": "Периферия",
+    "highlights": [
+      "Официальный прайс",
+      "Подбор EVOBOX"
+    ],
+    "tags": [
+      "периферия",
+      "evoskan-012d-bt"
+    ]
   }
 ]
