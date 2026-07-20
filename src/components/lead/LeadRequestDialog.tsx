@@ -15,13 +15,13 @@ export function LeadRequestDialog() {
       <DialogContent className="max-w-[min(100vw-1rem,520px)] gap-0 overflow-hidden p-0 sm:max-w-[520px]">
         <div className="flex max-h-[min(92vh,560px)] flex-col overflow-y-auto sm:max-h-[min(90vh,480px)] sm:flex-row">
           <div className="relative flex shrink-0 items-center justify-center border-b border-slate-100 bg-gradient-to-br from-orange-50/90 via-white to-slate-50 px-6 py-5 sm:w-[42%] sm:border-b-0 sm:border-r sm:py-6">
-            <div className="relative aspect-[555/352] w-full max-w-[200px] sm:max-w-none">
+            <div className="relative aspect-[555/352] w-full max-w-[220px] sm:max-w-none">
               <Image
                 src={MODAL_IMAGE}
                 alt="Смарт-терминал Эвотор"
                 width={220}
                 height={140}
-                className="h-auto w-full object-contain drop-shadow-md"
+                className="h-auto w-full object-contain"
               />
             </div>
           </div>

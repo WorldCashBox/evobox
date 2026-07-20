@@ -1,26 +1,33 @@
 export const mainNav = [
   { href: "/catalog", label: "Каталог" },
   { href: "/promotions", label: "Акции" },
-  { href: "/offers", label: "Предложения" },
   { href: "/solutions", label: "Решения" },
-  { href: "/services", label: "Сервисы" },
   { href: "/news", label: "Новости" },
   { href: "/contacts", label: "Контакты" },
+] as const;
+
+/** Доп. ссылки в подвале / мобильном «Ещё» */
+export const secondaryNav = [
+  { href: "/offers", label: "Предложения" },
+  { href: "/services", label: "Сервисы" },
 ] as const;
 
 /** Якоря на главной */
 export const homeAnchors = {
   hero: "hero",
+  paths: "paths",
+  equipment: "equipment",
+  trust: "trust",
+  leadForm: "lead-form",
+  contacts: "contacts",
+  /** legacy — секции могут использоваться на внутренних страницах */
   promos: "promos",
   offers: "offers",
   categories: "categories",
   benefits: "benefits",
-  equipment: "equipment",
   solutions: "solutions",
   services: "services",
   partner: "partner-evobox",
   audience: "audience",
   evotorAdvantages: "evotor-advantages",
-  leadForm: "lead-form",
-  contacts: "contacts",
 } as const;

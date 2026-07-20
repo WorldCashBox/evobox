@@ -16,7 +16,7 @@ export async function HomeCategoriesSection() {
               Весь ассортимент Эвотор
             </h2>
             <p className="mt-2 max-w-xl text-sm text-slate-600">
-              Терминалы, ФН, периферия, расходники и сервисы — цены «от» как на официальном сайте.
+              Терминалы, ФН, периферия, расходники и сервисы — с ценами «от» и подбором под нишу.
             </p>
           </div>
           <Link href="/catalog" className="text-sm font-semibold text-[var(--brand-accent)] hover:underline">

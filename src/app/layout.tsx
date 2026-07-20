@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import "@fontsource/golos-text/500.css";
+import "@fontsource/golos-text/600.css";
+import "@fontsource/golos-text/700.css";
+import "@fontsource/golos-text/800.css";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ClientShell } from "@/components/layout/ClientShell";
@@ -10,12 +13,6 @@ import { organizationJsonLd } from "@/lib/schema";
 import "./globals.css";
 
 const yandexVerification = process.env.YANDEX_WEBMASTER_VERIFICATION?.trim();
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -71,9 +68,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body
-        className={`${geistSans.variable} min-h-screen font-[family-name:var(--font-geist-sans),system-ui,sans-serif] antialiased`}
-      >
+      <body className="font-body min-h-screen antialiased">
         <JsonLd data={organizationJsonLd()} />
         <YandexMetrika />
         <GoogleAnalytics />

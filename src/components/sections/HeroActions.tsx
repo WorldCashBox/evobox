@@ -1,49 +1,24 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
+import { cn } from "@/lib/utils/cn";
 
-export function HeroActions() {
-  const router = useRouter();
+/** One primary action in the hero. Catalog is a text link beside it, not a second button. */
+export function HeroPrimaryCta({ className }: { className?: string }) {
   const { openModal } = useLeadModal();
-  const { openEva } = useEva();
-
-  function openWithIntent(intent: "equipment" | "consultation") {
-    router.replace(`/?intent=${intent}`, { scroll: false });
-    openModal();
-  }
 
   return (
-    <div className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap lg:justify-start">
-      <Button
-        type="button"
-        size="lg"
-        className="w-full border-0 bg-[var(--brand-accent)] text-white shadow-[0_0_32px_rgba(255,102,0,0.35)] hover:bg-[var(--brand-accent-hover)] sm:w-auto"
-        onClick={() => openWithIntent("equipment")}
-      >
-        Подобрать кассу
-      </Button>
-      <Button
-        type="button"
-        size="lg"
-        variant="outline"
-        className="w-full border-2 border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto"
-        onClick={() => openEva(true)}
-      >
-        Спросить Эву
-      </Button>
-      <Button
-        type="button"
-        size="lg"
-        variant="ghost"
-        className="w-full text-white/90 hover:bg-white/10 hover:text-white sm:w-auto"
-        asChild
-      >
-        <Link href="/promotions">Смотреть акции</Link>
-      </Button>
-    </div>
+    <Button
+      type="button"
+      size="lg"
+      className={cn(
+        "border-0 bg-[var(--signal)] text-white hover:bg-[var(--signal-hover)]",
+        className,
+      )}
+      onClick={() => openModal()}
+    >
+      Подобрать кассу
+    </Button>
   );
 }

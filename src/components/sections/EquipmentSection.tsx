@@ -2,37 +2,40 @@ import Link from "next/link";
 import { homeAnchors } from "@/data/navigation";
 import { getLandingEquipment } from "@/lib/catalog";
 import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/Reveal";
 import { ProductCard } from "@/components/ui/ProductCard";
 
 export async function EquipmentSection() {
-  const list = await getLandingEquipment();
+  const all = await getLandingEquipment();
+  const list = all.slice(0, 5);
+  const [lead, ...rest] = list;
 
   return (
-    <Section id={homeAnchors.equipment} className="bg-white">
+    <section id={homeAnchors.equipment} className="scroll-mt-24 bg-[var(--paper-muted)] py-16 sm:py-24">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Оборудование Эвотор</h2>
-            <p className="mt-3 text-slate-600">
-              Названия моделей, ориентиры по ценам «от» и внешний вид терминалов — чтобы было проще сравнить линейку.
-              Итоговое предложение сформируем под вашу нишу и нагрузку.
+        <Reveal className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="max-w-xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+              Линейка Эвотор
+            </h2>
+            <p className="mt-3 text-pretty text-base text-[var(--ink-soft)]">
+              Цены «от» — ориентир. Комплект и акции уточним под вашу точку.
             </p>
           </div>
-          <Button asChild variant="outline">
-            <Link href="/catalog">Весь каталог</Link>
-          </Button>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
+          <Link
+            href="/catalog"
+            className="text-sm font-semibold text-ink-accent underline-offset-4 hover:underline"
+          >
+            Весь каталог
+          </Link>
+        </Reveal>
+        <Reveal delay={80} className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          {lead ? <ProductCard product={lead} featured /> : null}
+          {rest.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
-        </div>
-        <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
-          Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
-        </p>
+        </Reveal>
       </Container>
-    </Section>
+    </section>
   );
 }

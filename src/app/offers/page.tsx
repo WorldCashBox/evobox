@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata = buildMetadata({
   title: "Предложения: рассрочка, трейд-ин, аренда Эвотор",
@@ -34,32 +35,33 @@ export default function OffersPage() {
       <section className="py-14 sm:py-20">
         <Container>
           <div className="grid gap-6 md:grid-cols-2">
-            {offers.map((o) => {
+            {offers.map((o, i) => {
               const Icon = icons[o.icon];
               return (
-                <Link
-                  key={o.slug}
-                  href={`/offers/${o.slug}`}
-                  className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[var(--brand-accent)]/40 hover:shadow-md"
-                >
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
-                    <Icon className="size-5" aria-hidden />
-                  </div>
-                  <h2 className="mt-4 text-xl font-bold text-slate-900 group-hover:text-[var(--brand-accent)]">
-                    {o.title}
-                  </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{o.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {o.highlights.map((h) => (
-                      <li
-                        key={h}
-                        className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
-                      >
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </Link>
+                <Reveal key={o.slug} delay={i * 50}>
+                  <Link
+                    href={`/offers/${o.slug}`}
+                    className="card-lift group block rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[var(--brand-accent)]/40 hover:shadow-md"
+                  >
+                    <div className="flex size-11 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                      <Icon className="size-5" aria-hidden />
+                    </div>
+                    <h2 className="mt-4 text-xl font-bold text-slate-900 transition-colors group-hover:text-[var(--brand-accent)]">
+                      {o.title}
+                    </h2>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{o.description}</p>
+                    <ul className="mt-4 flex flex-wrap gap-2">
+                      {o.highlights.map((h) => (
+                        <li
+                          key={h}
+                          className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700"
+                        >
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>

@@ -1,16 +1,17 @@
 "use client";
 
-import { Menu, Phone, Sparkles, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
-import { mainNav } from "@/data/navigation";
+import { mainNav, secondaryNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/button";
+import { BrandMark } from "./BrandMark";
 import { Container } from "./Container";
 
 export function Header() {
@@ -18,30 +19,35 @@ export function Header() {
   const { openModal } = useLeadModal();
   const { openEva } = useEva();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function closeMenu() {
     setOpen(false);
   }
 
   function isActive(href: string) {
-    if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <Container className="flex h-14 items-center justify-between gap-3 sm:h-16 sm:gap-4">
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-1.5 font-bold tracking-tight"
-          onClick={closeMenu}
-        >
-          <span className="rounded-md bg-[var(--evo-orange)] px-2 py-0.5 text-sm text-white">ЭВО</span>
-          <span className="rounded-md bg-[var(--evo-green)] px-2 py-0.5 text-sm text-white">BOX</span>
-        </Link>
+    <header
+      className={cn(
+        "motion-header sticky top-0 z-[var(--z-header)] border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md",
+        scrolled && "motion-header-scrolled",
+      )}
+    >
+      <Container className="flex h-[var(--header-h)] items-center justify-between gap-3">
+        <BrandMark size="md" onClick={closeMenu} className="text-[var(--ink)]" />
 
         <nav
-          className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 xl:flex"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex"
           aria-label="Основное меню"
         >
           {mainNav.map((item) => (
@@ -49,8 +55,10 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-2.5 py-2 text-sm font-medium transition-colors hover:bg-slate-50 hover:text-[var(--brand-accent)]",
-                isActive(item.href) ? "text-[var(--brand-accent)]" : "text-slate-600",
+                "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                isActive(item.href)
+                  ? "text-ink-accent"
+                  : "text-[var(--ink-soft)] hover:bg-[var(--paper-muted)] hover:text-[var(--ink)]",
               )}
             >
               {item.label}
@@ -58,45 +66,38 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={formatPhoneHref(siteConfig.phone)}
-            className="hidden items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-semibold text-[var(--brand-accent)] transition-colors hover:bg-orange-50 hover:text-[var(--brand-accent-hover)] md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-semibold text-ink-accent transition-colors hover:bg-[var(--ink-accent-soft)] md:inline-flex"
             title={siteConfig.phone}
           >
             <Phone className="size-4 shrink-0" aria-hidden />
-            <span className="hidden 2xl:inline">{siteConfig.phone}</span>
-            <span className="2xl:hidden">Позвонить</span>
+            <span className="hidden xl:inline">{siteConfig.phone}</span>
+            <span className="xl:hidden">Звонок</span>
           </a>
 
           <Button
             type="button"
             size="sm"
-            variant="outline"
-            className="hidden shrink-0 border-[var(--brand-accent)]/30 text-[var(--brand-accent)] hover:bg-[var(--brand-accent-soft)] lg:inline-flex"
+            variant="ghost"
+            className="hidden text-ink-accent hover:bg-[var(--ink-accent-soft)] lg:inline-flex"
             onClick={() => openEva(true)}
           >
-            <Sparkles className="mr-1.5 size-3.5" aria-hidden />
             Эва
           </Button>
 
-          <Button
-            type="button"
-            size="sm"
-            className="hidden shrink-0 sm:inline-flex"
-            onClick={() => openModal()}
-          >
-            <span className="hidden lg:inline">Оставить заявку</span>
-            <span className="lg:hidden">Заявка</span>
+          <Button type="button" size="sm" className="hidden sm:inline-flex" onClick={() => openModal()}>
+            Заявка
           </Button>
 
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-50 xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-[var(--line)] text-[var(--ink)] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Закрыть меню" : "Открыть меню"}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -104,54 +105,38 @@ export function Header() {
       </Container>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-slate-200 bg-white xl:hidden">
-          <Container className="py-4">
-            <nav className="flex flex-col gap-1" aria-label="Мобильное меню">
-              {mainNav.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "rounded-lg px-3 py-2.5 text-base font-medium transition-colors",
-                    isActive(item.href)
-                      ? "bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]"
-                      : "text-slate-800 hover:bg-slate-50",
-                  )}
-                  onClick={closeMenu}
-                >
-                  {item.label}
-                </Link>
-              ))}
-
-              <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">
-                Экосистема
-              </p>
-              <a
-                href={siteConfig.ecosystemSites.main.url}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50"
-                rel="noopener noreferrer"
+        <div
+          id="mobile-nav"
+          className="motion-nav-panel border-t border-[var(--line)] bg-[var(--paper)] lg:hidden"
+        >
+          <Container className="flex flex-col gap-1 py-4">
+            {mainNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "rounded-lg px-3 py-2.5 text-base font-medium",
+                  isActive(item.href)
+                    ? "bg-[var(--ink-accent-soft)] text-ink-accent"
+                    : "text-[var(--ink)]",
+                )}
                 onClick={closeMenu}
               >
-                {siteConfig.ecosystemSites.main.label}
-              </a>
-              <a
-                href={siteConfig.ecosystemSites.digital.url}
-                className="rounded-lg px-3 py-2.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50"
-                rel="noopener noreferrer"
+                {item.label}
+              </Link>
+            ))}
+            <p className="mt-3 px-3 text-sm text-[var(--ink-soft)]">Ещё</p>
+            {secondaryNav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-3 py-2.5 text-base text-[var(--ink-soft)]"
                 onClick={closeMenu}
               >
-                {siteConfig.ecosystemSites.digital.label}
-              </a>
-            </nav>
-
-            <div className="mt-4 flex flex-col gap-2 border-t border-slate-100 pt-4">
-              <a
-                href={formatPhoneHref(siteConfig.phone)}
-                className="inline-flex items-center gap-2 px-3 py-2 text-base font-semibold text-[var(--brand-accent)]"
-              >
-                <Phone className="size-4" aria-hidden />
-                {siteConfig.phone}
-              </a>
+                {item.label}
+              </Link>
+            ))}
+            <div className="mt-4 flex flex-col gap-2 border-t border-[var(--line)] pt-4">
               <Button
                 type="button"
                 variant="outline"
@@ -161,7 +146,6 @@ export function Header() {
                   openEva(true);
                 }}
               >
-                <Sparkles className="mr-2 size-4" aria-hidden />
                 Спросить Эву
               </Button>
               <Button

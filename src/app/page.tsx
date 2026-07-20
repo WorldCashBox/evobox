@@ -1,20 +1,16 @@
 import { Hero } from "@/components/sections/Hero";
-import { HomePromosSection } from "@/components/sections/HomePromosSection";
-import { HomeOffersSection } from "@/components/sections/HomeOffersSection";
-import { HomeCategoriesSection } from "@/components/sections/HomeCategoriesSection";
-import { HomeBenefitsSection } from "@/components/sections/HomeBenefitsSection";
+import { HomePathsSection } from "@/components/sections/HomePathsSection";
+import { HomeSpotlightSection } from "@/components/sections/HomeSpotlightSection";
 import { EquipmentSection } from "@/components/sections/EquipmentSection";
-import { HomeSolutionsSection } from "@/components/sections/HomeSolutionsSection";
-import { PartnerServicesSection } from "@/components/sections/PartnerServicesSection";
+import { HomeTrustSection } from "@/components/sections/HomeTrustSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContactSection } from "@/components/sections/ContactSection";
-import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: "EVOBOX — купить кассу Эвотор во Владивостоке",
   description:
-    "Полный каталог Эвотор: смарт-терминалы, ФН, периферия, акции, рассрочка и запуск под ключ. Цены как на официальном сайте. Ассистент Эва поможет подобрать модель.",
+    "Смарт-терминалы Эвотор: подбор, комплект, запуск под ключ и поддержка. Ассистент Эва поможет выбрать модель.",
   path: "/",
   keywords: [
     "купить Эвотор Владивосток",
@@ -29,16 +25,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <HomePromosSection />
-      <HomeOffersSection />
-      <HomeCategoriesSection />
-      <HomeBenefitsSection />
+      <HomePathsSection />
+      <HomeSpotlightSection />
       <EquipmentSection />
-      <HomeSolutionsSection />
-      <PartnerServicesSection />
+      <HomeTrustSection />
       <CTASection />
       <ContactSection />
-      <p className="sr-only">{siteConfig.companyDescription}</p>
     </>
   );
 }
