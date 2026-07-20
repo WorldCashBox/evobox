@@ -2,8 +2,8 @@ name: Import Evotor products
 
 on:
   schedule:
-    # Пн и Чт 06:00 Europe/Moscow (UTC+3) → 03:00 UTC
-    - cron: "0 3 * * 1,4"
+    # Пн и Чт 08:00 Asia/Vladivostok (UTC+10) → 22:00 UTC предыдущего дня (вс/ср)
+    - cron: "0 22 * * 0,3"
   workflow_dispatch:
 
 permissions:

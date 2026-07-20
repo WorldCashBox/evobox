@@ -91,9 +91,9 @@ npm run import:products
 
 Он пишет `src/data/import-debug.json` + `import-diff.json` и мержит цены/новые SKU в `products.imported.json`.
 
-**Cron:** GitHub Actions `.github/workflows/import-evotor-products.yml` — пн/чт 06:00 МСК; при изменениях коммит в `main` → autodeploy.
+**Cron:** GitHub Actions `.github/workflows/import-evotor-products.yml` — пн/чт **08:00 Владивосток**; при изменениях коммит в `main` → autodeploy.
 
-**Новости:** ingest с `evotor.ru/news/` → Content Hub drafts (адаптация, не копипаст) — cron в репо Content Hub (`ingest-evotor-news.yml`, ежедневно 07:00 МСК).
+**Новости:** ingest с `evotor.ru/news/` → Content Hub drafts (адаптация, не копипаст) — cron в репо Content Hub (`ingest-evotor-news.yml`, ежедневно **09:00 Владивосток**).
 ## Заявки и email
 
 - Обработка: `src/lib/lead/submitLead.ts` (валидация → email → SBIS-заглушка)
