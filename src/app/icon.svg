@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#0d9488"/>
-  <text x="16" y="22" text-anchor="middle" fill="white" font-size="15" font-family="system-ui,sans-serif" font-weight="700">E</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <!-- EVOBOX mark: signal orange E, transparent bg -->
+  <path
+    fill="#FF6600"
+    d="M6 5h20v5.2H12.2v3.4H24.5v4.8H12.2v3.6H26.2V27H6V5Z"
+  />
 </svg>

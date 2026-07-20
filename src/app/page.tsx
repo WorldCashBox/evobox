@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { HomePathsSection } from "@/components/sections/HomePathsSection";
+import { HomeSpotlightSection } from "@/components/sections/HomeSpotlightSection";
 import { EquipmentSection } from "@/components/sections/EquipmentSection";
 import { HomeTrustSection } from "@/components/sections/HomeTrustSection";
 import { CTASection } from "@/components/sections/CTASection";
@@ -9,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "EVOBOX — купить кассу Эвотор во Владивостоке",
   description:
-    "Кассы Эвотор с ценами как на официальном сайте. Каталог, акции, рассрочка и запуск под ключ. Ассистент Эва поможет подобрать модель.",
+    "Смарт-терминалы Эвотор: подбор, комплект, запуск под ключ и поддержка. Ассистент Эва поможет выбрать модель.",
   path: "/",
   keywords: [
     "купить Эвотор Владивосток",
@@ -25,6 +26,7 @@ export default function HomePage() {
     <>
       <Hero />
       <HomePathsSection />
+      <HomeSpotlightSection />
       <EquipmentSection />
       <HomeTrustSection />
       <CTASection />

@@ -10,6 +10,7 @@ import {
 import { buildMetadata, baseUrl } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
 import { ProductLeadSection } from "@/components/catalog/ProductLeadSection";
+import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/ui/LeadForm";
@@ -67,7 +68,7 @@ export default function ProductPage({ params }: PageProps) {
       <section className="py-12 sm:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="relative aspect-square max-h-[440px] overflow-hidden rounded-2xl border border-slate-200 bg-white lg:max-h-none">
+            <div className="hero-enter-media relative aspect-square max-h-[440px] overflow-hidden rounded-2xl border border-slate-200 bg-white lg:max-h-none">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -77,7 +78,7 @@ export default function ProductPage({ params }: PageProps) {
                 priority
               />
             </div>
-            <div>
+            <div className="hero-enter hero-enter-d1">
               <p className="text-sm font-medium text-[var(--brand-accent)]">{product.category}</p>
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
                 {product.name}
@@ -149,12 +150,14 @@ export default function ProductPage({ params }: PageProps) {
       {related.length > 0 && (
         <section className="border-t border-slate-200 bg-white py-14">
           <Container>
-            <h2 className="text-xl font-semibold text-slate-900">С этим часто берут</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {related.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
+            <Reveal>
+              <h2 className="text-xl font-semibold text-slate-900">С этим часто берут</h2>
+              <div className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+            </Reveal>
           </Container>
         </section>
       )}

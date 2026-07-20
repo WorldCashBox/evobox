@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { Onest, Unbounded } from "next/font/google";
+import "@fontsource/golos-text/500.css";
+import "@fontsource/golos-text/600.css";
+import "@fontsource/golos-text/700.css";
+import "@fontsource/golos-text/800.css";
 import { YandexMetrika } from "@/components/analytics/YandexMetrika";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { ClientShell } from "@/components/layout/ClientShell";
@@ -10,20 +13,6 @@ import { organizationJsonLd } from "@/lib/schema";
 import "./globals.css";
 
 const yandexVerification = process.env.YANDEX_WEBMASTER_VERIFICATION?.trim();
-
-const display = Unbounded({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-display",
-  weight: ["500", "600", "700", "800"],
-  display: "swap",
-});
-
-const body = Onest({
-  subsets: ["cyrillic", "latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
@@ -78,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={`${display.variable} ${body.variable}`}>
+    <html lang="ru">
       <body className="font-body min-h-screen antialiased">
         <JsonLd data={organizationJsonLd()} />
         <YandexMetrika />

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { MessageCircle, Sparkles, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 import { businessTypes, evaFaq, matchEvaFaq } from "@/data/eva";
@@ -32,7 +32,7 @@ export function EvaAssistant() {
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
   const [messages, setMessages] = useState<ChatMsg[]>([
-    { role: "eva", text: "Я Эва — помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
+    { role: "eva", text: "Я Эва. Помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
   ]);
   const [input, setInput] = useState("");
 
@@ -53,7 +53,7 @@ export function EvaAssistant() {
     setBusinessId(null);
     setNeeds([]);
     setMessages([
-      { role: "eva", text: "Я Эва — помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
+      { role: "eva", text: "Я Эва. Помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
     ]);
     setInput("");
   }
@@ -85,14 +85,13 @@ export function EvaAssistant() {
         type="button"
         onClick={() => openEva(false)}
         className={cn(
-          "fixed bottom-5 right-5 z-[var(--z-eva)] flex items-center gap-2 rounded-full bg-[var(--signal)] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-orange-500/25 transition hover:bg-[var(--signal-hover)]",
-          isOpen && "pointer-events-none opacity-0",
+          "btn-press motion-fab-enter fixed bottom-5 right-5 z-[var(--z-eva)] rounded-md bg-[var(--signal)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--signal-hover)]",
+          isOpen && "pointer-events-none invisible",
         )}
         aria-label="Открыть ассистента Эву"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
-        <Sparkles className="size-4" aria-hidden />
         Эва
       </button>
 
@@ -107,18 +106,19 @@ export function EvaAssistant() {
       >
         <DialogContent
           showCloseButton={false}
+          motion="corner"
           className={cn(
             "fixed bottom-5 right-5 left-auto top-auto z-[var(--z-eva)] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl border border-[var(--line)] p-0 shadow-2xl",
           )}
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--ink)] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex size-10 items-center justify-center rounded-full bg-[var(--signal)] font-display text-lg font-bold">
+              <div className="flex size-9 items-center justify-center rounded-md bg-[var(--signal)] font-display text-sm font-bold">
                 Э
               </div>
               <div>
                 <DialogTitle className="font-display text-sm font-semibold text-white">Эва</DialogTitle>
-                <p className="text-xs text-white/65">Ассистент EVOBOX · Эвотор</p>
+                <p className="text-xs text-white/65">Ассистент EVOBOX</p>
               </div>
             </div>
             <DialogClose
@@ -133,20 +133,17 @@ export function EvaAssistant() {
             {step === "welcome" && (
               <div className="space-y-4">
                 <p className="text-sm leading-relaxed text-[var(--ink-soft)]">
-                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong> — помогу подобрать кассу
+                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong>. Помогу подобрать кассу
                   Эвотор под ваш бизнес во Владивостоке.
                 </p>
                 <Button type="button" className="w-full" onClick={() => setStep("business")}>
                   Подобрать кассу
                 </Button>
                 <Button type="button" variant="outline" className="w-full" onClick={() => setStep("chat")}>
-                  <MessageCircle className="mr-2 size-4" />
                   Задать вопрос
                 </Button>
                 <div className="space-y-2">
-                  <p className="font-display text-[0.65rem] font-semibold uppercase tracking-wider text-[var(--ink-soft)]/50">
-                    Частые вопросы
-                  </p>
+                  <p className="text-sm text-[var(--ink-soft)]">Частые вопросы</p>
                   {evaFaq.slice(0, 4).map((f) => (
                     <button
                       key={f.question}
@@ -214,7 +211,7 @@ export function EvaAssistant() {
             {step === "result" && (
               <div className="space-y-4">
                 <p className="text-sm text-[var(--ink-soft)]">
-                  Вот что обычно подходит. Цены — «от», как у Эвотор.
+                  Вот что обычно подходит. Цены «от», как у Эвотор.
                 </p>
                 <div className="space-y-3">
                   {recommendations.map((p) =>

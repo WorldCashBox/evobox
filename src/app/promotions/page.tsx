@@ -5,12 +5,13 @@ import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 
 export const metadata = buildMetadata({
   title: "Акции на кассы Эвотор во Владивостоке",
   description:
-    "Актуальные акции EVOBOX на смарт-терминалы Эвотор, ФН и бонусы Маркета. Цены и условия сверяем с официальным прайсом.",
+    "Актуальные акции EVOBOX на смарт-терминалы Эвотор, ФН и бонусы Маркета. Условия подтвердим на день заявки.",
   path: "/promotions",
   keywords: ["акции Эвотор", "купить кассу со скидкой", "ФН акция", "EVOBOX Владивосток"],
 });
@@ -28,11 +29,8 @@ export default function PromotionsPage() {
       <section className="py-14 sm:py-20">
         <Container>
           <div className="grid gap-6 lg:grid-cols-3">
-            {items.map((p) => (
-              <article
-                key={p.slug}
-                className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
-              >
+            {items.map((p, i) => (
+              <Reveal key={p.slug} as="article" delay={i * 60} className="card-lift flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[var(--brand-accent)]/40 hover:shadow-md">
                 {p.badge ? (
                   <span className="w-fit rounded-full bg-[var(--brand-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-accent-hover)]">
                     {p.badge}
@@ -49,14 +47,14 @@ export default function PromotionsPage() {
                     <ArrowRight className="ml-2 size-4" aria-hidden />
                   </Link>
                 </Button>
-              </article>
+              </Reveal>
             ))}
           </div>
         </Container>
       </section>
       <CtaBand
         title="Нужна актуальная цена по акции?"
-        description="Оставьте заявку — менеджер сверит условия с официальным предложением Эвотор и подберёт комплект."
+        description="Оставьте заявку — менеджер подтвердит условия акции и подберёт комплект под вашу точку."
       />
     </>
   );

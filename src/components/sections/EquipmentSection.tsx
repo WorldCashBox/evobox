@@ -2,36 +2,38 @@ import Link from "next/link";
 import { homeAnchors } from "@/data/navigation";
 import { getLandingEquipment } from "@/data/products";
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/button";
+import { Reveal } from "@/components/motion/Reveal";
 import { ProductCard } from "@/components/ui/ProductCard";
 
 export function EquipmentSection() {
-  const list = getLandingEquipment().slice(0, 6);
+  const list = getLandingEquipment().slice(0, 5);
+  const [lead, ...rest] = list;
 
   return (
-    <section id={homeAnchors.equipment} className="scroll-mt-24 bg-[var(--paper-muted)] py-16 sm:py-20">
+    <section id={homeAnchors.equipment} className="scroll-mt-24 bg-[var(--paper-muted)] py-16 sm:py-24">
       <Container>
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <Reveal className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-xl">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink-accent">
-              Оборудование
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
               Линейка Эвотор
             </h2>
-            <p className="mt-3 text-pretty text-[var(--ink-soft)]">
-              Цены «от» — как на официальном сайте. Комплект и акции уточним под вашу точку.
+            <p className="mt-3 text-pretty text-base text-[var(--ink-soft)]">
+              Цены «от» — ориентир. Комплект и акции уточним под вашу точку.
             </p>
           </div>
-          <Button asChild variant="outline">
-            <Link href="/catalog">Весь каталог</Link>
-          </Button>
-        </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
+          <Link
+            href="/catalog"
+            className="text-sm font-semibold text-ink-accent underline-offset-4 hover:underline"
+          >
+            Весь каталог
+          </Link>
+        </Reveal>
+        <Reveal delay={80} className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          {lead ? <ProductCard product={lead} featured /> : null}
+          {rest.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

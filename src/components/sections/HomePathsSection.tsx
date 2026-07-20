@@ -1,58 +1,73 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { getActivePromotions } from "@/data/promotions";
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
 
 const paths = [
-  { href: "/catalog", title: "Каталог", desc: "Терминалы, ФН, периферия" },
-  { href: "/offers/installment", title: "Рассрочка", desc: "3 или 6 месяцев" },
-  { href: "/offers/easy-start", title: "Под ключ", desc: "От кассы до чека" },
-  { href: "/solutions", title: "Отрасли", desc: "Магазин, кафе, выезд" },
+  {
+    href: "/catalog",
+    title: "Каталог",
+    desc: "Терминалы, ФН, периферия и расходники с ценами «от» как у Эвотор.",
+  },
+  {
+    href: "/offers/installment",
+    title: "Рассрочка",
+    desc: "3 или 6 месяцев без лишней бюрократии. Подтвердим условия до оплаты.",
+  },
+  {
+    href: "/offers/easy-start",
+    title: "Под ключ",
+    desc: "Касса, ФН, регистрация ККТ и обучение: от коробки до первого чека.",
+  },
+  {
+    href: "/solutions",
+    title: "Отрасли",
+    desc: "Магазин, кафе, услуги, выезд. Сценарий под вашу точку, не шаблон.",
+  },
 ] as const;
 
 export function HomePathsSection() {
   const topPromo = getActivePromotions()[0];
 
   return (
-    <section id={homeAnchors.paths} className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-16">
+    <section
+      id={homeAnchors.paths}
+      className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--paper)] py-16 sm:py-24"
+    >
       <Container>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink-accent">
-              Куда дальше
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
-              Выберите путь
-            </h2>
-          </div>
+        <Reveal className="flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+            Что нужно сейчас
+          </h2>
           {topPromo ? (
             <Link
               href={`/promotions/${topPromo.slug}`}
-              className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-accent"
+              className="shrink-0 text-sm font-medium text-[var(--ink-soft)] underline-offset-4 hover:text-ink-accent hover:underline"
             >
               Акция: {topPromo.shortTitle}
-              <ArrowUpRight className="size-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           ) : null}
-        </div>
+        </Reveal>
 
-        <ul className="mt-10 grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid gap-0 border-t border-[var(--line)] sm:grid-cols-2 lg:grid-cols-4">
           {paths.map((p, i) => (
-            <li key={p.href} className="border-t border-[var(--line)] sm:border-t-0 sm:border-l sm:first:border-l-0">
+            <Reveal key={p.href} as="li" delay={i * 50} className="border-b border-[var(--line)] sm:border-b-0 sm:border-r sm:last:border-r-0">
               <Link
                 href={p.href}
-                className="group flex h-full flex-col px-0 py-5 sm:px-5 sm:py-2 lg:px-6"
+                className="group flex h-full flex-col px-0 py-7 sm:px-6 sm:py-8 lg:px-7"
               >
-                <span className="font-display text-[0.65rem] font-semibold tabular-nums tracking-widest text-[var(--ink-soft)]/40">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="mt-3 font-display text-lg font-bold text-[var(--ink)] transition group-hover:text-ink-accent">
+                <span className="path-lift font-display text-xl font-bold text-[var(--ink)] group-hover:text-ink-accent sm:text-2xl">
                   {p.title}
                 </span>
-                <span className="mt-1 text-sm text-[var(--ink-soft)]/80">{p.desc}</span>
+                <span className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-[0.95rem]">
+                  {p.desc}
+                </span>
+                <span className="path-cta mt-6 text-sm font-semibold text-ink-accent opacity-0 group-hover:opacity-100">
+                  Перейти
+                </span>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </Container>

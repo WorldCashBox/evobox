@@ -3,50 +3,64 @@
 @tailwind utilities;
 
 /*
- * EVOBOX — retail hardware
- * Ink floor, paper surfaces, Evotor signal orange.
- * Text on paper uses --ink-accent (darker) for WCAG; buttons keep bright --signal.
+ * EVOBOX — кассовый зал / порт Владивосток
+ * Тёплый уголь, белая рабочая поверхность, сигнал Эвотор только на действиях.
  */
 :root {
-  --ink: #12100e;
-  --ink-soft: #2a2622;
-  --paper: #faf8f5;
-  --paper-muted: #efebe4;
-  --line: rgba(18, 16, 14, 0.1);
+  --ink: #161311;
+  --ink-soft: #3d3832;
+  --paper: #ffffff;
+  --paper-muted: #f1f1ef;
+  --line: rgba(22, 19, 17, 0.12);
   --signal: #ff6600;
-  --signal-hover: #e85c00;
+  --signal-hover: #e05500;
   --signal-bright: #ff8533;
-  --ink-accent: #b84700;
-  --ink-accent-soft: rgba(184, 71, 0, 0.12);
+  --ink-accent: #9a3f00;
+  --ink-accent-soft: rgba(154, 63, 0, 0.1);
   --mint: #0d8a4a;
   --mint-dark: #0a6e3b;
 
-  /* Compat aliases used across the codebase */
   --background: var(--paper);
   --foreground: var(--ink);
   --surface: #ffffff;
   --surface-muted: var(--paper-muted);
   --brand-dark: var(--ink);
-  --brand-dark-soft: var(--ink-soft);
+  --brand-dark-soft: #241f1a;
   --brand-accent: var(--signal);
   --brand-accent-hover: var(--signal-hover);
   --brand-accent-bright: var(--signal-bright);
   --brand-accent-soft: var(--ink-accent-soft);
   --brand-yellow: var(--signal);
   --brand-yellow-bright: var(--signal-bright);
-  --brand-amber-glow: rgba(255, 102, 0, 0.35);
+  --brand-amber-glow: rgba(255, 102, 0, 0.2);
   --evo-green: var(--mint);
   --evo-green-dark: var(--mint-dark);
   --evo-orange: var(--signal);
   --evo-orange-hover: var(--signal-hover);
-  --eva-glow: rgba(255, 102, 0, 0.28);
+  --eva-glow: transparent;
 
   --z-header: 50;
   --z-eva: 90;
   --z-modal: 100;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
+  --header-h: 3.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  /* Motion — marketing register: purposeful, not frantic */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 160ms;
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-enter: 520ms;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 4rem;
+  }
 }
 
 html {
@@ -58,11 +72,32 @@ html {
     scroll-behavior: auto;
   }
 
-  .hero-ambient,
-  .hero-rise,
-  .reveal-up {
+  .hero-terminal-drift,
+  .hero-light-refract,
+  .hero-light-refract-rim,
+  .hero-glow-orbit,
+  .hero-glow-core,
+  .hero-glow-ring,
+  .hero-headline-glow,
+  .hero-enter,
+  .hero-enter-bold,
+  .hero-enter-media,
+  .motion-fab-enter,
+  .motion-dialog-overlay,
+  .motion-dialog-center,
+  .motion-dialog-corner,
+  .motion-nav-panel {
     animation: none !important;
+  }
+
+  .motion-reveal-pending {
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .btn-press:active,
+  .card-lift:hover,
+  .hero-parallax-live {
     transform: none !important;
   }
 }
@@ -73,53 +108,223 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: "Golos Text", system-ui, sans-serif;
 }
 
 .font-body {
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Hero atmosphere — slow light sweep, not purple glow */
-.hero-ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 50% at 70% 40%, rgba(255, 102, 0, 0.18), transparent 55%),
-    radial-gradient(ellipse 45% 40% at 15% 80%, rgba(255, 140, 60, 0.08), transparent 50%),
-    linear-gradient(165deg, #0a0908 0%, #1a140f 48%, #0d0b0a 100%);
-}
-
-.hero-ambient::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 40%,
-    rgba(255, 102, 0, 0.06) 50%,
-    transparent 60%
-  );
-  animation: hero-sweep 14s ease-in-out infinite;
-}
-
-@keyframes hero-sweep {
+/* Терминал «дышит» — transform only */
+@keyframes terminal-drift {
   0%,
   100% {
-    transform: translateX(-8%);
-    opacity: 0.5;
+    transform: translateY(0) rotate(-0.4deg);
   }
   50% {
-    transform: translateX(10%);
+    transform: translateY(-10px) rotate(0.35deg);
+  }
+}
+
+.hero-terminal-drift {
+  animation: terminal-drift 7s ease-in-out infinite;
+  transform-origin: 50% 80%;
+}
+
+.hero-terminal-img {
+  filter: drop-shadow(0 28px 64px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 48px rgba(255, 102, 0, 0.14));
+}
+
+/* —— Hero stage —— */
+.hero-bg-base {
+  background: linear-gradient(145deg, #0a0806 0%, #1a1208 38%, #241306 72%, #120a06 100%);
+}
+
+.hero-bg-warm {
+  background: radial-gradient(ellipse 90% 70% at 88% 32%, rgba(255, 102, 0, 0.32) 0%, transparent 58%);
+}
+
+.hero-bg-cool {
+  background: radial-gradient(ellipse 50% 45% at 8% 78%, rgba(255, 160, 90, 0.1) 0%, transparent 52%);
+}
+
+.hero-bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, #000 20%, transparent 72%);
+  opacity: 0.55;
+}
+
+.hero-floor-fade {
+  background: linear-gradient(to top, var(--paper) 0%, transparent 100%);
+}
+
+.hero-glow-core {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 102, 0, 0.38) 0%, transparent 68%);
+  filter: blur(32px);
+  animation: hero-glow-breathe 5s ease-in-out infinite;
+}
+
+.hero-glow-orbit {
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    transparent 0deg,
+    rgba(255, 102, 0, 0.12) 70deg,
+    rgba(255, 180, 120, 0.18) 120deg,
+    transparent 200deg
+  );
+  opacity: 0.85;
+  animation: hero-orbit-spin 28s linear infinite;
+}
+
+.hero-glow-ring {
+  border: 1px solid rgba(255, 140, 80, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(255, 102, 0, 0.08),
+    0 0 48px rgba(255, 102, 0, 0.12);
+  animation: hero-ring-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes hero-glow-breathe {
+  0%,
+  100% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.28);
     opacity: 1;
   }
 }
 
-@keyframes hero-rise {
+@keyframes hero-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-ring-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+
+.hero-parallax-live {
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+
+.hero-headline-glow {
+  background: linear-gradient(
+    120deg,
+    #ffffff 0%,
+    #ffd4b8 28%,
+    var(--signal-bright) 52%,
+    #ffffff 78%,
+    #ffe8d6 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-headline-shimmer 7s ease-in-out infinite;
+}
+
+@keyframes hero-headline-shimmer {
+  0%,
+  100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+.hero-cta-glow {
+  box-shadow:
+    0 0 0 1px rgba(255, 140, 60, 0.35),
+    0 12px 32px rgba(255, 102, 0, 0.35);
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta-glow:hover {
+    box-shadow:
+      0 0 0 1px rgba(255, 160, 90, 0.5),
+      0 16px 40px rgba(255, 102, 0, 0.45);
+  }
+}
+
+/* Тёплый «рефлект» — усилен для bold hero */
+.hero-light-refract {
+  position: absolute;
+  inset: -25%;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    transparent 0%,
+    rgba(255, 102, 0, 0.1) 34%,
+    rgba(255, 170, 110, 0.16) 49.5%,
+    rgba(255, 102, 0, 0.09) 64%,
+    transparent 100%
+  );
+  animation: hero-refract-drift 14s ease-in-out infinite;
+}
+
+.hero-light-refract-rim {
+  position: absolute;
+  inset: -35% -12% 35% -12%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% 100%,
+    transparent 0deg,
+    rgba(255, 102, 0, 0.14) 55deg,
+    rgba(255, 160, 90, 0.2) 95deg,
+    transparent 140deg
+  );
+  animation: hero-refract-rim 18s ease-in-out infinite alternate;
+}
+
+@keyframes hero-refract-drift {
+  0%,
+  100% {
+    transform: translateX(-6%) skewX(-2deg) scale(1.05);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateX(7%) skewX(1deg) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes hero-refract-rim {
+  0% {
+    transform: rotate(-2deg) scale(1);
+  }
+  100% {
+    transform: rotate(3deg) scale(1.06);
+  }
+}
+
+/* —— Entrances —— */
+@keyframes motion-fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -127,24 +332,254 @@ body {
   }
 }
 
-.hero-rise {
-  animation: hero-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes motion-fade-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(28px) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
 }
 
-.hero-rise-delay-1 {
-  animation-delay: 0.1s;
-}
-.hero-rise-delay-2 {
-  animation-delay: 0.2s;
-}
-.hero-rise-delay-3 {
-  animation-delay: 0.32s;
+@keyframes hero-enter-bold {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Thin “receipt / cash drawer” edge */
-.receipt-edge {
-  height: 3px;
-  background: linear-gradient(90deg, var(--signal) 0%, var(--signal-bright) 40%, transparent 100%);
+@keyframes motion-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes motion-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-dialog-center-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 10px)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes motion-dialog-center-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.97);
+  }
+}
+
+@keyframes motion-dialog-corner-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes motion-dialog-corner-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+@keyframes motion-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes motion-fab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-enter {
+  animation: motion-fade-up var(--duration-enter) var(--ease-out) both;
+}
+
+.hero-enter-bold {
+  animation: hero-enter-bold 680ms var(--ease-out) both;
+}
+
+.hero-enter-media {
+  animation: motion-fade-scale 820ms var(--ease-out) both;
+  animation-delay: 180ms;
+  transform-origin: 50% 70%;
+}
+
+.hero-enter-d1 {
+  animation-delay: 60ms;
+}
+.hero-enter-d2 {
+  animation-delay: 120ms;
+}
+.hero-enter-d3 {
+  animation-delay: 180ms;
+}
+.hero-enter-d4 {
+  animation-delay: 240ms;
+}
+.hero-enter-d5 {
+  animation-delay: 360ms;
+}
+
+/* Scroll reveal: applied only after JS arms below-fold nodes */
+.motion-reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.motion-reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-enter) var(--ease-out),
+    transform var(--duration-enter) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.motion-dialog-overlay[data-state="open"] {
+  animation: motion-overlay-in var(--duration-fast) var(--ease-out) both;
+}
+
+.motion-dialog-overlay[data-state="closed"] {
+  animation: motion-overlay-out 180ms var(--ease-out) both;
+}
+
+.motion-dialog-center[data-state="open"] {
+  animation: motion-dialog-center-in var(--duration-base) var(--ease-out) both;
+}
+
+.motion-dialog-center[data-state="closed"] {
+  animation: motion-dialog-center-out 200ms var(--ease-out) both;
+}
+
+.motion-dialog-corner[data-state="open"] {
+  animation: motion-dialog-corner-in var(--duration-base) var(--ease-drawer) both;
+}
+
+.motion-dialog-corner[data-state="closed"] {
+  animation: motion-dialog-corner-out 200ms var(--ease-drawer) both;
+}
+
+.motion-nav-panel {
+  animation: motion-nav-in var(--duration-fast) var(--ease-out) both;
+}
+
+.motion-fab-enter {
+  animation: motion-fab-in 480ms var(--ease-out) both;
+  animation-delay: 700ms;
+}
+
+.motion-header {
+  transition:
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.motion-header-scrolled {
+  box-shadow: 0 1px 0 rgba(22, 19, 17, 0.06), 0 8px 24px rgba(22, 19, 17, 0.06);
+}
+
+/* Interactive feedback */
+.btn-press {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.card-lift {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-press:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  .card-media-zoom {
+    transition: transform 480ms var(--ease-out);
+  }
+
+  .group:hover .card-media-zoom {
+    transform: scale(1.04);
+  }
+
+  .card-lift:hover {
+    transform: translateY(-3px);
+  }
+
+  .path-lift {
+    transition:
+      color var(--duration-fast) ease,
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .group:hover .path-lift {
+    transform: translateX(3px);
+  }
+
+  .path-cta {
+    transition:
+      opacity var(--duration-fast) ease,
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .group:hover .path-cta {
+    transform: translateX(4px);
+  }
 }
 
 @layer utilities {

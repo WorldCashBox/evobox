@@ -1,70 +1,85 @@
+import Image from "next/image";
 import Link from "next/link";
 import { homeAnchors } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
 import { Container } from "@/components/layout/Container";
+import { Reveal } from "@/components/motion/Reveal";
 
 const points = [
-  "Цены «от» сверяем с официальным прайсом Эвотор",
-  "ФН, ОФД, регистрация ККТ и обучение — в одном контуре",
-  "Эва подскажет модель, менеджер подтвердит условия",
+  {
+    title: "Прайс как у Эвотор",
+    text: "Цены «от» и акции фиксируем до оплаты. Комплект согласуем под вашу точку.",
+  },
+  {
+    title: "Запуск в одном контуре",
+    text: "ФН, ОФД, регистрация ККТ и обучение кассиров: без сборной солянки подрядчиков.",
+  },
+  {
+    title: "Эва и менеджер",
+    text: "Ассистент подскажет модель за пару вопросов. Живой специалист подтвердит условия.",
+  },
 ];
 
 export function HomeTrustSection() {
   return (
-    <section id={homeAnchors.trust} className="scroll-mt-24 bg-[var(--ink)] py-16 text-white sm:py-20">
+    <section id={homeAnchors.trust} className="scroll-mt-24 bg-[var(--ink)] py-16 text-white sm:py-24">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-5">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[var(--signal-bright)]">
-              EVOBOX
-            </p>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              Не коробка с кассой — запуск точки
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Не коробка с кассой: запуск точки
             </h2>
-            <p className="mt-4 text-pretty text-white/65">
+            <p className="mt-5 text-pretty text-base leading-relaxed text-white/65 sm:text-lg">
               Работаем во Владивостоке как партнёр Эвотор. От подбора модели до первых чеков.
             </p>
             <a
               href={formatPhoneHref(siteConfig.phone)}
-              className="mt-6 inline-flex font-display text-lg font-semibold text-[var(--signal-bright)] hover:underline"
+              className="mt-8 inline-block font-display text-2xl font-semibold text-white transition-colors hover:text-[var(--signal-bright)]"
             >
               {siteConfig.phone}
             </a>
-          </div>
-          <ul className="space-y-0 lg:col-span-7">
-            {points.map((text, i) => (
-              <li
-                key={text}
-                className="flex gap-4 border-t border-white/10 py-5 first:border-t-0 first:pt-0"
-              >
-                <span className="font-display text-sm tabular-nums text-[var(--signal)]">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="text-base leading-relaxed text-white/85 sm:text-lg">{text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mt-12 flex flex-wrap gap-4 border-t border-white/10 pt-8">
-          <Link
-            href="/services"
-            className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline"
-          >
-            Сервисы
-          </Link>
-          <Link
-            href="/offers"
-            className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline"
-          >
-            Рассрочка и трейд-ин
-          </Link>
-          <Link
-            href="/contacts"
-            className="text-sm font-semibold text-white/70 underline-offset-4 hover:text-white hover:underline"
-          >
-            Контакты
-          </Link>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/55">
+              <Link href="/services" className="transition-colors hover:text-white">
+                Сервисы
+              </Link>
+              <Link href="/offers" className="transition-colors hover:text-white">
+                Рассрочка и трейд-ин
+              </Link>
+              <Link href="/contacts" className="transition-colors hover:text-white">
+                Контакты
+              </Link>
+            </div>
+          </Reveal>
+
+          <Reveal delay={100} className="relative lg:col-span-7">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-[#1a1612] sm:aspect-[16/11]">
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    "radial-gradient(ellipse 50% 45% at 50% 48%, #f3eee8 0%, #6a5f55 32%, #1a1612 62%)",
+                }}
+                aria-hidden
+              />
+              <Image
+                src="/images/hero-terminal-photoroom.png"
+                alt="Смарт-терминал Эвотор"
+                fill
+                className="object-contain object-center p-6 sm:p-10 drop-shadow-[0_20px_40px_rgba(0,0,0,0.35)]"
+                sizes="(max-width: 1024px) 100vw, 55vw"
+                quality={95}
+              />
+            </div>
+            <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+              {points.map((p) => (
+                <li key={p.title}>
+                  <p className="font-display text-base font-bold text-white">{p.title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">{p.text}</p>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
       </Container>
     </section>

@@ -1,9 +1,9 @@
 "use client";
 
-import { Menu, Phone, Sparkles, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 import { mainNav, secondaryNav } from "@/data/navigation";
@@ -19,6 +19,14 @@ export function Header() {
   const { openModal } = useLeadModal();
   const { openEva } = useEva();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   function closeMenu() {
     setOpen(false);
@@ -29,8 +37,13 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-[var(--z-header)] border-b border-[var(--line)] bg-[var(--paper)]/90 backdrop-blur-md">
-      <Container className="flex h-14 items-center justify-between gap-3 sm:h-16">
+    <header
+      className={cn(
+        "motion-header sticky top-0 z-[var(--z-header)] border-b border-[var(--line)] bg-[var(--paper)]/95 backdrop-blur-md",
+        scrolled && "motion-header-scrolled",
+      )}
+    >
+      <Container className="flex h-[var(--header-h)] items-center justify-between gap-3">
         <BrandMark size="md" onClick={closeMenu} className="text-[var(--ink)]" />
 
         <nav
@@ -71,7 +84,6 @@ export function Header() {
             className="hidden text-ink-accent hover:bg-[var(--ink-accent-soft)] lg:inline-flex"
             onClick={() => openEva(true)}
           >
-            <Sparkles className="size-3.5" aria-hidden />
             Эва
           </Button>
 
@@ -93,7 +105,10 @@ export function Header() {
       </Container>
 
       {open && (
-        <div id="mobile-nav" className="border-t border-[var(--line)] bg-[var(--paper)] lg:hidden">
+        <div
+          id="mobile-nav"
+          className="motion-nav-panel border-t border-[var(--line)] bg-[var(--paper)] lg:hidden"
+        >
           <Container className="flex flex-col gap-1 py-4">
             {mainNav.map((item) => (
               <Link
@@ -110,9 +125,7 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <p className="mt-3 px-3 text-xs font-semibold uppercase tracking-wider text-[var(--ink-soft)]/60">
-              Ещё
-            </p>
+            <p className="mt-3 px-3 text-sm text-[var(--ink-soft)]">Ещё</p>
             {secondaryNav.map((item) => (
               <Link
                 key={item.href}

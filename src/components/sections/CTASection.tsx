@@ -1,30 +1,30 @@
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
+import { Reveal } from "@/components/motion/Reveal";
 import { LeadForm } from "@/components/ui/LeadForm";
 
 export function CTASection() {
   return (
-    <Section id={homeAnchors.leadForm} className="bg-[var(--paper-muted)]">
+    <Section id={homeAnchors.leadForm} className="bg-[var(--paper)]">
       <Container>
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-14">
-          <div>
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-ink-accent">
-              Заявка
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
               Перезвоним и подберём кассу
             </h2>
             <p className="mt-4 max-w-md text-pretty leading-relaxed text-[var(--ink-soft)]">
-              Опишите нишу — предложим модель Эвотор, ФН и сроки запуска. Без лишней бюрократии.
+              Опишите нишу - предложим модель Эвотор, ФН и сроки запуска.
             </p>
-          </div>
-          <LeadForm
-            formType="request"
-            className="border-[var(--line)] bg-white shadow-sm"
-            title="Оставить заявку"
-            submitLabel="Отправить"
-          />
+          </Reveal>
+          <Reveal delay={80} className="lg:col-span-7">
+            <LeadForm
+              formType="request"
+              className="border-[var(--line)] bg-[var(--paper-muted)] shadow-none"
+              title="Оставить заявку"
+              submitLabel="Отправить"
+            />
+          </Reveal>
         </div>
       </Container>
     </Section>
