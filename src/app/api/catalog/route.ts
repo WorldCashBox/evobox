@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { listProducts } from "@/lib/catalog";
 
 /** Public slim catalog for client widgets (Eva). Runtime merges over seed. */
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const products = await listProducts();
   const slim = products.map((p) => ({
@@ -18,7 +20,7 @@ export async function GET() {
     { products: slim },
     {
       headers: {
-        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        "Cache-Control": "private, no-store",
       },
     },
   );
