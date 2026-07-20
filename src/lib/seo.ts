@@ -9,7 +9,7 @@ function ogImageUrl(): string {
 }
 
 export function articleOgImageUrl(slug: string): string {
-  return `${baseUrl.replace(/\/$/, "")}/blog/${slug}/opengraph-image`;
+  return `${baseUrl.replace(/\/$/, "")}/news/${slug}/opengraph-image`;
 }
 
 export function buildMetadata(override: {

@@ -1,5 +1,7 @@
 export const METRIKA_GOALS = {
   LEAD_FORM: "lead_form",
+  EVA_OPEN: "eva_open",
+  EVA_LEAD: "eva_lead",
 } as const;
 
 export function getMetrikaCounterId(): number | null {
@@ -23,6 +25,14 @@ export function reachMetrikaGoal(
 
 export function trackLeadForm(params?: Record<string, unknown>): void {
   reachMetrikaGoal(METRIKA_GOALS.LEAD_FORM, params);
+}
+
+export function trackEvaOpen(params?: Record<string, unknown>): void {
+  reachMetrikaGoal(METRIKA_GOALS.EVA_OPEN, params);
+}
+
+export function trackEvaLead(params?: Record<string, unknown>): void {
+  reachMetrikaGoal(METRIKA_GOALS.EVA_LEAD, params);
 }
 
 declare global {

@@ -9,7 +9,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
         {formatArticleDate(article.publishedAt)}
       </time>
       <h2 className="mt-3 text-xl font-bold tracking-tight text-slate-900 group-hover:text-[var(--brand-accent)]">
-        <Link href={`/blog/${article.slug}`} className="after:absolute after:inset-0">
+        <Link href={`/news/${article.slug}`} className="after:absolute after:inset-0">
           {article.title}
         </Link>
       </h2>

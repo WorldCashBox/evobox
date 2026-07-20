@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { homeAnchors, mainNav } from "@/data/navigation";
+import { mainNav } from "@/data/navigation";
 import { siteConfig } from "@/data/site";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
 import { Container } from "./Container";
@@ -21,6 +21,11 @@ export function Footer() {
           <div>
             <p className="text-sm font-semibold text-slate-900">Меню</p>
             <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/" className="text-slate-600 hover:text-[var(--brand-accent)]">
+                  Главная
+                </Link>
+              </li>
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-slate-600 hover:text-[var(--brand-accent)]">
@@ -28,11 +33,6 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href={`/#${homeAnchors.equipment}`} className="text-slate-600 hover:text-[var(--brand-accent)]">
-                  Оборудование на главной
-                </Link>
-              </li>
             </ul>
           </div>
           <div>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
         <p className="mt-12 border-t border-slate-200 pt-8 text-center text-xs text-slate-500">
-          © {year} {siteConfig.siteName}. Партнёр Эвотор. Онлайн-кассы и POS-системы.
+          © {year} {siteConfig.siteName}. Партнёр Эвотор. Онлайн-кассы, POS и сервисы во Владивостоке.
         </p>
       </Container>
     </footer>

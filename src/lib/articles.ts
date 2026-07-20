@@ -1,6 +1,7 @@
 import { mkdir, readdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import type { Article, ArticleListItem, ArticleSection } from "@/types/article";
+import { seedArticles } from "@/data/news-seed";
 
 export const BLOG_REVALIDATE_SECONDS = 3600;
 
@@ -66,10 +67,24 @@ function articleFilePath(slug: string): string {
   return path.join(ARTICLES_DIR, `${slug}.json`);
 }
 
+function toListItem(article: Article): ArticleListItem {
+  return {
+    slug: article.slug,
+    title: article.title,
+    description: article.description,
+    publishedAt: article.publishedAt,
+    keywords: article.keywords,
+  };
+}
+
+function getSeedArticle(slug: string): Article | null {
+  return seedArticles.find((a) => a.slug === slug) ?? null;
+}
+
 export async function listArticles(): Promise<ArticleListItem[]> {
   await ensureArticlesDir();
   const files = await readdir(ARTICLES_DIR);
-  const articles: ArticleListItem[] = [];
+  const bySlug = new Map<string, ArticleListItem>();
 
   for (const file of files) {
     if (!file.endsWith(".json")) continue;
@@ -77,16 +92,17 @@ export async function listArticles(): Promise<ArticleListItem[]> {
     if (!isValidArticleSlug(slug)) continue;
     const article = await getArticleBySlug(slug);
     if (!article) continue;
-    articles.push({
-      slug: article.slug,
-      title: article.title,
-      description: article.description,
-      publishedAt: article.publishedAt,
-      keywords: article.keywords,
-    });
+    bySlug.set(article.slug, toListItem(article));
   }
 
-  return articles.sort(
+  // Seed заполняет пустой хаб и не перекрывает опубликованные статьи
+  for (const seed of seedArticles) {
+    if (!bySlug.has(seed.slug)) {
+      bySlug.set(seed.slug, toListItem(seed));
+    }
+  }
+
+  return Array.from(bySlug.values()).sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
   );
 }
@@ -95,10 +111,12 @@ export async function getArticleBySlug(slug: string): Promise<Article | null> {
   if (!isValidArticleSlug(slug)) return null;
   try {
     const raw = await readFile(articleFilePath(slug), "utf-8");
-    return parseArticlePayload(JSON.parse(raw));
+    const parsed = parseArticlePayload(JSON.parse(raw));
+    if (parsed) return parsed;
   } catch {
-    return null;
+    // fall through to seed
   }
+  return getSeedArticle(slug);
 }
 
 export async function saveArticle(article: Article): Promise<void> {

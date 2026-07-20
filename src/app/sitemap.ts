@@ -1,6 +1,9 @@
 import type { MetadataRoute } from "next";
 import { BLOG_REVALIDATE_SECONDS, listArticles } from "@/lib/articles";
 import { products } from "@/data/products";
+import { getActivePromotions } from "@/data/promotions";
+import { offers } from "@/data/offers";
+import { solutions } from "@/data/solutions";
 import { siteConfig } from "@/data/site";
 
 export const revalidate = BLOG_REVALIDATE_SECONDS;
@@ -10,7 +13,11 @@ const base = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.domain).replace(/\/
 const staticRoutes = [
   "",
   "/catalog",
-  "/blog",
+  "/promotions",
+  "/offers",
+  "/solutions",
+  "/services",
+  "/news",
   "/contacts",
   "/privacy-policy",
   "/personal-data",
@@ -31,8 +38,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
+    ...getActivePromotions().map((p) => ({
+      url: `${base}/promotions/${p.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.75,
+    })),
+    ...offers.map((o) => ({
+      url: `${base}/offers/${o.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    ...solutions.map((s) => ({
+      url: `${base}/solutions/${s.slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     ...articles.map((a) => ({
-      url: `${base}/blog/${a.slug}`,
+      url: `${base}/news/${a.slug}`,
       lastModified: new Date(a.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.75,

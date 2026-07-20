@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 
 export function HeroActions() {
   const router = useRouter();
   const { openModal } = useLeadModal();
+  const { openEva } = useEva();
 
   function openWithIntent(intent: "equipment" | "consultation") {
     router.replace(`/?intent=${intent}`, { scroll: false });
@@ -28,9 +31,18 @@ export function HeroActions() {
         size="lg"
         variant="outline"
         className="w-full border-2 border-white/40 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:text-white sm:w-auto"
-        onClick={() => openWithIntent("consultation")}
+        onClick={() => openEva(true)}
       >
-        Получить консультацию
+        Спросить Эву
+      </Button>
+      <Button
+        type="button"
+        size="lg"
+        variant="ghost"
+        className="w-full text-white/90 hover:bg-white/10 hover:text-white sm:w-auto"
+        asChild
+      >
+        <Link href="/promotions">Смотреть акции</Link>
       </Button>
     </div>
   );

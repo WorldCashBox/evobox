@@ -54,7 +54,7 @@ export function organizationJsonLd() {
 }
 
 export function articlePageJsonLd(article: Article) {
-  const url = abs(`/blog/${article.slug}`);
+  const url = abs(`/news/${article.slug}`);
   const image = articleOgImageUrl(article.slug);
 
   const graph: Record<string, unknown>[] = [
@@ -89,8 +89,8 @@ export function articlePageJsonLd(article: Article) {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Полезные материалы",
-          item: abs("/blog"),
+          name: "Новости",
+          item: abs("/news"),
         },
         {
           "@type": "ListItem",

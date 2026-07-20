@@ -36,6 +36,15 @@
       "Маркировка и ЕГАИС",
       "Эквайринг и СБП",
       "Приложения Эвотор"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-6"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -75,6 +84,15 @@
       "До 12 ч автономности",
       "Лёгкий корпус",
       "Карты и QR"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-5i"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -114,6 +132,15 @@
       "Печать чеков",
       "Автономность",
       "Маркировка и ЕГАИС"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-5-st"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -149,6 +176,15 @@
       "Крупный экран",
       "Интеграции",
       "Маркировка"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-7-3"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -188,6 +224,15 @@
       "HoReCa",
       "Большой каталог",
       "Интеграции"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-10"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -227,6 +272,15 @@
       "Высокая скорость",
       "Много USB",
       "Маркировка и ЕГАИС"
+    ],
+    "tags": [
+      "линейка power",
+      "evotor-power-st"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -263,6 +317,15 @@
       "Готовый комплект",
       "Отраслевой софт",
       "Быстрая печать"
+    ],
+    "tags": [
+      "линейка power",
+      "evotor-power-pos-base"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
     ]
   },
   {
@@ -299,6 +362,426 @@
     "highlights": [
       "Архивная модель",
       "Замена — 7.3"
+    ],
+    "tags": [
+      "смарт-терминалы",
+      "evotor-7-2"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "scanner-2d",
+      "ofd-evotor"
+    ]
+  },
+  {
+    "id": "fn-15",
+    "slug": "fn-15",
+    "name": "Фискальный накопитель 15 мес.",
+    "shortDescription": "ФН на 15 месяцев для касс Эвотор — с документами и гарантией.",
+    "fullDescription": "Фискальный накопитель сроком 15 месяцев. Подберём совместимый ФН под вашу модель ККТ и режим налогообложения, поможем с активацией и регистрацией.",
+    "image": "/images/products/evotor-6.jpg",
+    "priceFromRub": 6000,
+    "specifications": [
+      {
+        "label": "Срок",
+        "value": "15 месяцев"
+      },
+      {
+        "label": "Назначение",
+        "value": "Онлайн-кассы Эвотор"
+      },
+      {
+        "label": "Документы",
+        "value": "В комплекте"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Фискальные накопители",
+    "highlights": [
+      "15 месяцев",
+      "Документы",
+      "Гарантия"
+    ],
+    "tags": [
+      "фн",
+      "фискальный"
+    ],
+    "relatedSlugs": [
+      "fn-36",
+      "evotor-7-3"
+    ]
+  },
+  {
+    "id": "fn-36",
+    "slug": "fn-36",
+    "name": "Фискальный накопитель 36 мес.",
+    "shortDescription": "ФН на 36 месяцев — для большинства режимов и спокойного срока службы.",
+    "fullDescription": "Фискальный накопитель на 36 месяцев. Частый выбор для магазинов и услуг. Установим, активируем и зарегистрируем вместе с кассой.",
+    "image": "/images/products/evotor-7-3.jpg",
+    "priceFromRub": 12000,
+    "specifications": [
+      {
+        "label": "Срок",
+        "value": "36 месяцев"
+      },
+      {
+        "label": "Назначение",
+        "value": "Онлайн-кассы Эвотор"
+      },
+      {
+        "label": "Документы",
+        "value": "В комплекте"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Фискальные накопители",
+    "highlights": [
+      "36 месяцев",
+      "Популярный срок",
+      "Под ключ"
+    ],
+    "tags": [
+      "фн",
+      "фискальный"
+    ],
+    "relatedSlugs": [
+      "fn-15",
+      "evotor-6"
+    ]
+  },
+  {
+    "id": "scanner-2d",
+    "slug": "scanner-2d",
+    "name": "2D-сканер штрихкодов",
+    "shortDescription": "Проводной или беспроводной 2D-сканер для маркировки и обычных штрихкодов.",
+    "fullDescription": "2D-сканер для кассового места Эвотор: маркировка, ЕГАИС, обычные штрихкоды. Подберём модель под поток и способ подключения.",
+    "image": "/images/products/evotor-power-pos-base.png",
+    "priceFromRub": 4500,
+    "specifications": [
+      {
+        "label": "Тип",
+        "value": "2D"
+      },
+      {
+        "label": "Совместимость",
+        "value": "Эвотор / Power"
+      },
+      {
+        "label": "Интерфейс",
+        "value": "USB / беспроводной"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Периферия",
+    "subcategory": "Сканеры",
+    "highlights": [
+      "Маркировка",
+      "USB",
+      "Быстрое считывание"
+    ],
+    "tags": [
+      "сканер",
+      "маркировка"
+    ],
+    "relatedSlugs": [
+      "evotor-7-3",
+      "evotor-power-pos-base"
+    ]
+  },
+  {
+    "id": "cash-drawer",
+    "slug": "cash-drawer",
+    "name": "Денежный ящик",
+    "shortDescription": "Денежный ящик для кассового места — надёжное хранение наличных.",
+    "fullDescription": "Денежный ящик подключается к смарт-терминалу или POS-комплекту Эвотор. Подберём размер и способ открывания.",
+    "image": "/images/products/evotor-power-st.jpg",
+    "priceFromRub": 3500,
+    "specifications": [
+      {
+        "label": "Назначение",
+        "value": "Кассовое место"
+      },
+      {
+        "label": "Подключение",
+        "value": "К кассе Эвотор"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Периферия",
+    "subcategory": "Кассовая мебель",
+    "highlights": [
+      "Наличные",
+      "Надёжность",
+      "Совместимость"
+    ],
+    "tags": [
+      "ящик",
+      "наличные"
+    ]
+  },
+  {
+    "id": "customer-display",
+    "slug": "customer-display",
+    "name": "Дисплей покупателя",
+    "shortDescription": "Второй экран для суммы чека и рекламы на кассе.",
+    "fullDescription": "Дисплей покупателя повышает прозрачность расчёта и разгружает кассира от вопросов «сколько к оплате».",
+    "image": "/images/products/evotor-10.jpg",
+    "priceFromRub": 5900,
+    "specifications": [
+      {
+        "label": "Назначение",
+        "value": "Кассовое место"
+      },
+      {
+        "label": "Совместимость",
+        "value": "Эвотор / Power-POS"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Периферия",
+    "subcategory": "Дисплеи",
+    "highlights": [
+      "Сумма чека",
+      "Удобство",
+      "Сервис"
+    ],
+    "tags": [
+      "дисплей"
+    ]
+  },
+  {
+    "id": "scales-trade",
+    "slug": "scales-trade",
+    "name": "Торговые весы",
+    "shortDescription": "Весы для весового товара с передачей веса на кассу Эвотор.",
+    "fullDescription": "Торговые весы для магазинов и отделов кулинарии. Настроим передачу веса в кассу и печать этикеток при необходимости.",
+    "image": "/images/products/evotor-7-3.jpg",
+    "priceFromRub": 8900,
+    "specifications": [
+      {
+        "label": "Назначение",
+        "value": "Весовой товар"
+      },
+      {
+        "label": "Интеграция",
+        "value": "Касса Эвотор"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Периферия",
+    "subcategory": "Весы",
+    "highlights": [
+      "Вес на кассу",
+      "Розница",
+      "Настройка"
+    ],
+    "tags": [
+      "весы"
+    ]
+  },
+  {
+    "id": "receipt-paper",
+    "slug": "receipt-paper",
+    "name": "Чековая лента",
+    "shortDescription": "Термолента для смарт-терминалов Эвотор — расходники с запасом.",
+    "fullDescription": "Чековая термолента подходящей ширины под вашу модель Эвотор. Поставим упаковкой, чтобы касса не останавливалась.",
+    "image": "/images/products/evotor-5-st.jpg",
+    "priceFromRub": 120,
+    "priceNote": "за рулон; выгоднее упаковкой",
+    "specifications": [
+      {
+        "label": "Тип",
+        "value": "Термолента"
+      },
+      {
+        "label": "Совместимость",
+        "value": "Эвотор 5/6/7/10/Power"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Расходники",
+    "highlights": [
+      "В наличии",
+      "Упаковки",
+      "Под модель"
+    ],
+    "tags": [
+      "лента",
+      "расходники"
+    ]
+  },
+  {
+    "id": "evotor-pay",
+    "slug": "evotor-pay",
+    "name": "Эвотор.PAY",
+    "shortDescription": "Эквайринг и приём карт/СБП на кассах Эвотор.",
+    "fullDescription": "Подключение эквайринга Эвотор.PAY: карты, СБП и удобные отчёты. Поможем с договором и настройкой на терминале.",
+    "image": "/images/products/evotor-6.jpg",
+    "priceFromRub": 0,
+    "priceNote": "тариф по банку-партнёру",
+    "specifications": [
+      {
+        "label": "Тип",
+        "value": "Эквайринг"
+      },
+      {
+        "label": "Способы оплаты",
+        "value": "Карты, СБП"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Сервисы и ПО",
+    "highlights": [
+      "Карты",
+      "СБП",
+      "Отчёты"
+    ],
+    "tags": [
+      "эквайринг",
+      "сбп"
+    ]
+  },
+  {
+    "id": "ofd-evotor",
+    "slug": "ofd-evotor",
+    "name": "ОФД для Эвотор",
+    "shortDescription": "Подключение оператора фискальных данных и передача чеков в ФНС.",
+    "fullDescription": "Поможем выбрать и подключить ОФД, проверить обмен с ФНС и настроить кассу на стабильную передачу фискальных документов.",
+    "image": "/images/products/evotor-5i.png",
+    "priceFromRub": 0,
+    "priceNote": "по тарифу ОФД",
+    "specifications": [
+      {
+        "label": "Тип",
+        "value": "ОФД"
+      },
+      {
+        "label": "Назначение",
+        "value": "54-ФЗ"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Сервисы и ПО",
+    "highlights": [
+      "54-ФЗ",
+      "Передача чеков",
+      "Настройка"
+    ],
+    "tags": [
+      "офд"
+    ]
+  },
+  {
+    "id": "marking-app",
+    "slug": "marking-app",
+    "name": "Приложения для маркировки",
+    "shortDescription": "Набор приложений Маркета Эвотор под Честный ЗНАК и контроль марок.",
+    "fullDescription": "Подключим приложения для работы с маркировкой: сканирование, проверка статусов, удобные сценарии для кассира.",
+    "image": "/images/products/evotor-6.jpg",
+    "priceFromRub": 0,
+    "priceNote": "по тарифам Маркета",
+    "specifications": [
+      {
+        "label": "Платформа",
+        "value": "Маркет Эвотор"
+      },
+      {
+        "label": "Задача",
+        "value": "Маркировка"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Сервисы и ПО",
+    "highlights": [
+      "Честный ЗНАК",
+      "Сканирование",
+      "Обучение"
+    ],
+    "tags": [
+      "маркировка",
+      "маркет"
+    ],
+    "relatedSlugs": [
+      "scanner-2d",
+      "evotor-6"
+    ]
+  },
+  {
+    "id": "inventory-app",
+    "slug": "inventory-app",
+    "name": "Управление ассортиментом",
+    "shortDescription": "Учёт товаров, остатки и цены — приложения Маркета для розницы.",
+    "fullDescription": "Настроим товарный учёт на Эвотор: номенклатура, остатки, цены и инвентаризация без лишней сложности.",
+    "image": "/images/products/evotor-7-3.jpg",
+    "priceFromRub": 0,
+    "priceNote": "по тарифам Маркета",
+    "specifications": [
+      {
+        "label": "Платформа",
+        "value": "Маркет Эвотор"
+      },
+      {
+        "label": "Задача",
+        "value": "Товарный учёт"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/",
+    "category": "Сервисы и ПО",
+    "highlights": [
+      "Остатки",
+      "Цены",
+      "Инвентаризация"
+    ],
+    "tags": [
+      "учёт",
+      "ассортимент"
+    ]
+  },
+  {
+    "id": "power-pos-optimum",
+    "slug": "power-pos-optimum",
+    "name": "Power-POS Optimum",
+    "shortDescription": "Расширенный POS-комплект Power для магазинов с высокой нагрузкой.",
+    "fullDescription": "Комплектация Power-POS Optimum — усиленный набор для точек с большим потоком. Точный состав и цену подтвердим по актуальному прайсу Эвотор.",
+    "image": "/images/products/evotor-power-pos-base.png",
+    "priceFromRub": 85000,
+    "priceNote": "ориентир комплекта; уточняйте",
+    "specifications": [
+      {
+        "label": "Линейка",
+        "value": "Power"
+      },
+      {
+        "label": "Тип",
+        "value": "POS-комплект"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://evotor.ru/product/power-pos-base/",
+    "category": "Линейка Power",
+    "highlights": [
+      "Высокая нагрузка",
+      "Комплект",
+      "Периферия"
+    ],
+    "tags": [
+      "pos",
+      "power"
+    ],
+    "relatedSlugs": [
+      "evotor-power-pos-base",
+      "scanner-2d"
     ]
   }
 ]

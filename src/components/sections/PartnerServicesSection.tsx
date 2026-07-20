@@ -9,11 +9,16 @@ export function PartnerServicesSection() {
     <Section id={homeAnchors.services} className="bg-slate-50">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Услуги партнёра</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Сервисы EVOBOX</h2>
           <p className="mt-3 text-slate-600">
-            Техническая поддержка и сопровождение касс Эвотор — оставьте заявку по нужной услуге, перезвоним и
-            уточним детали.
+            Техподдержка и сопровождение касс Эвотор — заявка по услуге или полный список на странице сервисов.
           </p>
+          <Link
+            href="/services"
+            className="mt-3 inline-flex text-sm font-semibold text-[var(--brand-accent)] hover:underline"
+          >
+            Все сервисы →
+          </Link>
         </div>
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:gap-8">
           {partnerServiceOffers.map(({ slug, title, description, icon: Icon }) => (

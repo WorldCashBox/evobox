@@ -73,9 +73,13 @@ docker compose up
 
 - **Контакты, SEO по умолчанию, описание компании** — `src/data/site.ts`
 - **Навигация** — `src/data/navigation.ts`
-- **Каталог товаров (источник правды для UI)** — `src/data/products.imported.json`; подхватывается в `src/data/products.ts`
+- **Каталог товаров** — `src/data/products.imported.json`; подхватывается в `src/data/products.ts`
+- **Акции / предложения / решения / сервисы** — `src/data/promotions.ts`, `offers.ts`, `solutions.ts`, `services.ts`
+- **Ассистент Эва** — `src/components/eva/EvaAssistant.tsx`, FAQ в `src/data/eva.ts`
+- **Новости (seed)** — `src/data/news-seed.ts`; runtime-статьи — Content Hub → `data/articles`
 - **Услуги партнёра (блок на главной)** — `src/data/partner-services.ts`
-- **Нормализация/парсинг при импорте с evotor.ru** — `src/lib/evotor/` (используется скриптом и при ручной сборке данных)
+- **Нормализация/парсинг при импорте с evotor.ru** — `src/lib/evotor/` + `npm run import:products`
+
 
 ### Обновление цен и картинок с evotor.ru
 

@@ -1,72 +1,108 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { getArchiveProducts, getCurrentProducts, productCategories } from "@/data/products";
+import {
+  getArchiveProducts,
+  getCurrentProducts,
+  productCategories,
+  searchProducts,
+} from "@/data/products";
 import { buildMetadata } from "@/lib/seo";
 import { Container } from "@/components/layout/Container";
+import { PageHero } from "@/components/layout/PageHero";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { cn } from "@/lib/utils/cn";
 
 export const metadata = buildMetadata({
-  title: "Каталог Эвотор — смарт-терминалы и Power",
+  title: "Каталог Эвотор — кассы, ФН, периферия и ПО",
   description:
-    "Эвотор 6, 5i, 5 ST, 7.3, 10, Power-СТ, Power-POS. Партнёр EVOBOX — подбор, доставка, настройка.",
+    "Полный каталог Эвотор от EVOBOX: смарт-терминалы, Power, фискальные накопители, сканеры, весы, ОФД и приложения. Цены «от» как на официальном сайте.",
   path: "/catalog",
+  keywords: [
+    "каталог Эвотор",
+    "купить смарт-терминал",
+    "фискальный накопитель",
+    "периферия Эвотор",
+    "Power-POS",
+  ],
 });
 
 type PageProps = {
-  searchParams: { category?: string };
+  searchParams: { category?: string; q?: string };
 };
 
 export default function CatalogPage({ searchParams }: PageProps) {
   const active = searchParams.category;
-  const current = getCurrentProducts();
+  const query = searchParams.q?.trim() ?? "";
   const archived = getArchiveProducts();
-  const filteredCurrent = active ? current.filter((p) => p.category === active) : current;
+
+  let current = query ? searchProducts(query) : getCurrentProducts();
+  if (active) {
+    current = current.filter((p) => p.category === active);
+  }
 
   return (
     <>
-      <section className="border-b border-slate-200 bg-gradient-to-b from-white to-slate-50 py-14 sm:py-20">
-        <Container>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Каталог Эвотор</h1>
-          <p className="mt-4 max-w-2xl text-slate-600">
-            Модельный ряд и ориентиры по ценам «от» — для быстрого выбора. Точные условия и комплектацию согласуем с вами.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-2">
-            <FilterPill href="/catalog" active={!active}>
-              Все актуальные
-            </FilterPill>
-            {productCategories.map((c) => (
-              <FilterPill key={c} href={`/catalog?category=${encodeURIComponent(c)}`} active={active === c}>
+      <PageHero
+        eyebrow="Каталог"
+        title="Каталог Эвотор"
+        description="Терминалы, ФН, периферия, расходники и сервисы. Цены «от» — ориентир с официального сайта; точный комплект согласуем с вами."
+      >
+        <form className="mt-2 flex w-full max-w-xl flex-col gap-2 sm:flex-row" action="/catalog" method="get">
+          {active ? <input type="hidden" name="category" value={active} /> : null}
+          <input
+            type="search"
+            name="q"
+            defaultValue={query}
+            placeholder="Поиск: Эвотор 7.3, ФН, сканер…"
+            className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm outline-none ring-[var(--brand-accent)] focus:ring-2"
+          />
+          <button
+            type="submit"
+            className="min-h-11 rounded-xl bg-[var(--brand-accent)] px-5 text-sm font-semibold text-white hover:bg-[var(--brand-accent-hover)]"
+          >
+            Найти
+          </button>
+        </form>
+        <div className="mt-6 flex flex-wrap gap-2">
+          <FilterPill href={query ? `/catalog?q=${encodeURIComponent(query)}` : "/catalog"} active={!active}>
+            Все категории
+          </FilterPill>
+          {productCategories.map((c) => {
+            const params = new URLSearchParams();
+            params.set("category", c);
+            if (query) params.set("q", query);
+            return (
+              <FilterPill key={c} href={`/catalog?${params.toString()}`} active={active === c}>
                 {c}
               </FilterPill>
-            ))}
-          </div>
-        </Container>
-      </section>
+            );
+          })}
+        </div>
+      </PageHero>
       <section className="py-14 sm:py-20">
         <Container>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredCurrent.map((p) => (
+            {current.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
           </div>
-          {filteredCurrent.length === 0 && (
-            <p className="text-center text-slate-600">В этой категории нет актуальных моделей.</p>
+          {current.length === 0 && (
+            <p className="text-center text-slate-600">Ничего не найдено. Смягчите фильтр или спросите Эву.</p>
           )}
-          {filteredCurrent.length > 0 && (
+          {current.length > 0 && (
             <p className="mt-8 text-center text-xs leading-relaxed text-slate-500">
-              Цены «от» и комплектация — ориентир; итоговую стоимость и состав уточнит менеджер EVOBOX.
+              Цены «от» и комплектация — ориентир; итоговую стоимость уточнит менеджер EVOBOX.
             </p>
           )}
         </Container>
       </section>
-      {archived.length > 0 && (
+      {archived.length > 0 && !query && !active && (
         <section className="border-t border-slate-200 bg-amber-50/40 py-14">
           <Container>
             <h2 className="text-xl font-semibold text-slate-900">Архив и снятые с производства</h2>
             <p className="mt-2 max-w-2xl text-sm text-slate-600">
-              Модели для справки. Для новых заказов рекомендуем актуальные позиции из основного каталога.
+              Модели для справки. Для новых заказов рекомендуем актуальные позиции.
             </p>
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {archived.map((p) => (
@@ -100,7 +136,7 @@ function FilterPill({
     <Link
       href={href}
       className={cn(
-        "rounded-full border px-4 py-2.5 text-sm font-medium transition-colors min-h-11 inline-flex items-center",
+        "inline-flex min-h-11 items-center rounded-full border px-4 py-2.5 text-sm font-medium transition-colors",
         active
           ? "border-[var(--brand-accent)] bg-[var(--brand-accent)] text-white"
           : "border-slate-200 bg-white text-slate-700 hover:border-[var(--brand-accent)]/50",

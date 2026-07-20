@@ -8,7 +8,7 @@ export type Product = {
   name: string;
   shortDescription: string;
   fullDescription: string;
-  /** Прямой URL превью (CDN); на сайте не используется как ссылка для пользователя */
+  /** Локальный путь или CDN URL превью */
   image: string;
   /** Минимальная цена «от N ₽» с официального сайта на момент наполнения */
   priceFromRub: number;
@@ -20,6 +20,11 @@ export type Product = {
   /** Служебный URL карточки при импорте; не показывать на сайте как ссылку */
   sourceUrl: string;
   category: string;
+  subcategory?: string;
   /** Ключевые особенности для карточки */
   highlights: string[];
+  /** Связанные товары (slug) */
+  relatedSlugs?: string[];
+  /** Теги для поиска и Эвы */
+  tags?: string[];
 };
