@@ -45,6 +45,7 @@ docker.env
 .ssh/credentials.local.txt
 .deploy-keys/
 deploy/content-hub-api-key.local.txt
+deploy/*.local.txt
 _*.py
 
 # vercel
