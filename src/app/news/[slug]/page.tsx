@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps) {
     description: article.description,
     path: `/news/${article.slug}`,
     keywords: article.keywords,
-    image: articleOgImageUrl(article.slug),
+    image: articleOgImageUrl(article.slug, article.coverImage?.src),
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt,
@@ -86,6 +86,16 @@ export default async function NewsArticlePage({ params }: PageProps) {
               {article.title}
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">{article.description}</p>
+            {article.coverImage?.src && (
+              <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-100">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={article.coverImage.src}
+                  alt={article.coverImage.alt || article.title}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
           </header>
 
           <div className="mt-10">

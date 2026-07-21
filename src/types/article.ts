@@ -1,8 +1,16 @@
-export type ArticleSectionType = "p" | "h2" | "h3" | "ul";
+export type ArticleSectionType = "p" | "h2" | "h3" | "ul" | "image";
+
+export type ArticleCoverImage = {
+  src: string;
+  alt?: string;
+};
 
 export type ArticleSection = {
   type: ArticleSectionType;
-  content: string | string[];
+  content?: string | string[];
+  src?: string;
+  alt?: string;
+  caption?: string;
 };
 
 export type ArticleFaqItem = {
@@ -19,9 +27,10 @@ export type Article = {
   keywords: string[];
   sections: ArticleSection[];
   faq: ArticleFaqItem[];
+  coverImage?: ArticleCoverImage;
 };
 
 export type ArticleListItem = Pick<
   Article,
-  "slug" | "title" | "description" | "publishedAt" | "keywords"
+  "slug" | "title" | "description" | "publishedAt" | "keywords" | "coverImage"
 >;

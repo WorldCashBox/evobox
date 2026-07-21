@@ -20,6 +20,11 @@ const nextConfig = {
         hostname: "evotor.ru",
         pathname: "/static/**",
       },
+      {
+        protocol: "https",
+        hostname: "hub.worldcashbox.ru",
+        pathname: "/media/**",
+      },
     ],
   },
   eslint: {

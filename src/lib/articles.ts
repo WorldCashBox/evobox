@@ -12,9 +12,20 @@ export function isValidArticleSlug(slug: unknown): slug is string {
   return typeof slug === "string" && SLUG_RE.test(slug) && slug.length <= 120;
 }
 
+function isCoverImage(value: unknown): value is Article["coverImage"] {
+  if (!value || typeof value !== "object") return false;
+  const cover = value as { src?: unknown; alt?: unknown };
+  if (typeof cover.src !== "string" || !cover.src.trim()) return false;
+  if (cover.alt !== undefined && typeof cover.alt !== "string") return false;
+  return true;
+}
+
 function isSection(value: unknown): value is ArticleSection {
   if (!value || typeof value !== "object") return false;
   const section = value as ArticleSection;
+  if (section.type === "image") {
+    return typeof section.src === "string" && section.src.trim().length > 0;
+  }
   if (!["p", "h2", "h3", "ul"].includes(section.type)) return false;
   if (section.type === "ul") {
     return (
@@ -56,6 +67,14 @@ export function parseArticlePayload(data: unknown): Article | null {
     keywords,
     sections: raw.sections,
     faq: raw.faq as Article["faq"],
+    ...(isCoverImage(raw.coverImage)
+      ? {
+          coverImage: {
+            src: raw.coverImage.src.trim(),
+            alt: raw.coverImage.alt?.trim() || undefined,
+          },
+        }
+      : {}),
   };
 }
 
@@ -74,6 +93,7 @@ function toListItem(article: Article): ArticleListItem {
     description: article.description,
     publishedAt: article.publishedAt,
     keywords: article.keywords,
+    ...(article.coverImage ? { coverImage: article.coverImage } : {}),
   };
 }
 

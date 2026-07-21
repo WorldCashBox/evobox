@@ -8,7 +8,10 @@ function ogImageUrl(): string {
   return `${baseUrl.replace(/\/$/, "")}${path}`;
 }
 
-export function articleOgImageUrl(slug: string): string {
+export function articleOgImageUrl(slug: string, coverSrc?: string): string {
+  if (coverSrc?.startsWith("http://") || coverSrc?.startsWith("https://")) {
+    return coverSrc;
+  }
   return `${baseUrl.replace(/\/$/, "")}/news/${slug}/opengraph-image`;
 }
 

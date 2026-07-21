@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ArticleSection } from "@/types/article";
 import { cn } from "@/lib/utils/cn";
 
@@ -13,6 +14,27 @@ export function ArticleSections({
   return (
     <div className={cn("space-y-5", className)}>
       {sections.map((section, idx) => {
+        if (section.type === "image" && section.src) {
+          const alt = section.alt || section.caption || "";
+          return (
+            <figure key={idx} className="overflow-hidden rounded-2xl bg-slate-100">
+              <div className="relative aspect-[16/10] w-full">
+                <Image
+                  src={section.src}
+                  alt={alt}
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 768px) 100vw, 768px"
+                />
+              </div>
+              {(section.caption || section.alt) && (
+                <figcaption className="px-4 py-2 text-center text-sm text-slate-500">
+                  {section.caption || section.alt}
+                </figcaption>
+              )}
+            </figure>
+          );
+        }
         if (section.type === "h2") {
           return (
             <h2

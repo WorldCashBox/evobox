@@ -55,7 +55,7 @@ export function organizationJsonLd() {
 
 export function articlePageJsonLd(article: Article) {
   const url = abs(`/news/${article.slug}`);
-  const image = articleOgImageUrl(article.slug);
+  const image = articleOgImageUrl(article.slug, article.coverImage?.src);
 
   const graph: Record<string, unknown>[] = [
     {
