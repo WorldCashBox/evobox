@@ -58,6 +58,8 @@ export function parseArticlePayload(data: unknown): Article | null {
     ? raw.keywords.filter((k): k is string => typeof k === "string" && k.trim().length > 0)
     : [];
 
+  const cover = isCoverImage(raw.coverImage) ? raw.coverImage : null;
+
   return {
     slug: raw.slug,
     title: raw.title.trim(),
@@ -67,11 +69,11 @@ export function parseArticlePayload(data: unknown): Article | null {
     keywords,
     sections: raw.sections,
     faq: raw.faq as Article["faq"],
-    ...(isCoverImage(raw.coverImage)
+    ...(cover
       ? {
           coverImage: {
-            src: raw.coverImage.src.trim(),
-            alt: raw.coverImage.alt?.trim() || undefined,
+            src: cover.src.trim(),
+            alt: cover.alt?.trim() || undefined,
           },
         }
       : {}),
