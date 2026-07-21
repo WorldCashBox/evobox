@@ -11,10 +11,10 @@ export function CTASection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
           <Reveal className="lg:col-span-5">
             <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
-              Перезвоним и подберём кассу
+              Перезвоним и поможем с кассой
             </h2>
             <p className="mt-4 max-w-md text-pretty leading-relaxed text-[var(--ink-soft)]">
-              Опишите нишу - предложим модель Эвотор, ФН и сроки запуска.
+              Техподдержка, ТС ПИоТ или другая услуга — опишите задачу, вернёмся с решением.
             </p>
           </Reveal>
           <Reveal delay={80} className="lg:col-span-7">

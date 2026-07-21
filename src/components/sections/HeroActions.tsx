@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 import { cn } from "@/lib/utils/cn";
 
-/** One primary action in the hero. Catalog is a text link beside it, not a second button. */
+/** Primary hero action — support-first, not product selection. */
 export function HeroPrimaryCta({ className }: { className?: string }) {
   const { openModal } = useLeadModal();
 
@@ -18,7 +18,7 @@ export function HeroPrimaryCta({ className }: { className?: string }) {
       )}
       onClick={() => openModal()}
     >
-      Подобрать кассу
+      Нужна техподдержка
     </Button>
   );
 }

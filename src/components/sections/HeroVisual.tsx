@@ -100,7 +100,7 @@ export function HeroVisual({ className }: { className?: string }) {
         <div className="hero-terminal-drift relative mx-auto aspect-[555/352] w-full max-w-lg lg:ml-auto lg:max-w-[34rem] xl:max-w-[38rem]">
           <Image
             src={HERO_TERMINAL}
-            alt="Смарт-терминал Эвотор"
+            alt="Касса Эвотор — сервис и техподдержка EVOBOX"
             fill
             className="hero-terminal-img object-contain object-center"
             sizes="(max-width: 1024px) 90vw, 580px"

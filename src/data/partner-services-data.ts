@@ -7,6 +7,18 @@ export type PartnerServiceRow = {
 /** Тексты карточек (без иконок — безопасно импортировать из client components) */
 export const partnerServiceRows: PartnerServiceRow[] = [
   {
+    slug: "tech-support",
+    title: "Техническая поддержка",
+    description:
+      "Удалённая диагностика, ошибки кассы, консультации и эскалация в сервис — без поездки с терминалом.",
+  },
+  {
+    slug: "ts-piot",
+    title: "Подключение и настройка ТС ПИоТ",
+    description:
+      "Драйвер ЕСМ, регистрация ТС ПИоТ и проверка разрешительного режима «Честный знак» на Эвотор.",
+  },
+  {
     slug: "marking-turnkey",
     title: "Настройка маркировки под ключ",
     description:

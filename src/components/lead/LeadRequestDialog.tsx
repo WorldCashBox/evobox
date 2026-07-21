@@ -30,7 +30,7 @@ export function LeadRequestDialog() {
               Заявка на звонок
             </DialogTitle>
             <p className="mt-1 text-xs leading-snug text-slate-600">
-              Перезвоним и подберём кассу Эвотор под вашу нишу.
+              Перезвоним по техподдержке, ТС ПИоТ или подбору кассы Эвотор.
             </p>
             <LeadForm
               formType="request"

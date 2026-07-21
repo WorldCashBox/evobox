@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { HomeSupportSection } from "@/components/sections/HomeSupportSection";
 import { HomePathsSection } from "@/components/sections/HomePathsSection";
 import { HomeSpotlightSection } from "@/components/sections/HomeSpotlightSection";
 import { EquipmentSection } from "@/components/sections/EquipmentSection";
@@ -8,16 +9,17 @@ import { ContactSection } from "@/components/sections/ContactSection";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "EVOBOX — купить кассу Эвотор во Владивостоке",
+  title: "EVOBOX — техподдержка и ТС ПИоТ для касс Эвотор",
   description:
-    "Смарт-терминалы Эвотор: подбор, комплект, запуск под ключ и поддержка. Ассистент Эва поможет выбрать модель.",
+    "Техподдержка Эвотор и настройка ТС ПИоТ: удалённая помощь, разрешительный режим «Честный знак» и сервисы партнёра. Звоните из любого города.",
   path: "/",
   keywords: [
-    "купить Эвотор Владивосток",
-    "онлайн-кассы Эвотор",
+    "техподдержка Эвотор",
+    "ТС ПИоТ",
+    "настройка ТС ПИоТ Эвотор",
     "EVOBOX",
-    "касса для магазина",
     "партнёр Эвотор",
+    "сервис касс Эвотор",
   ],
 });
 
@@ -25,6 +27,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <HomeSupportSection />
       <HomePathsSection />
       <HomeSpotlightSection />
       <EquipmentSection />

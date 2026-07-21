@@ -1,8 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import {
+  BadgeCheck,
   CreditCard,
   GraduationCap,
   HardDrive,
+  Headset,
   LayoutGrid,
   RefreshCw,
   ScanLine,
@@ -14,6 +16,8 @@ import { partnerServiceRows, type PartnerServiceRow } from "./partner-services-d
 export type PartnerServiceOffer = PartnerServiceRow & { icon: LucideIcon };
 
 const iconsBySlug: Record<string, LucideIcon> = {
+  "tech-support": Headset,
+  "ts-piot": BadgeCheck,
   "marking-turnkey": ScanLine,
   "utm-terminal": Wine,
   "kkt-reregistration": RefreshCw,
