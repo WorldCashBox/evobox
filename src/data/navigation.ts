@@ -1,4 +1,5 @@
 export const mainNav = [
+  { href: "/services", label: "Услуги" },
   { href: "/catalog", label: "Каталог" },
   { href: "/promotions", label: "Акции" },
   { href: "/solutions", label: "Решения" },
@@ -9,7 +10,6 @@ export const mainNav = [
 /** Доп. ссылки в подвале / мобильном «Ещё» */
 export const secondaryNav = [
   { href: "/offers", label: "Предложения" },
-  { href: "/services", label: "Услуги" },
 ] as const;
 
 /** Якоря на главной */
