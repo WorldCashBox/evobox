@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getActivePromotions } from "@/data/promotions";
+import { getActivePromotions } from "@/lib/promotions";
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
@@ -27,8 +27,8 @@ const paths = [
   },
 ] as const;
 
-export function HomePathsSection() {
-  const topPromo = getActivePromotions()[0];
+export async function HomePathsSection() {
+  const topPromo = (await getActivePromotions())[0];
 
   return (
     <section

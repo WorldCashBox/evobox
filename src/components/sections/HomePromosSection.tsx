@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getActivePromotions } from "@/data/promotions";
+import { getActivePromotions } from "@/lib/promotions";
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 
-export function HomePromosSection() {
-  const promos = getActivePromotions().slice(0, 3);
+export async function HomePromosSection() {
+  const promos = (await getActivePromotions()).slice(0, 3);
 
   return (
     <Section id={homeAnchors.promos} className="bg-white">

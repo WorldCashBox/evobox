@@ -11,6 +11,8 @@ export type Promotion = {
   body: string[];
   conditions: string[];
   relatedOfferSlug?: string;
+  sourceUrl?: string;
+  image?: string;
 };
 
 export const promotions: Promotion[] = [
@@ -79,10 +81,12 @@ export const promotions: Promotion[] = [
   },
 ];
 
+/** @deprecated Use async getters from `@/lib/promotions` (seed + runtime). */
 export function getActivePromotions(): Promotion[] {
   return promotions.filter((p) => p.active).sort((a, b) => a.sortOrder - b.sortOrder);
 }
 
+/** @deprecated Use async getters from `@/lib/promotions` (seed + runtime). */
 export function getPromotionBySlug(slug: string): Promotion | undefined {
   return promotions.find((p) => p.slug === slug);
 }

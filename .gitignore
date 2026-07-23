@@ -25,6 +25,8 @@
 # Content Hub publishes articles at runtime (Hub = source of truth)
 /data/articles/*
 !/data/articles/.gitkeep
+/data/catalog.json
+/data/promotions.json
 
 # misc
 .DS_Store

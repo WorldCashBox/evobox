@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getActivePromotions, getPromotionBySlug } from "@/data/promotions";
+import { getActivePromotions, getPromotionBySlug } from "@/lib/promotions";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
@@ -11,12 +11,15 @@ import { baseUrl } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
 
-export function generateStaticParams() {
-  return getActivePromotions().map((p) => ({ slug: p.slug }));
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  const items = await getActivePromotions();
+  return items.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: Props) {
-  const promo = getPromotionBySlug(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const promo = await getPromotionBySlug(params.slug);
   if (!promo) return {};
   return buildMetadata({
     title: `${promo.title} — акция EVOBOX`,
@@ -25,8 +28,8 @@ export function generateMetadata({ params }: Props) {
   });
 }
 
-export default function PromotionDetailPage({ params }: Props) {
-  const promo = getPromotionBySlug(params.slug);
+export default async function PromotionDetailPage({ params }: Props) {
+  const promo = await getPromotionBySlug(params.slug);
   if (!promo || !promo.active) notFound();
 
   const jsonLd = {
@@ -49,14 +52,16 @@ export default function PromotionDetailPage({ params }: Props) {
             {promo.body.map((p) => (
               <p key={p}>{p}</p>
             ))}
-            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
-              <p className="text-sm font-semibold text-amber-900">Условия</p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950/80">
-                {promo.conditions.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </div>
+            {promo.conditions.length > 0 ? (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+                <p className="text-sm font-semibold text-amber-900">Условия</p>
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950/80">
+                  {promo.conditions.map((c) => (
+                    <li key={c}>{c}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <LeadForm formType="consultation" title={promo.ctaLabel} submitLabel="Отправить заявку" />

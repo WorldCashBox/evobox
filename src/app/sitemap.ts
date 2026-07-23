@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { BLOG_REVALIDATE_SECONDS, listArticles } from "@/lib/articles";
 import { listProducts } from "@/lib/catalog";
-import { getActivePromotions } from "@/data/promotions";
+import { getActivePromotions } from "@/lib/promotions";
 import { offers } from "@/data/offers";
 import { solutions } from "@/data/solutions";
 import { siteConfig } from "@/data/site";
@@ -24,7 +24,11 @@ const staticRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [articles, products] = await Promise.all([listArticles(), listProducts()]);
+  const [articles, products, promos] = await Promise.all([
+    listArticles(),
+    listProducts(),
+    getActivePromotions(),
+  ]);
   const entries: MetadataRoute.Sitemap = [
     ...staticRoutes.map((path) => ({
       url: `${base}${path === "" ? "/" : path}`,
@@ -38,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...getActivePromotions().map((p) => ({
+    ...promos.map((p) => ({
       url: `${base}/promotions/${p.slug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,

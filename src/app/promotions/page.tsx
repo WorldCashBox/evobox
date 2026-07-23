@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getActivePromotions } from "@/data/promotions";
+import { getActivePromotions } from "@/lib/promotions";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
+
+export const revalidate = 300;
 
 export const metadata = buildMetadata({
   title: "Акции на кассы Эвотор во Владивостоке",
@@ -16,8 +18,8 @@ export const metadata = buildMetadata({
   keywords: ["акции Эвотор", "купить кассу со скидкой", "ФН акция", "EVOBOX Владивосток"],
 });
 
-export default function PromotionsPage() {
-  const items = getActivePromotions();
+export default async function PromotionsPage() {
+  const items = await getActivePromotions();
 
   return (
     <>
