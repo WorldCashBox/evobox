@@ -13,14 +13,18 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
   return (
     <section
       id="lead-form"
-      className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-14"
+      className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--paper-muted)] py-14"
       aria-label={consultation ? "Консультация" : "Заявка на товар"}
     >
       <Container className="max-w-xl">
         {consultation ? (
           <>
-            <h2 className="text-xl font-semibold text-slate-900">Консультация по {product.name}</h2>
-            <p className="mt-2 text-sm text-slate-600">Ответим на вопросы по комплектам и подключению.</p>
+            <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
+              Консультация по {product.name}
+            </h2>
+            <p className="mt-2 text-sm text-[var(--ink-soft)]">
+              Ответим на вопросы по комплектам и подключению.
+            </p>
             <LeadForm
               formType="consultation"
               productName={product.name}
@@ -32,8 +36,12 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
           </>
         ) : (
           <>
-            <h2 className="text-xl font-semibold text-slate-900">Заявка на {product.name}</h2>
-            <p className="mt-2 text-sm text-slate-600">Уточним комплект, условия доставки и сроки запуска.</p>
+            <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
+              Заявка на {product.name}
+            </h2>
+            <p className="mt-2 text-sm text-[var(--ink-soft)]">
+              Уточним комплект, условия доставки и сроки запуска.
+            </p>
             <LeadForm
               formType="product"
               productName={product.name}
@@ -44,13 +52,13 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
             />
           </>
         )}
-        <p className="mt-8 text-center text-sm text-slate-600">
+        <p className="mt-8 text-center text-sm text-[var(--ink-soft)]">
           {consultation ? (
             <>
               Нужна заявка на покупку?{" "}
               <a
                 href={`/catalog/${product.slug}?mode=product#lead-form`}
-                className="font-medium text-[var(--brand-accent)] underline underline-offset-2 hover:text-[var(--brand-accent-hover)]"
+                className="font-medium text-ink-accent underline-offset-4 hover:underline"
               >
                 Оформить заявку на товар
               </a>
@@ -60,7 +68,7 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
               Нужна только консультация?{" "}
               <a
                 href={`/catalog/${product.slug}?mode=consultation#lead-form`}
-                className="font-medium text-[var(--brand-accent)] underline underline-offset-2 hover:text-[var(--brand-accent-hover)]"
+                className="font-medium text-ink-accent underline-offset-4 hover:underline"
               >
                 Запросить консультацию
               </a>
@@ -76,9 +84,9 @@ export function ProductLeadSection({ product }: { product: Product }) {
   return (
     <Suspense
       fallback={
-        <section className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-14">
+        <section className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--paper-muted)] py-14">
           <Container className="max-w-xl">
-            <div className="h-64 animate-pulse rounded-2xl bg-slate-100" aria-hidden />
+            <div className="h-64 animate-pulse rounded-[var(--radius-lg)] bg-[var(--paper)]" aria-hidden />
           </Container>
         </section>
       }

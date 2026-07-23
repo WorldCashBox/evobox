@@ -1,12 +1,10 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { getActivePromotions } from "@/lib/promotions";
 import { buildMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { CtaBand } from "@/components/layout/CtaBand";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { Button } from "@/components/ui/button";
 
 export const revalidate = 300;
 
@@ -28,30 +26,42 @@ export default async function PromotionsPage() {
         title="Акции и спецпредложения Эвотор"
         description="Действующие кампании для старта и обновления кассового парка. Условия подтверждаем по актуальному прайсу Эвотор на день заявки."
       />
-      <section className="py-14 sm:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-20">
         <Container>
-          <div className="grid gap-6 lg:grid-cols-3">
-            {items.map((p, i) => (
-              <Reveal key={p.slug} as="article" delay={i * 60} className="card-lift flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:border-[var(--brand-accent)]/40 hover:shadow-md">
-                {p.badge ? (
-                  <span className="w-fit rounded-full bg-[var(--brand-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--brand-accent-hover)]">
-                    {p.badge}
-                  </span>
-                ) : null}
-                <h2 className="mt-3 text-xl font-bold text-slate-900">{p.shortTitle}</h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">{p.description}</p>
-                {p.priceHint ? (
-                  <p className="mt-4 text-base font-bold text-[var(--brand-accent)]">{p.priceHint}</p>
-                ) : null}
-                <Button asChild className="mt-6 w-full">
-                  <Link href={`/promotions/${p.slug}`}>
-                    Подробнее
-                    <ArrowRight className="ml-2 size-4" aria-hidden />
+          {items.length > 0 ? (
+            <ul className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((p, i) => (
+                <Reveal key={p.slug} as="li" delay={Math.min(i, 6) * 40}>
+                  <Link
+                    href={`/promotions/${p.slug}`}
+                    className="card-lift group flex h-full flex-col bg-[var(--paper)] p-6 transition-colors hover:bg-[var(--paper-muted)] sm:p-7"
+                  >
+                    {p.badge ? (
+                      <p className="text-sm font-medium text-[var(--signal)]">{p.badge}</p>
+                    ) : (
+                      <p className="text-sm text-[var(--ink-soft)]">Акция</p>
+                    )}
+                    <h2 className="mt-2 font-display text-xl font-bold text-[var(--ink)] group-hover:text-ink-accent">
+                      {p.shortTitle}
+                    </h2>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--ink-soft)]">
+                      {p.description}
+                    </p>
+                    {p.priceHint ? (
+                      <p className="mt-4 font-display text-base font-bold text-ink-accent">{p.priceHint}</p>
+                    ) : null}
+                    <span className="mt-5 text-sm font-semibold text-ink-accent opacity-0 transition-opacity group-hover:opacity-100">
+                      Подробнее
+                    </span>
                   </Link>
-                </Button>
-              </Reveal>
-            ))}
-          </div>
+                </Reveal>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-center text-[var(--ink-soft)]">
+              Сейчас нет активных акций — уточните условия у менеджера.
+            </p>
+          )}
         </Container>
       </section>
       <CtaBand

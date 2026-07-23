@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { HomeSupportSection } from "@/components/sections/HomeSupportSection";
-import { HomePathsSection } from "@/components/sections/HomePathsSection";
 import { HomeSpotlightSection } from "@/components/sections/HomeSpotlightSection";
 import { EquipmentSection } from "@/components/sections/EquipmentSection";
 import { HomeTrustSection } from "@/components/sections/HomeTrustSection";
@@ -28,7 +27,6 @@ export default function HomePage() {
     <>
       <Hero />
       <HomeSupportSection />
-      <HomePathsSection />
       <HomeSpotlightSection />
       <EquipmentSection />
       <HomeTrustSection />

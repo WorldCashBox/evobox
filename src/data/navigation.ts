@@ -9,7 +9,7 @@ export const mainNav = [
 /** Доп. ссылки в подвале / мобильном «Ещё» */
 export const secondaryNav = [
   { href: "/offers", label: "Предложения" },
-  { href: "/services", label: "Сервисы" },
+  { href: "/services", label: "Услуги" },
 ] as const;
 
 /** Якоря на главной */

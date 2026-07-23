@@ -29,24 +29,24 @@ export default function OfferDetailPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow="Предложение" title={offer.title} description={offer.description} />
-      <section className="py-14 sm:py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-4">
-            {offer.body.map((p) => (
-              <p key={p} className="text-sm leading-relaxed text-slate-700 sm:text-base">
-                {p}
-              </p>
-            ))}
-            <ul className="space-y-2">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-16">
+        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="space-y-8">
+            <div className="max-w-prose space-y-4 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
+              {offer.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            <ul className="space-y-2.5">
               {offer.highlights.map((h) => (
-                <li key={h} className="flex items-start gap-2 text-sm text-slate-800">
-                  <span className="mt-1 size-1.5 shrink-0 rounded-full bg-[var(--brand-accent)]" aria-hidden />
+                <li key={h} className="flex items-start gap-2.5 text-sm text-[var(--ink)]">
+                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--mint)]" aria-hidden />
                   {h}
                 </li>
               ))}
             </ul>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-7 lg:sticky lg:top-24 lg:self-start">
             <LeadForm formType="consultation" title="Получить условия" submitLabel="Отправить" />
           </div>
         </Container>

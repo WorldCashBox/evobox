@@ -61,7 +61,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
             name="q"
             defaultValue={query}
             placeholder="Поиск: Эвотор 7.3, ФН, сканер…"
-            className="min-h-11 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm outline-none ring-[var(--brand-accent)] focus:ring-2"
+            className="min-h-11 flex-1 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] px-4 text-sm text-[var(--ink)] outline-none ring-[var(--signal)] placeholder:text-[var(--ink-soft)] focus:ring-2"
           />
           <button
             type="submit"

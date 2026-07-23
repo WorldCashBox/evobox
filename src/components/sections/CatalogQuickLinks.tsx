@@ -7,16 +7,16 @@ export async function CatalogQuickLinks() {
   const products = await getCurrentProducts();
 
   return (
-    <section className="border-b border-slate-200/90 bg-slate-50 py-4 sm:py-5" aria-label="Модели в каталоге">
+    <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-4 sm:py-5" aria-label="Модели в каталоге">
       <Container>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <p className="shrink-0 text-xs font-semibold uppercase tracking-wide text-slate-500">Онлайн-кассы</p>
-          <nav className="flex flex-wrap gap-x-3 gap-y-2 sm:gap-x-4">
+          <p className="shrink-0 text-xs text-[var(--ink-soft)]">Онлайн-кассы</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-2">
             {products.map((p) => (
               <Link
                 key={p.slug}
                 href={`/catalog/${p.slug}`}
-                className="text-sm font-medium text-slate-800 transition-colors hover:text-[var(--brand-accent)]"
+                className="text-sm font-medium text-[var(--ink)] transition-colors hover:text-ink-accent"
               >
                 {p.name}
               </Link>

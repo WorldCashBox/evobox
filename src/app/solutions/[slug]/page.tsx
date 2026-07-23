@@ -19,9 +19,15 @@ export function generateMetadata({ params }: Props) {
   const solution = getSolutionBySlug(params.slug);
   if (!solution) return {};
   return buildMetadata({
-    title: `${solution.title} | EVOBOX`,
+    title: `${solution.title} | EVOBOX Владивосток`,
     description: solution.description,
     path: `/solutions/${solution.slug}`,
+    keywords: [
+      solution.shortTitle,
+      "Эвотор Владивосток",
+      "онлайн-касса",
+      ...solution.features.slice(0, 3),
+    ],
   });
 }
 
@@ -36,50 +42,106 @@ export default async function SolutionDetailPage({ params }: Props) {
   return (
     <>
       <PageHero eyebrow={solution.shortTitle} title={solution.title} description={solution.description} />
-      <section className="py-14 sm:py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <p className="text-sm text-slate-500">Для кого: {solution.audience}</p>
-            <ul className="mt-6 space-y-2">
-              {solution.features.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-sm text-slate-800 sm:text-base">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--evo-green)]" aria-hidden />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6 space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-16">
+        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="space-y-12">
+            <div>
+              <p className="text-sm text-[var(--ink-soft)]">Для кого: {solution.audience}</p>
+              <ul className="mt-5 space-y-2.5">
+                {solution.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2.5 text-sm text-[var(--ink)] sm:text-base">
+                    <span
+                      className="mt-2 size-1.5 shrink-0 rounded-full bg-[var(--mint)]"
+                      aria-hidden
+                    />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+                С чем обычно сталкиваются
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {solution.painPoints.map((p) => (
+                  <li key={p} className="max-w-prose text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+                Как внедряем с EVOBOX
+              </h2>
+              <ol className="mt-5 space-y-4">
+                {solution.steps.map((step, i) => (
+                  <li
+                    key={step}
+                    className="flex gap-4 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base"
+                  >
+                    <span className="font-display text-sm font-bold tabular-nums text-[var(--signal)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="max-w-prose space-y-3 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
               {solution.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <div className="mt-8 space-y-3">
-              <h2 className="text-lg font-semibold text-slate-900">Рекомендуем из каталога</h2>
-              {products.map((p) =>
-                p ? (
-                  <Link
-                    key={p.id}
-                    href={`/catalog/${p.slug}`}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 hover:border-[var(--brand-accent)]/40"
-                  >
-                    <div className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-slate-50">
-                      <Image src={p.image} alt="" fill className="object-contain p-1" sizes="56px" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-slate-900">{p.name}</p>
-                      <p className="text-sm text-[var(--brand-accent)]">{formatProductPrice(p)}</p>
-                    </div>
-                  </Link>
-                ) : null,
-              )}
-            </div>
+
+            {products.length > 0 ? (
+              <div>
+                <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+                  Рекомендуем из каталога
+                </h2>
+                <ul className="mt-4 overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
+                  {products.map((p) =>
+                    p ? (
+                      <li key={p.id} className="border-b border-[var(--line)] last:border-b-0">
+                        <Link
+                          href={`/catalog/${p.slug}`}
+                          className="flex min-h-16 items-center gap-3 px-3 py-3 transition-colors hover:bg-[var(--paper-muted)] sm:px-4"
+                        >
+                          <div className="relative size-12 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--paper-muted)]">
+                            <Image
+                              src={p.image}
+                              alt=""
+                              fill
+                              className="object-contain p-1"
+                              sizes="48px"
+                            />
+                          </div>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate font-medium text-[var(--ink)]">{p.name}</p>
+                            <p className="text-sm text-ink-accent">{formatProductPrice(p)}</p>
+                          </div>
+                        </Link>
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              </div>
+            ) : null}
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+
+          <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-7 lg:sticky lg:top-24 lg:self-start">
             <LeadForm formType="equipment" title="Подобрать решение" submitLabel="Отправить" />
           </div>
         </Container>
       </section>
-      <CtaBand title="Нужен расчёт под вашу точку?" description="Опишите нишу — предложим комплект и сроки запуска." />
+      <CtaBand
+        title="Нужен расчёт под вашу точку?"
+        description="Опишите нишу — предложим комплект и сроки запуска."
+      />
     </>
   );
 }

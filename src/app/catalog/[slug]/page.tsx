@@ -50,28 +50,33 @@ export default async function ProductPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={productJsonLd(product)} />
-      <section className="border-b border-slate-200 bg-slate-50 py-10">
+      <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-8 sm:py-10">
         <Container>
-          <nav className="text-sm text-slate-500" aria-label="Хлебные крошки">
-            <Link href="/catalog" className="hover:text-[var(--brand-accent)]">
+          <nav className="text-sm text-[var(--ink-soft)]" aria-label="Хлебные крошки">
+            <Link href="/catalog" className="hover:text-ink-accent">
               Каталог
             </Link>
-            <span className="mx-2">/</span>
+            <span className="mx-2" aria-hidden>
+              /
+            </span>
             <Link
               href={`/catalog?category=${encodeURIComponent(product.category)}`}
-              className="hover:text-[var(--brand-accent)]"
+              className="hover:text-ink-accent"
             >
               {product.category}
             </Link>
-            <span className="mx-2">/</span>
-            <span className="text-slate-800">{product.name}</span>
+            <span className="mx-2" aria-hidden>
+              /
+            </span>
+            <span className="text-[var(--ink)]">{product.name}</span>
           </nav>
         </Container>
       </section>
-      <section className="py-12 sm:py-16">
+
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-12 sm:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="hero-enter-media relative aspect-square max-h-[440px] overflow-hidden rounded-2xl border border-slate-200 bg-white lg:max-h-none">
+            <div className="hero-enter-media relative aspect-square max-h-[440px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] lg:max-h-none">
               <Image
                 src={product.image}
                 alt={product.name}
@@ -82,48 +87,44 @@ export default async function ProductPage({ params }: PageProps) {
               />
             </div>
             <div className="hero-enter hero-enter-d1">
-              <p className="text-sm font-medium text-[var(--brand-accent)]">{product.category}</p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+              <p className="text-sm text-[var(--ink-soft)]">{product.category}</p>
+              <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
                 {product.name}
               </h1>
-              <p className="mt-4 text-lg text-slate-600">{product.shortDescription}</p>
-              <p className="mt-4 text-2xl font-bold text-[var(--brand-accent)]">
+              <p className="mt-4 text-lg text-[var(--ink-soft)]">{product.shortDescription}</p>
+              <p className="mt-4 font-display text-2xl font-bold text-ink-accent">
                 {formatProductPrice(product)}
               </p>
-              {product.statusNote && (
-                <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+              {product.statusNote ? (
+                <p className="mt-3 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] px-3 py-2 text-sm text-[var(--ink)]">
                   {product.statusNote}
                 </p>
-              )}
-              <p className="mt-6 text-sm leading-relaxed text-slate-600">{product.fullDescription}</p>
-              {product.highlights?.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-2">
+              ) : null}
+              <p className="mt-6 text-sm leading-relaxed text-[var(--ink-soft)]">{product.fullDescription}</p>
+              {product.highlights?.length > 0 ? (
+                <ul className="mt-4 space-y-1.5">
                   {product.highlights.map((h) => (
-                    <li
-                      key={h}
-                      className="rounded-full bg-[var(--brand-accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--brand-accent-hover)]"
-                    >
+                    <li key={h} className="flex gap-2 text-sm text-[var(--ink)]">
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--mint)]" aria-hidden />
                       {h}
                     </li>
                   ))}
                 </ul>
-              )}
-              <p className="mt-4 text-xs text-slate-500">
+              ) : null}
+              <p className="mt-4 text-xs text-[var(--ink-soft)]">
                 Актуальные цены и комплекты уточняйте у менеджера EVOBOX.
               </p>
-              <h2 className="mt-8 text-sm font-semibold uppercase tracking-wide text-slate-500">
-                Характеристики
-              </h2>
-              <dl className="mt-3 divide-y divide-slate-100">
+              <h2 className="mt-8 font-display text-sm font-semibold text-[var(--ink)]">Характеристики</h2>
+              <dl className="mt-3 divide-y divide-[var(--line)] border-t border-[var(--line)]">
                 {product.specifications.map((s) => (
-                  <div key={s.label} className="grid grid-cols-1 gap-1 py-2 sm:grid-cols-3 sm:gap-4">
-                    <dt className="text-sm text-slate-500">{s.label}</dt>
-                    <dd className="text-sm font-medium text-slate-900 sm:col-span-2">{s.value}</dd>
+                  <div key={s.label} className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-3 sm:gap-4">
+                    <dt className="text-sm text-[var(--ink-soft)]">{s.label}</dt>
+                    <dd className="text-sm font-medium text-[var(--ink)] sm:col-span-2">{s.value}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-8 flex flex-wrap gap-3">
-                {!discontinued && (
+                {!discontinued ? (
                   <>
                     <Button asChild>
                       <Link href={`/catalog/${product.slug}?mode=product#lead-form`}>
@@ -136,8 +137,7 @@ export default async function ProductPage({ params }: PageProps) {
                       </Link>
                     </Button>
                   </>
-                )}
-                {discontinued && (
+                ) : (
                   <Button asChild>
                     <Link href="/catalog/evotor-7-3">Перейти на Эвотор 7.3</Link>
                   </Button>
@@ -150,11 +150,12 @@ export default async function ProductPage({ params }: PageProps) {
           </div>
         </Container>
       </section>
-      {related.length > 0 && (
-        <section className="border-t border-slate-200 bg-white py-14">
+
+      {related.length > 0 ? (
+        <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14">
           <Container>
             <Reveal>
-              <h2 className="text-xl font-semibold text-slate-900">С этим часто берут</h2>
+              <h2 className="font-display text-xl font-semibold text-[var(--ink)]">С этим часто берут</h2>
               <div className="mt-8 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((p) => (
                   <ProductCard key={p.id} product={p} />
@@ -163,13 +164,16 @@ export default async function ProductPage({ params }: PageProps) {
             </Reveal>
           </Container>
         </section>
-      )}
-      {!discontinued && <ProductLeadSection product={product} />}
-      {discontinued && (
-        <section className="border-t border-slate-200 bg-slate-50 py-14">
+      ) : null}
+
+      {!discontinued ? <ProductLeadSection product={product} /> : null}
+      {discontinued ? (
+        <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-14">
           <Container className="max-w-xl">
-            <h2 className="text-xl font-semibold text-slate-900">Помощь с заменой оборудования</h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
+              Помощь с заменой оборудования
+            </h2>
+            <p className="mt-2 text-sm text-[var(--ink-soft)]">
               Подберём актуальную модель Эвотор вместо снятой с производства.
             </p>
             <LeadForm
@@ -182,7 +186,7 @@ export default async function ProductPage({ params }: PageProps) {
             />
           </Container>
         </section>
-      )}
+      ) : null}
     </>
   );
 }

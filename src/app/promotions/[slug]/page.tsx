@@ -46,24 +46,29 @@ export default async function PromotionDetailPage({ params }: Props) {
     <>
       <JsonLd data={jsonLd} />
       <PageHero eyebrow={promo.badge ?? "Акция"} title={promo.title} description={promo.description} />
-      <section className="py-14 sm:py-16">
-        <Container className="grid gap-12 lg:grid-cols-2">
-          <div className="space-y-4 text-sm leading-relaxed text-slate-700 sm:text-base">
-            {promo.body.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-16">
+        <Container className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+          <div className="space-y-8">
+            <div className="max-w-prose space-y-4 text-sm leading-relaxed text-[var(--ink-soft)] sm:text-base">
+              {promo.body.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
             {promo.conditions.length > 0 ? (
-              <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
-                <p className="text-sm font-semibold text-amber-900">Условия</p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-amber-950/80">
+              <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper-muted)] p-5 sm:p-6">
+                <p className="font-display text-sm font-semibold text-[var(--ink)]">Условия</p>
+                <ul className="mt-3 space-y-2">
                   {promo.conditions.map((c) => (
-                    <li key={c}>{c}</li>
+                    <li key={c} className="flex gap-2.5 text-sm text-[var(--ink-soft)]">
+                      <span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--mint)]" aria-hidden />
+                      {c}
+                    </li>
                   ))}
                 </ul>
               </div>
             ) : null}
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-7 lg:sticky lg:top-24 lg:self-start">
             <LeadForm formType="consultation" title={promo.ctaLabel} submitLabel="Отправить заявку" />
           </div>
         </Container>

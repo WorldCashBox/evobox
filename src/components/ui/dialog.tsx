@@ -17,7 +17,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
-      "motion-dialog-overlay fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm",
+      "motion-dialog-overlay fixed inset-0 z-[var(--z-modal)] bg-[var(--ink)]/45",
       className,
     )}
     {...props}
@@ -38,7 +38,7 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-[101] grid w-[calc(100%-1.5rem)] max-w-lg max-h-[min(90vh,720px)] translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl outline-none",
+        "fixed left-[50%] top-[50%] z-[calc(var(--z-modal)+1)] grid w-[calc(100%-1.5rem)] max-h-[min(90vh,720px)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-0 outline-none",
         motion === "center" ? "motion-dialog-center" : "motion-dialog-corner",
         className,
       )}
@@ -47,7 +47,7 @@ const DialogContent = React.forwardRef<
       {children}
       {showCloseButton ? (
         <DialogPrimitive.Close
-          className="btn-press absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]"
+          className="btn-press absolute right-2 top-2 inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-muted)] hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
           aria-label="Закрыть"
         >
           <X className="size-5" />
@@ -64,7 +64,10 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("text-lg font-semibold leading-none tracking-tight text-slate-900", className)}
+    className={cn(
+      "font-display text-lg font-semibold leading-none tracking-tight text-[var(--ink)]",
+      className,
+    )}
     {...props}
   />
 ));

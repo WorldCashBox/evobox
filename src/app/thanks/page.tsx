@@ -14,10 +14,10 @@ export const metadata = {
 
 export default function ThanksPage() {
   return (
-    <section className="py-24 sm:py-32">
+    <section className="border-b border-[var(--line)] bg-[var(--paper)] py-24 sm:py-32">
       <Container className="max-w-lg text-center">
-        <h1 className="text-3xl font-bold text-slate-900">Спасибо!</h1>
-        <p className="mt-4 text-slate-600">
+        <h1 className="font-display text-3xl font-bold text-[var(--ink)]">Спасибо!</h1>
+        <p className="mt-4 text-[var(--ink-soft)]">
           Заявка принята. Мы свяжемся с вами по указанным контактам в рабочее время.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center">

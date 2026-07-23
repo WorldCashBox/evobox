@@ -1,4 +1,4 @@
-import { Bike, Briefcase, Coffee, ShoppingBag, Store } from "lucide-react";
+import { Bike, Briefcase, Coffee, Pill, ShoppingBag, Wine } from "lucide-react";
 import { homeAnchors } from "@/data/navigation";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
@@ -8,58 +8,82 @@ import Link from "next/link";
 const items = [
   {
     title: "Розница",
-    text: "Магазины у дома, киоски, небольшие сети — сканирование, маркировка, учёт через приложения Эвотор.",
+    text: "Магазины у дома и сети — сканирование, маркировка, учёт через приложения Эвотор.",
     icon: ShoppingBag,
+    href: "/solutions/retail",
   },
   {
     title: "Кафе и рестораны",
-    text: "Меню, столики, интеграции с r_keeper, Quick Resto, Dooglys; крупный экран Эвотор 10.",
+    text: "Меню, столики, интеграции с отраслевым ПО; удобный экран для зала.",
     icon: Coffee,
+    href: "/solutions/horeca",
   },
   {
-    title: "Услуги",
-    text: "Салоны, СТО, прокат: запись, абонементы, гибкие сценарии оплаты.",
+    title: "Аптеки",
+    text: "Маркировка лекарств, быстрый чек и контроль продаж по точкам.",
+    icon: Pill,
+    href: "/solutions/pharmacy",
+  },
+  {
+    title: "Алкоголь",
+    text: "ЕГАИС, УТМ и акцизные марки — продажа по закону без хаоса на кассе.",
+    icon: Wine,
+    href: "/solutions/alcohol",
+  },
+  {
+    title: "Услуги и салоны",
+    text: "Салоны, СТО, мастера: компактная касса, карты и простые сценарии.",
     icon: Briefcase,
+    href: "/solutions/beauty",
   },
   {
-    title: "Курьеры и выездная торговля",
-    text: "Эвотор 5i и линейка 5 — лёгкие терминалы с автономностью для доставки и выезда.",
+    title: "Доставка и выезд",
+    text: "Мобильные терминалы для курьеров, ярмарок и уличной торговли.",
     icon: Bike,
-  },
-  {
-    title: "Небольшой бизнес",
-    text: "Старт с понятного комплекта: касса, ФН, ОФД, обучение — без лишней сложности.",
-    icon: Store,
+    href: "/solutions/delivery",
   },
 ];
 
 export function AudienceSection() {
   return (
-    <Section id={homeAnchors.audience} className="bg-slate-50">
+    <Section id={homeAnchors.audience} className="bg-[var(--paper-muted)]">
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Кому подходит Эвотор</h2>
-          <p className="mt-3 text-slate-600">
-            Одна экосистема смарт-терминалов и приложений — разные сценарии под вашу нишу и формат торговли.
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
+            Кому подходит Эвотор
+          </h2>
+          <p className="mt-3 text-[var(--ink-soft)]">
+            Одна экосистема смарт-терминалов — разные сценарии под нишу. EVOBOX во Владивостоке подберёт комплект и
+            запустит под ключ.
           </p>
         </div>
-        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map(({ title, text, icon: Icon }) => (
-            <li
-              key={title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <div className="flex size-10 items-center justify-center rounded-lg bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
-                <Icon className="size-5" aria-hidden />
-              </div>
-              <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">{text}</p>
+        <ul className="mt-12 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
+          {items.map(({ title, text, icon: Icon, href }) => (
+            <li key={title}>
+              <Link
+                href={href}
+                className="card-lift group flex h-full flex-col bg-[var(--paper)] p-6 transition-colors hover:bg-white"
+              >
+                <div
+                  className="flex size-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] text-[var(--signal)]"
+                  aria-hidden
+                >
+                  <Icon className="size-5" />
+                </div>
+                <h3 className="mt-4 font-display font-semibold text-[var(--ink)] group-hover:text-ink-accent">
+                  {title}
+                </h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--ink-soft)]">{text}</p>
+                <span className="mt-4 text-sm font-semibold text-ink-accent opacity-0 transition-opacity group-hover:opacity-100">
+                  Сценарий
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
         <div className="mt-12 text-center">
           <Button asChild>
-            <Link href={`/#${homeAnchors.leadForm}`}>Подобрать модель под нишу</Link>
+            <Link href="/solutions">Все отраслевые решения</Link>
           </Button>
         </div>
       </Container>

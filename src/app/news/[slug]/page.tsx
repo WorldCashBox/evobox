@@ -49,26 +49,24 @@ export default async function NewsArticlePage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={articlePageJsonLd(article)} />
-      <section className="border-b border-slate-200 bg-slate-50 py-6 sm:py-8">
+      <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-6 sm:py-8">
         <Container className="max-w-3xl">
           <Link
             href="/news"
-            className="mb-4 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-[var(--brand-accent)]"
+            className="mb-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--ink-soft)] transition-colors hover:text-ink-accent"
           >
             <ArrowLeft className="size-4 shrink-0" aria-hidden />
             Все новости
           </Link>
           <nav aria-label="Хлебные крошки">
-            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-500">
+            <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[var(--ink-soft)]">
               <li>
-                <Link href="/news" className="hover:text-[var(--brand-accent)]">
+                <Link href="/news" className="hover:text-ink-accent">
                   Новости
                 </Link>
               </li>
-              <li aria-hidden className="text-slate-300">
-                /
-              </li>
-              <li className="max-w-[min(100%,28rem)] truncate text-slate-800" aria-current="page">
+              <li aria-hidden>/</li>
+              <li className="max-w-[min(100%,28rem)] truncate text-[var(--ink)]" aria-current="page">
                 {article.title}
               </li>
             </ol>
@@ -76,18 +74,18 @@ export default async function NewsArticlePage({ params }: PageProps) {
         </Container>
       </section>
 
-      <article className="py-10 sm:py-14">
+      <article className="border-b border-[var(--line)] bg-[var(--paper)] py-10 sm:py-14">
         <Container className="max-w-3xl">
           <header>
-            <time dateTime={article.publishedAt} className="text-sm font-medium text-slate-500">
+            <time dateTime={article.publishedAt} className="text-sm text-[var(--ink-soft)]">
               {formatArticleDate(article.publishedAt)}
             </time>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance text-slate-900 sm:text-4xl">
+            <h1 className="mt-3 font-display text-balance text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
               {article.title}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">{article.description}</p>
-            {article.coverImage?.src && (
-              <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl bg-slate-100">
+            <p className="mt-5 text-lg leading-relaxed text-[var(--ink-soft)]">{article.description}</p>
+            {article.coverImage?.src ? (
+              <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper-muted)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={article.coverImage.src}
@@ -95,7 +93,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
                   className="h-full w-full object-cover"
                 />
               </div>
-            )}
+            ) : null}
           </header>
 
           <div className="mt-10">
@@ -104,33 +102,31 @@ export default async function NewsArticlePage({ params }: PageProps) {
 
           <ArticleFaq items={article.faq} />
 
-          {related.length > 0 && (
-            <aside className="mt-14 border-t border-slate-200 pt-10">
-              <h2 className="text-lg font-semibold text-slate-900">Ещё по теме</h2>
-              <ul className="mt-4 space-y-3">
+          {related.length > 0 ? (
+            <aside className="mt-14 border-t border-[var(--line)] pt-10">
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">Ещё по теме</h2>
+              <ul className="mt-4 overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
                 {related.map((item) => (
-                  <li key={item.slug}>
+                  <li key={item.slug} className="border-b border-[var(--line)] last:border-b-0">
                     <Link
                       href={`/news/${item.slug}`}
-                      className="group block rounded-xl border border-slate-200 bg-white px-4 py-3 hover:border-[var(--brand-accent)]/40"
+                      className="group block px-4 py-3 transition-colors hover:bg-[var(--paper-muted)]"
                     >
-                      <p className="font-medium text-slate-900 group-hover:text-[var(--brand-accent)]">
-                        {item.title}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-sm text-slate-600">{item.description}</p>
+                      <p className="font-medium text-[var(--ink)] group-hover:text-ink-accent">{item.title}</p>
+                      <p className="mt-1 line-clamp-2 text-sm text-[var(--ink-soft)]">{item.description}</p>
                     </Link>
                   </li>
                 ))}
               </ul>
             </aside>
-          )}
+          ) : null}
         </Container>
       </article>
 
-      <section className="border-t border-slate-200 bg-slate-50 py-14">
+      <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-14">
         <Container className="max-w-xl">
-          <h2 className="text-xl font-semibold text-slate-900">Остались вопросы по теме?</h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <h2 className="font-display text-xl font-semibold text-[var(--ink)]">Остались вопросы по теме?</h2>
+          <p className="mt-2 text-sm text-[var(--ink-soft)]">
             Опишите задачу — менеджер EVOBOX свяжется с вами.
           </p>
           <LeadForm formType="consultation" className="mt-6" title="Задать вопрос" submitLabel="Отправить" />

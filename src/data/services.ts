@@ -1,55 +1,21 @@
-export type ServiceItem = {
-  slug: string;
-  title: string;
-  description: string;
-  bullets: string[];
-};
+import {
+  partnerServiceRows,
+  getPartnerServiceBySlug,
+  type PartnerServiceRow,
+  type ServiceGroup,
+} from "./partner-services-data";
 
-export const services: ServiceItem[] = [
-  {
-    slug: "selection",
-    title: "Подбор оборудования",
-    description:
-      "Разберём нишу, нагрузку и обязательные требования — предложим модель Эвотор без переплаты за лишнее.",
-    bullets: ["Сравнение моделей", "Комплектация под задачу", "Смета «от» с пояснениями"],
-  },
-  {
-    slug: "setup",
-    title: "Подключение и настройка",
-    description:
-      "Установим ПО, подключим ОФД, эквайринг, сканеры и приложения Маркета.",
-    bullets: ["Настройка ККТ", "Периферия", "Проверка чека и отчётов"],
-  },
-  {
-    slug: "registration",
-    title: "Регистрация ККТ",
-    description:
-      "Сопровождение регистрации и перерегистрации кассы в ФНС с проверкой карточки ККТ.",
-    bullets: ["Подготовка документов", "ФН и ОФД", "Контроль статуса"],
-  },
-  {
-    slug: "training",
-    title: "Обучение персонала",
-    description:
-      "Короткое практическое обучение кассиров: продажи, возвраты, маркировка, закрытие смены.",
-    bullets: ["Инструкции на месте", "Частые ошибки", "Контакты поддержки"],
-  },
-  {
-    slug: "support",
-    title: "Техподдержка",
-    description:
-      "Помощь после запуска: удалённая диагностика, консультации и эскалация в сервис при необходимости.",
-    bullets: ["Удалённая помощь", "Сервисные центры", "Персональный менеджер"],
-  },
-  {
-    slug: "repair",
-    title: "Диагностика и ремонт",
-    description:
-      "Организуем диагностику и ремонт смарт-терминала в ближайшем сервисном центре партнёрской сети.",
-    bullets: ["Приём в ремонт", "Статус работ", "Временные решения при простое"],
-  },
-];
+/** @deprecated используйте PartnerServiceRow — оставлен для совместимости импортов */
+export type ServiceItem = PartnerServiceRow;
 
-export function getServiceBySlug(slug: string): ServiceItem | undefined {
-  return services.find((s) => s.slug === slug);
-}
+/** Единый каталог = partnerServiceRows */
+export const services: PartnerServiceRow[] = partnerServiceRows;
+
+export type { ServiceGroup };
+export { getPartnerServiceBySlug as getServiceBySlug };
+export {
+  serviceGroupLabels,
+  serviceGroupOrder,
+  getServicesByGroup,
+  formatServicePrice,
+} from "./partner-services-data";

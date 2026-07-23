@@ -247,20 +247,20 @@ function LeadFormInner({
         role="status"
         aria-live="polite"
         className={cn(
-          "rounded-2xl border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] text-center shadow-sm",
+          "rounded-[var(--radius-lg)] border border-[var(--brand-accent)]/35 bg-[var(--brand-accent-soft)] text-center",
           compact ? "p-4" : "p-8",
           className,
         )}
       >
-        <p className={cn("font-semibold text-slate-900", compact ? "text-base" : "text-lg")}>
+        <p className={cn("font-semibold text-[var(--ink)]", compact ? "text-base" : "text-lg")}>
           Заявка отправлена
         </p>
         {submittedServiceTitle ? (
-          <p className={cn("mt-2 text-slate-600", compact ? "text-xs" : "text-sm")}>
-            Услуга: <span className="font-medium text-slate-800">{submittedServiceTitle}</span>
+          <p className={cn("mt-2 text-[var(--ink-soft)]", compact ? "text-xs" : "text-sm")}>
+            Услуга: <span className="font-medium text-[var(--ink)]">{submittedServiceTitle}</span>
           </p>
         ) : null}
-        <p className={cn("mt-2 text-slate-600", compact ? "text-xs" : "text-sm")}>
+        <p className={cn("mt-2 text-[var(--ink-soft)]", compact ? "text-xs" : "text-sm")}>
           Мы свяжемся с вами в ближайшее время.
         </p>
         {channelNote ? (
@@ -306,15 +306,15 @@ function LeadFormInner({
   const labelSm = compact ? "text-xs" : "";
 
   return (
-    <div className={cn("rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8", className)}>
-      {title ? <h3 className="text-xl font-semibold tracking-tight text-slate-900">{title}</h3> : null}
+    <div className={cn("rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-8", className)}>
+      {title ? <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--ink)]">{title}</h3> : null}
       {!compact && selectedService ? (
-        <p className="mt-3 rounded-lg bg-[var(--brand-accent-soft)] px-3 py-2 text-sm leading-snug text-slate-700">
-          <span className="font-semibold text-slate-900">Услуга:</span> {selectedService.title}
+        <p className="mt-3 rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] px-3 py-2 text-sm leading-snug text-[var(--ink-soft)]">
+          <span className="font-semibold text-[var(--ink)]">Услуга:</span> {selectedService.title}
         </p>
       ) : null}
       {!compact ? (
-        <p className="mt-1 text-sm text-slate-600">{formDescription}</p>
+        <p className="mt-1 text-sm text-[var(--ink-soft)]">{formDescription}</p>
       ) : null}
 
       <form
@@ -428,7 +428,7 @@ function LeadFormInner({
           <Label
             htmlFor={compact ? "lead-modal-consent" : "lead-consent"}
             className={cn(
-              "cursor-pointer font-normal text-slate-600",
+              "cursor-pointer font-normal text-[var(--ink-soft)]",
               compact ? "text-xs leading-snug" : "leading-snug",
             )}
           >
@@ -477,7 +477,7 @@ function LeadFormSkeleton({ className, compact }: { className?: string; compact?
   return (
     <div
       className={cn(
-        "animate-pulse rounded-2xl border border-slate-200 bg-slate-50",
+        "animate-pulse rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper-muted)]",
         compact ? "min-h-[220px] p-4" : "min-h-[420px] p-8",
         className,
       )}

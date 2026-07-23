@@ -2,6 +2,7 @@ import { Building2, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { buildMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
+import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/layout/Container";
 import { YandexMapEmbed } from "@/components/maps/YandexMapEmbed";
 import { LeadForm } from "@/components/ui/LeadForm";
@@ -15,97 +16,96 @@ export const metadata = buildMetadata({
 export default function ContactsPage() {
   return (
     <>
-      <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20">
+      <PageHero
+        eyebrow="Контакты"
+        title="Свяжитесь с EVOBOX"
+        description="Позвоните, напишите или оставьте заявку на обратный звонок — ответим по кассам Эвотор во Владивостоке."
+      />
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-20">
         <Container>
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Контакты</h1>
-          <p className="mt-4 max-w-2xl text-slate-600">
-            Свяжитесь с нами удобным способом или оставьте заявку на обратный звонок.
-          </p>
-        </Container>
-      </section>
-      <section className="py-14 sm:py-20">
-        <Container>
-          <div className="grid gap-12 lg:grid-cols-2">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">Реквизиты и адрес</h2>
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">Реквизиты и адрес</h2>
               <ul className="mt-6 space-y-6">
                 <li className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] text-[var(--signal)]">
                     <Phone className="size-5" aria-hidden />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Телефон</p>
+                    <p className="text-sm text-[var(--ink-soft)]">Телефон</p>
                     <a
                       href={formatPhoneHref(siteConfig.phone)}
-                      className="text-xl font-bold text-slate-900 hover:text-[var(--brand-accent)]"
+                      className="font-display text-xl font-bold text-[var(--ink)] hover:text-ink-accent"
                     >
                       {siteConfig.phone}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] text-[var(--signal)]">
                     <Mail className="size-5" aria-hidden />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Email</p>
+                    <p className="text-sm text-[var(--ink-soft)]">Email</p>
                     <a
                       href={`mailto:${siteConfig.email}`}
-                      className="text-lg font-semibold text-slate-900 hover:text-[var(--brand-accent)]"
+                      className="text-lg font-semibold text-[var(--ink)] hover:text-ink-accent"
                     >
                       {siteConfig.email}
                     </a>
                   </div>
                 </li>
                 <li className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] text-[var(--signal)]">
                     <MapPin className="size-5" aria-hidden />
                   </span>
                   <div>
-                    <p className="text-sm font-medium text-slate-500">Адрес</p>
-                    <p className="text-lg font-semibold text-slate-900">{siteConfig.address}</p>
-                    <p className="mt-1 text-sm text-slate-600">{siteConfig.workingHours}</p>
+                    <p className="text-sm text-[var(--ink-soft)]">Адрес</p>
+                    <p className="text-lg font-semibold text-[var(--ink)]">{siteConfig.address}</p>
+                    <p className="mt-1 text-sm text-[var(--ink-soft)]">{siteConfig.workingHours}</p>
                   </div>
                 </li>
               </ul>
-              <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+
+              <div className="mt-10 rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6">
                 <div className="flex gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--brand-accent-soft)] text-[var(--signal)]">
                     <Building2 className="size-5" aria-hidden />
                   </span>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900">Юридическое лицо</h3>
-                    <p className="mt-2 text-sm text-slate-600">
-                      Бренд <strong>EVOBOX</strong> — направление {siteConfig.legal.brand} (
+                    <h3 className="font-display text-lg font-semibold text-[var(--ink)]">Юридическое лицо</h3>
+                    <p className="mt-2 text-sm text-[var(--ink-soft)]">
+                      Бренд <strong className="text-[var(--ink)]">EVOBOX</strong> — направление{" "}
+                      {siteConfig.legal.brand} (
                       <a
                         href={siteConfig.parentSite}
-                        className="text-[var(--brand-accent)] hover:underline"
+                        className="text-ink-accent underline-offset-4 hover:underline"
                         rel="noopener noreferrer"
                       >
                         worldcashbox.ru
                       </a>
                       ).
                     </p>
-                    <dl className="mt-4 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
+                    <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
                       <div>
-                        <dt className="text-slate-500">Наименование</dt>
-                        <dd className="font-medium">{siteConfig.legal.name}</dd>
+                        <dt className="text-[var(--ink-soft)]">Наименование</dt>
+                        <dd className="font-medium text-[var(--ink)]">{siteConfig.legal.name}</dd>
                       </div>
                       <div>
-                        <dt className="text-slate-500">ИНН</dt>
-                        <dd className="font-medium">{siteConfig.legal.inn}</dd>
+                        <dt className="text-[var(--ink-soft)]">ИНН</dt>
+                        <dd className="font-medium tabular-nums text-[var(--ink)]">{siteConfig.legal.inn}</dd>
                       </div>
                       <div>
-                        <dt className="text-slate-500">КПП</dt>
-                        <dd className="font-medium">{siteConfig.legal.kpp}</dd>
+                        <dt className="text-[var(--ink-soft)]">КПП</dt>
+                        <dd className="font-medium tabular-nums text-[var(--ink)]">{siteConfig.legal.kpp}</dd>
                       </div>
                       <div>
-                        <dt className="text-slate-500">ОГРН</dt>
-                        <dd className="font-medium">{siteConfig.legal.ogrn}</dd>
+                        <dt className="text-[var(--ink-soft)]">ОГРН</dt>
+                        <dd className="font-medium tabular-nums text-[var(--ink)]">{siteConfig.legal.ogrn}</dd>
                       </div>
                       <div className="sm:col-span-2">
-                        <dt className="text-slate-500">Юридический адрес</dt>
-                        <dd className="font-medium">
+                        <dt className="text-[var(--ink-soft)]">Юридический адрес</dt>
+                        <dd className="font-medium text-[var(--ink)]">
                           {siteConfig.legal.postalCode}, {siteConfig.legal.region}, г. {siteConfig.legal.city},{" "}
                           {siteConfig.legal.streetAddress}
                         </dd>
@@ -114,16 +114,14 @@ export default function ContactsPage() {
                   </div>
                 </div>
               </div>
+
               <div className="mt-10">
                 <YandexMapEmbed title="Офис EVOBOX на карте" />
               </div>
             </div>
-            <div>
-              <LeadForm
-                formType="callback"
-                title="Заказать звонок"
-                submitLabel="Перезвоните мне"
-              />
+
+            <div className="rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-6 sm:p-7 lg:sticky lg:top-24 lg:self-start">
+              <LeadForm formType="callback" title="Заказать звонок" submitLabel="Перезвоните мне" />
             </div>
           </div>
         </Container>

@@ -7,33 +7,37 @@ import { Section } from "@/components/layout/Section";
 export async function HomeCategoriesSection() {
   const productCategories = await getProductCategories();
   return (
-    <Section id={homeAnchors.categories} className="bg-white">
+    <Section id={homeAnchors.categories} className="bg-[var(--paper)]">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-[var(--brand-accent)]">Каталог</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <p className="text-sm text-[var(--ink-soft)]">Каталог</p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
               Весь ассортимент Эвотор
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-slate-600">
+            <p className="mt-2 max-w-xl text-sm text-[var(--ink-soft)]">
               Терминалы, ФН, периферия, расходники и сервисы — с ценами «от» и подбором под нишу.
             </p>
           </div>
-          <Link href="/catalog" className="text-sm font-semibold text-[var(--brand-accent)] hover:underline">
-            Открыть каталог →
+          <Link
+            href="/catalog"
+            className="min-h-11 inline-flex items-center text-sm font-semibold text-ink-accent underline-offset-4 hover:underline"
+          >
+            Открыть каталог
           </Link>
         </div>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <ul className="mt-8 flex flex-wrap gap-2">
           {productCategories.map((c) => (
-            <Link
-              key={c}
-              href={`/catalog?category=${encodeURIComponent(c)}`}
-              className="rounded-full border border-slate-200 bg-[var(--surface-muted)] px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:border-[var(--brand-accent)] hover:bg-white"
-            >
-              {c}
-            </Link>
+            <li key={c}>
+              <Link
+                href={`/catalog?category=${encodeURIComponent(c)}`}
+                className="inline-flex min-h-11 items-center rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] px-4 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--signal)]/40 hover:bg-[var(--paper)]"
+              >
+                {c}
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </Section>
   );

@@ -131,7 +131,7 @@ export function EvaAssistant() {
         type="button"
         onClick={() => openEva(false)}
         className={cn(
-          "btn-press motion-fab-enter fixed bottom-5 right-5 z-[var(--z-eva)] rounded-md bg-[var(--signal)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--signal-hover)]",
+          "btn-press motion-fab-enter fixed bottom-5 right-5 z-[var(--z-eva)] min-h-11 rounded-[var(--radius-md)] bg-[var(--signal)] px-4 py-3 text-sm font-semibold text-white hover:bg-[var(--signal-hover)]",
           isOpen && "pointer-events-none invisible",
         )}
         aria-label="Открыть ассистента Эву"
@@ -154,12 +154,12 @@ export function EvaAssistant() {
           showCloseButton={false}
           motion="corner"
           className={cn(
-            "fixed bottom-5 right-5 left-auto top-auto z-[var(--z-eva)] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-2xl border border-[var(--line)] p-0 shadow-2xl",
+            "fixed bottom-5 right-5 left-auto top-auto z-[var(--z-eva)] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-0",
           )}
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--ink)] px-4 py-3 text-white">
             <div className="flex items-center gap-3">
-              <div className="flex size-9 items-center justify-center rounded-md bg-[var(--signal)] font-display text-sm font-bold">
+              <div className="flex size-9 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--signal)] font-display text-sm font-bold">
                 Э
               </div>
               <div>
@@ -168,19 +168,19 @@ export function EvaAssistant() {
               </div>
             </div>
             <DialogClose
-              className="rounded-lg p-2 text-white/80 hover:bg-white/10 hover:text-white"
+              className="btn-press inline-flex size-11 items-center justify-center rounded-[var(--radius-md)] text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               aria-label="Закрыть"
             >
               <X className="size-5" />
             </DialogClose>
           </div>
 
-          <div className="flex-1 overflow-y-auto p-4">
+          <div className="flex-1 overflow-y-auto bg-[var(--paper)] p-4">
             {step === "welcome" && (
               <div className="space-y-4">
                 <p className="text-sm leading-relaxed text-[var(--ink-soft)]">
-                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong>. Помогу подобрать кассу
-                  Эвотор под ваш бизнес во Владивостоке.
+                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong>. Помогу подобрать кассу Эвотор
+                  под ваш бизнес во Владивостоке.
                 </p>
                 <Button type="button" className="w-full" onClick={() => setStep("business")}>
                   Подобрать кассу
@@ -188,67 +188,77 @@ export function EvaAssistant() {
                 <Button type="button" variant="outline" className="w-full" onClick={() => setStep("chat")}>
                   Задать вопрос
                 </Button>
-                <div className="space-y-2">
+                <div>
                   <p className="text-sm text-[var(--ink-soft)]">Частые вопросы</p>
-                  {evaFaq.slice(0, 4).map((f) => (
-                    <button
-                      key={f.question}
-                      type="button"
-                      className="block w-full rounded-lg border border-[var(--line)] bg-[var(--paper-muted)] px-3 py-2.5 text-left text-sm text-[var(--ink)] hover:border-[var(--signal)]/40"
-                      onClick={() => {
-                        setStep("chat");
-                        setMessages((m) => [
-                          ...m,
-                          { role: "user", text: f.question },
-                          { role: "eva", text: f.answer },
-                        ]);
-                      }}
-                    >
-                      {f.question}
-                    </button>
-                  ))}
+                  <ul className="mt-2 overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
+                    {evaFaq.slice(0, 4).map((f) => (
+                      <li key={f.question} className="border-b border-[var(--line)] last:border-b-0">
+                        <button
+                          type="button"
+                          className="block w-full bg-[var(--paper)] px-3 py-3 text-left text-sm text-[var(--ink)] transition-colors hover:bg-[var(--paper-muted)]"
+                          onClick={() => {
+                            setStep("chat");
+                            setMessages((m) => [
+                              ...m,
+                              { role: "user", text: f.question },
+                              { role: "eva", text: f.answer },
+                            ]);
+                          }}
+                        >
+                          {f.question}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             )}
 
             {step === "business" && (
-              <div className="space-y-3">
+              <div className="space-y-2">
                 <p className="text-sm font-medium text-[var(--ink)]">Какой у вас бизнес?</p>
-                {businessTypes.map((b) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    className="w-full rounded-xl border border-[var(--line)] px-4 py-3 text-left text-sm font-medium text-[var(--ink)] hover:border-[var(--signal)] hover:bg-[var(--ink-accent-soft)]"
-                    onClick={() => {
-                      setBusinessId(b.id);
-                      setStep("needs");
-                    }}
-                  >
-                    {b.label}
-                  </button>
-                ))}
+                <ul className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
+                  {businessTypes.map((b) => (
+                    <li key={b.id} className="border-b border-[var(--line)] last:border-b-0">
+                      <button
+                        type="button"
+                        className="w-full bg-[var(--paper)] px-4 py-3 text-left text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--paper-muted)]"
+                        onClick={() => {
+                          setBusinessId(b.id);
+                          setStep("needs");
+                        }}
+                      >
+                        {b.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
 
             {step === "needs" && (
               <div className="space-y-3">
                 <p className="text-sm font-medium text-[var(--ink)]">Что важно? (можно несколько)</p>
-                {NEED_OPTIONS.map((n) => (
-                  <button
-                    key={n.id}
-                    type="button"
-                    className={cn(
-                      "w-full rounded-xl border px-4 py-3 text-left text-sm font-medium",
-                      needs.includes(n.id)
-                        ? "border-[var(--signal)] bg-[var(--ink-accent-soft)] text-ink-accent"
-                        : "border-[var(--line)] text-[var(--ink)] hover:border-[var(--signal)]/50",
-                    )}
-                    onClick={() => toggleNeed(n.id)}
-                  >
-                    {n.label}
-                  </button>
-                ))}
-                <Button type="button" className="mt-2 w-full" onClick={() => setStep("result")}>
+                <ul className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
+                  {NEED_OPTIONS.map((n) => (
+                    <li key={n.id} className="border-b border-[var(--line)] last:border-b-0">
+                      <button
+                        type="button"
+                        className={cn(
+                          "w-full px-4 py-3 text-left text-sm font-medium transition-colors",
+                          needs.includes(n.id)
+                            ? "bg-[var(--ink-accent-soft)] text-ink-accent"
+                            : "bg-[var(--paper)] text-[var(--ink)] hover:bg-[var(--paper-muted)]",
+                        )}
+                        onClick={() => toggleNeed(n.id)}
+                        aria-pressed={needs.includes(n.id)}
+                      >
+                        {n.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <Button type="button" className="mt-1 w-full" onClick={() => setStep("result")}>
                   Показать рекомендации
                 </Button>
               </div>
@@ -259,26 +269,27 @@ export function EvaAssistant() {
                 <p className="text-sm text-[var(--ink-soft)]">
                   Вот что обычно подходит. Цены «от», как у Эвотор.
                 </p>
-                <div className="space-y-3">
+                <ul className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
                   {recommendations.map((p) =>
                     p ? (
-                      <Link
-                        key={p.id}
-                        href={`/catalog/${p.slug}`}
-                        onClick={closeEva}
-                        className="flex gap-3 rounded-xl border border-[var(--line)] p-3 hover:border-[var(--signal)]/50"
-                      >
-                        <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-[var(--paper-muted)]">
-                          <Image src={p.image} alt="" fill className="object-contain p-1" sizes="64px" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-semibold text-[var(--ink)]">{p.name}</p>
-                          <p className="text-sm tabular-nums text-ink-accent">{formatProductPrice(p)}</p>
-                        </div>
-                      </Link>
+                      <li key={p.id} className="border-b border-[var(--line)] last:border-b-0">
+                        <Link
+                          href={`/catalog/${p.slug}`}
+                          onClick={closeEva}
+                          className="flex gap-3 bg-[var(--paper)] p-3 transition-colors hover:bg-[var(--paper-muted)]"
+                        >
+                          <div className="relative size-14 shrink-0 overflow-hidden rounded-[var(--radius-sm)] border border-[var(--line)] bg-[var(--paper-muted)]">
+                            <Image src={p.image} alt="" fill className="object-contain p-1" sizes="56px" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="font-semibold text-[var(--ink)]">{p.name}</p>
+                            <p className="text-sm tabular-nums text-ink-accent">{formatProductPrice(p)}</p>
+                          </div>
+                        </Link>
+                      </li>
                     ) : null,
                   )}
-                </div>
+                </ul>
                 <Button type="button" className="w-full" onClick={openLeadFromEva}>
                   Оставить заявку менеджеру
                 </Button>
@@ -289,12 +300,12 @@ export function EvaAssistant() {
             )}
 
             {step === "chat" && (
-              <div className="space-y-3" aria-live="polite">
+              <div className="space-y-2.5" aria-live="polite">
                 {messages.map((m, i) => (
                   <div
                     key={`${m.role}-${i}`}
                     className={cn(
-                      "max-w-[90%] rounded-2xl px-3 py-2 text-sm leading-relaxed",
+                      "max-w-[90%] rounded-[var(--radius-md)] px-3 py-2 text-sm leading-relaxed",
                       m.role === "eva"
                         ? "bg-[var(--paper-muted)] text-[var(--ink)]"
                         : "ml-auto bg-[var(--signal)] text-white",
@@ -308,7 +319,7 @@ export function EvaAssistant() {
           </div>
 
           {step === "chat" ? (
-            <div className="border-t border-[var(--line)] p-3">
+            <div className="border-t border-[var(--line)] bg-[var(--paper)] p-3">
               <form
                 className="flex gap-2"
                 onSubmit={(e) => {
@@ -324,18 +335,18 @@ export function EvaAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ваш вопрос…"
-                  className="min-w-0 flex-1 rounded-xl border border-[var(--line)] px-3 py-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                  className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] px-3 text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
                 />
-                <Button type="submit" size="sm">
+                <Button type="submit" size="sm" className="min-h-11 shrink-0">
                   Отправить
                 </Button>
               </form>
               <button
                 type="button"
-                className="mt-2 text-xs font-medium text-ink-accent"
+                className="mt-2 inline-flex min-h-11 items-center text-xs font-medium text-ink-accent underline-offset-4 hover:underline"
                 onClick={() => setStep("business")}
               >
-                Или подобрать кассу по шагам →
+                Или подобрать кассу по шагам
               </button>
             </div>
           ) : null}

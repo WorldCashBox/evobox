@@ -41,7 +41,7 @@ export function HomeTrustSection() {
             </a>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/55">
               <Link href="/services" className="transition-colors hover:text-white">
-                Сервисы
+                Услуги
               </Link>
               <Link href="/offers" className="transition-colors hover:text-white">
                 Рассрочка и трейд-ин

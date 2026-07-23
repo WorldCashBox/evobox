@@ -37,26 +37,30 @@ export default async function NewsPage() {
         description="Разборы моделей Эвотор, регистрация ККТ и маркировка — с фокусом на запуск бизнеса во Владивостоке."
       />
 
-      <section className="py-14 sm:py-20">
+      <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-20">
         <Container>
           {articles.length > 0 ? (
-            <div
+            <ul
               className={cn(
-                "grid gap-6",
+                "grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)]",
                 articles.length === 1 && "mx-auto max-w-md",
                 articles.length === 2 && "mx-auto max-w-3xl sm:grid-cols-2",
                 articles.length >= 3 && "sm:grid-cols-2 lg:grid-cols-3",
               )}
             >
               {articles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
+                <li key={article.slug}>
+                  <ArticleCard article={article} />
+                </li>
               ))}
-            </div>
+            </ul>
           ) : (
-            <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-slate-300 bg-white px-8 py-14 text-center">
-              <Newspaper className="mx-auto size-10 text-slate-300" aria-hidden />
-              <h2 className="mt-4 text-xl font-semibold text-slate-900">Скоро появятся новости</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <div className="mx-auto max-w-xl border border-dashed border-[var(--line)] bg-[var(--paper)] px-8 py-14 text-center">
+              <Newspaper className="mx-auto size-10 text-[var(--ink-soft)]/40" aria-hidden />
+              <h2 className="mt-4 font-display text-xl font-semibold text-[var(--ink)]">
+                Скоро появятся новости
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
                 Пока можете задать вопрос Эве или менеджеру.
               </p>
               <Button asChild className="mt-6">
@@ -67,16 +71,24 @@ export default async function NewsPage() {
         </Container>
       </section>
 
-      <section id="news-consultation" className="scroll-mt-24 border-t border-slate-200 bg-slate-50 py-14">
+      <section
+        id="news-consultation"
+        className="scroll-mt-24 border-b border-[var(--line)] bg-[var(--paper-muted)] py-14"
+      >
         <Container className="max-w-xl">
-          <h2 className="text-xl font-semibold text-slate-900">Нужна консультация по кассе?</h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
+            Нужна консультация по кассе?
+          </h2>
+          <p className="mt-2 text-sm text-[var(--ink-soft)]">
             Подберём модель Эвотор, поможем с регистрацией ККТ и настройкой под вашу нишу.
           </p>
           <LeadForm formType="consultation" className="mt-6" title="Задать вопрос" submitLabel="Отправить" />
         </Container>
       </section>
-      <CtaBand title="Хотите разбор под вашу точку?" description="Оставьте заявку — пришлём варианты с ценами «от»." />
+      <CtaBand
+        title="Хотите разбор под вашу точку?"
+        description="Оставьте заявку — пришлём варианты с ценами «от»."
+      />
     </>
   );
 }
