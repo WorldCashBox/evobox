@@ -28,6 +28,7 @@ export function PartnerServicesSection() {
         <ul className="mt-10 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
           {featuredPartnerServiceOffers.map((service) => {
             const { slug, title, description, icon: Icon } = service;
+            const priceLabel = formatServicePrice(service);
             return (
               <li key={slug} className="flex flex-col bg-[var(--paper)] p-6 sm:p-7">
                 <div
@@ -38,7 +39,9 @@ export function PartnerServicesSection() {
                 </div>
                 <h3 className="mt-4 font-display text-lg font-semibold text-[var(--ink)]">{title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--ink-soft)]">{description}</p>
-                <p className="mt-3 text-xs text-[var(--ink-soft)]">{formatServicePrice(service)}</p>
+                {priceLabel ? (
+                  <p className="mt-3 text-xs text-[var(--ink-soft)]">{priceLabel}</p>
+                ) : null}
                 <Link
                   href={`/services?service=${slug}#lead`}
                   className="btn-press mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-ink-accent underline-offset-4 hover:underline"

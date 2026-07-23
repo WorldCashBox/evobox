@@ -65,7 +65,9 @@ export default function ServicesPage() {
                     {serviceGroupLabels[group]}
                   </h2>
                   <ul className="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((s) => (
+                    {items.map((s) => {
+                      const priceLabel = formatServicePrice(s);
+                      return (
                       <li
                         key={s.slug}
                         id={s.slug}
@@ -96,9 +98,11 @@ export default function ServicesPage() {
                           ))}
                         </ul>
                         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4">
-                          <p className="text-sm font-medium text-[var(--ink-soft)]">
-                            {formatServicePrice(s)}
-                          </p>
+                          {priceLabel ? (
+                            <p className="text-sm font-medium text-[var(--ink-soft)]">{priceLabel}</p>
+                          ) : (
+                            <span />
+                          )}
                           <Link
                             href={`/services?service=${s.slug}#lead`}
                             className={cn(
@@ -110,7 +114,8 @@ export default function ServicesPage() {
                           </Link>
                         </div>
                       </li>
-                    ))}
+                      );
+                    })}
                   </ul>
                 </div>
               );

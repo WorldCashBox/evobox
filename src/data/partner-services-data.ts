@@ -210,9 +210,13 @@ export function getServicesByGroup(group: ServiceGroup): PartnerServiceRow[] {
   return partnerServiceRows.filter((s) => s.group === group);
 }
 
-export function formatServicePrice(service: PartnerServiceRow): string {
+/** Цена для UI. `null` — не показывать (в т.ч. «по запросу»). */
+export function formatServicePrice(service: PartnerServiceRow): string | null {
   if (typeof service.priceFromRub === "number") {
     return `от ${service.priceFromRub.toLocaleString("ru-RU")} ₽`;
   }
-  return service.priceNote ?? "по запросу";
+  if (service.priceNote && service.priceNote !== "по запросу") {
+    return service.priceNote;
+  }
+  return null;
 }
