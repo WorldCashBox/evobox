@@ -29,14 +29,20 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const product = await getProductBySlug(params.slug);
   if (!product) return {};
+  const isEvopointBlack = product.slug === "evopoint-black";
+  const description = isEvopointBlack
+    ? `${product.shortDescription} Официальный партнёр Эвотор EVOBOX во Владивостоке: поставка, подключение и сервис. Цена ${formatProductPrice(product)}.`
+    : `${product.shortDescription} Цена ${formatProductPrice(product)}. Владивосток.`;
   return buildMetadata({
-    title: `${product.name} — купить у партнёра EVOBOX`,
-    description: `${product.shortDescription} Цена ${formatProductPrice(product)}. Владивосток.`,
+    title: isEvopointBlack
+      ? `${product.name} — купить в EVOBOX Владивосток`
+      : `${product.name} — купить у партнёра EVOBOX`,
+    description,
     path: `/catalog/${product.slug}`,
     image: product.image.startsWith("http")
       ? product.image
       : `${baseUrl.replace(/\/$/, "")}${product.image}`,
-    keywords: [product.name, product.category, "купить Эвотор", "EVOBOX", ...(product.tags ?? [])],
+    keywords: [product.name, product.category, "купить Эвотор", "EVOBOX", "Владивосток", ...(product.tags ?? [])],
   });
 }
 
