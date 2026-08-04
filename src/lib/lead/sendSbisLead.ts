@@ -47,6 +47,7 @@ export function buildSbisPayload(data: LeadApiInput): SbisPayload {
 
 function buildSbisNote(data: LeadApiInput): string {
   const parts = [
+    `Источник: ${siteSource()}`,
     `Город: ${data.city}`,
     data.formType && `Тип: ${data.formType}`,
     data.productName && `Товар: ${data.productName}`,
@@ -57,14 +58,24 @@ function buildSbisNote(data: LeadApiInput): string {
   return parts.join("\n");
 }
 
+function normalizeSbisPhone(raw: string): string {
+  let digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.length === 11 && digits.startsWith("8")) digits = `7${digits.slice(1)}`;
+  if (digits.length === 12 && digits.startsWith("77")) digits = digits.slice(1);
+  if (digits.length === 10) digits = `7${digits}`;
+  return digits;
+}
+
 /** Формат записи Saby API: поля данных `d` + схема `s` (см. CRMLead.insertRecord, help.sbis.ru). */
 function sbisContactPersonRecord(data: LeadApiInput): {
   d: Record<string, string>;
   s: Record<string, string>;
 } {
+  const phone = normalizeSbisPhone(data.phone);
   const d: Record<string, string> = {
     ФИО: data.name,
-    Телефон: data.phone,
+    Телефон: phone || data.phone,
   };
   const s: Record<string, string> = {
     ФИО: "Строка",

@@ -48,10 +48,23 @@ set_env NEXT_PUBLIC_YANDEX_METRIKA_ID "110560113"
 set_env YANDEX_WEBMASTER_VERIFICATION "3697b590ffb8ed6b"
 set_env NEXT_PUBLIC_GA_MEASUREMENT_ID "G-M4Z2M91TCD"
 
+if [ -n "${SBIS_LOGIN:-}" ] && [ -n "${SBIS_PASSWORD:-}" ]; then
+  echo "==> Upsert SBIS CRM env"
+  export SBIS_ENABLED="${SBIS_ENABLED:-true}"
+  export SBIS_JSONRPC="${SBIS_JSONRPC:-true}"
+  export SBIS_SERVICE_URL="${SBIS_SERVICE_URL:-https://online.sbis.ru/service/}"
+  export SBIS_AUTH_URL="${SBIS_AUTH_URL:-https://online.sbis.ru/auth/service/}"
+  export SBIS_CRM_REGLEMENT_ID="${SBIS_CRM_REGLEMENT_ID:-24517567}"
+  python3 scripts/upsert_sbis_env.py
+else
+  echo "==> SBIS_LOGIN/PASSWORD not provided — keep existing .env.production SBIS_*"
+fi
+
 echo "==> Build (SKIP_STANDALONE for small VPS)"
 SKIP_STANDALONE=1 npm run build
 
 echo "==> Restart PM2"
+# Next.js loads .env.production from cwd on start; do not `source` it (Cyrillic secrets).
 if pm2 describe evobox >/dev/null 2>&1; then
   pm2 restart ecosystem.config.js --update-env
 else

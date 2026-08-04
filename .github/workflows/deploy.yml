@@ -22,7 +22,15 @@ jobs:
           port: 22
           command_timeout: 20m
           script: |
-            set -e
+            set -euo pipefail
+            export SBIS_LOGIN="$(printf '%s' '${{ secrets.SBIS_LOGIN_B64 }}' | base64 -d)"
+            export SBIS_PASSWORD="$(printf '%s' '${{ secrets.SBIS_PASSWORD_B64 }}' | base64 -d)"
+            export SBIS_CRM_REGLEMENT_ID="${{ secrets.SBIS_CRM_REGLEMENT_ID }}"
+            export SBIS_ENABLED="${{ secrets.SBIS_ENABLED }}"
+            export SBIS_JSONRPC="${{ secrets.SBIS_JSONRPC }}"
+            : "${SBIS_ENABLED:=true}"
+            : "${SBIS_JSONRPC:=true}"
+            : "${SBIS_CRM_REGLEMENT_ID:=24517567}"
             bash /home/evobox/scripts/deploy.sh
 
       - name: Trigger Hub article sync
