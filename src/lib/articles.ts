@@ -12,13 +12,21 @@ export function isValidArticleSlug(slug: unknown): slug is string {
   return typeof slug === "string" && SLUG_RE.test(slug) && slug.length <= 120;
 }
 
-function parseCoverFocus(value: unknown): { x: number; y: number } | undefined {
+function parseCoverFocus(value: unknown): { x: number; y: number; zoom?: number } | undefined {
   if (!value || typeof value !== "object") return undefined;
-  const focus = value as { x?: unknown; y?: unknown };
+  const focus = value as { x?: unknown; y?: unknown; zoom?: unknown };
   const x = typeof focus.x === "number" && Number.isFinite(focus.x) ? focus.x : undefined;
   const y = typeof focus.y === "number" && Number.isFinite(focus.y) ? focus.y : undefined;
-  if (x === undefined && y === undefined) return undefined;
-  return { x: x ?? 50, y: y ?? 50 };
+  const zoom =
+    typeof focus.zoom === "number" && Number.isFinite(focus.zoom)
+      ? Math.min(3, Math.max(1, focus.zoom))
+      : undefined;
+  if (x === undefined && y === undefined && zoom === undefined) return undefined;
+  return {
+    x: x ?? 50,
+    y: y ?? 50,
+    ...(zoom !== undefined ? { zoom } : {}),
+  };
 }
 
 function isCoverImage(value: unknown): value is NonNullable<Article["coverImage"]> {

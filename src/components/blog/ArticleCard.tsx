@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatArticleDate } from "@/lib/articles";
-import { coverObjectPosition, type ArticleListItem } from "@/types/article";
+import { coverFocusStyle, type ArticleListItem } from "@/types/article";
 
 export function ArticleCard({ article }: { article: ArticleListItem }) {
+  const focusCss = coverFocusStyle(article.coverImage);
   return (
     <article className="group relative flex h-full flex-col bg-[var(--paper)]">
       {article.coverImage?.src ? (
@@ -12,8 +13,8 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
             src={article.coverImage.src}
             alt={article.coverImage.alt || article.title}
             fill
-            className="object-cover transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:scale-[1.02]"
-            style={{ objectPosition: coverObjectPosition(article.coverImage) }}
+            className={`object-cover transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] ${focusCss?.transform ? "" : "group-hover:scale-[1.02]"}`}
+            style={focusCss}
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         </div>

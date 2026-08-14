@@ -10,7 +10,7 @@ import {
 } from "@/lib/articles";
 import { articlePageJsonLd } from "@/lib/schema";
 import { articleOgImageUrl, buildMetadata } from "@/lib/seo";
-import { coverObjectPosition } from "@/types/article";
+import { coverFocusStyle } from "@/types/article";
 import { Container } from "@/components/layout/Container";
 import { ArticleFaq } from "@/components/blog/ArticleFaq";
 import { ArticleSections } from "@/components/blog/ArticleSections";
@@ -92,7 +92,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
                   src={article.coverImage.src}
                   alt={article.coverImage.alt || article.title}
                   className="h-full w-full object-cover"
-                  style={{ objectPosition: coverObjectPosition(article.coverImage) }}
+                  style={coverFocusStyle(article.coverImage)}
                 />
               </div>
             ) : null}
