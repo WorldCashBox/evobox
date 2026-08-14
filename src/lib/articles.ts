@@ -12,7 +12,16 @@ export function isValidArticleSlug(slug: unknown): slug is string {
   return typeof slug === "string" && SLUG_RE.test(slug) && slug.length <= 120;
 }
 
-function isCoverImage(value: unknown): value is Article["coverImage"] {
+function parseCoverFocus(value: unknown): { x: number; y: number } | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const focus = value as { x?: unknown; y?: unknown };
+  const x = typeof focus.x === "number" && Number.isFinite(focus.x) ? focus.x : undefined;
+  const y = typeof focus.y === "number" && Number.isFinite(focus.y) ? focus.y : undefined;
+  if (x === undefined && y === undefined) return undefined;
+  return { x: x ?? 50, y: y ?? 50 };
+}
+
+function isCoverImage(value: unknown): value is NonNullable<Article["coverImage"]> {
   if (!value || typeof value !== "object") return false;
   const cover = value as { src?: unknown; alt?: unknown };
   if (typeof cover.src !== "string" || !cover.src.trim()) return false;
@@ -59,6 +68,7 @@ export function parseArticlePayload(data: unknown): Article | null {
     : [];
 
   const cover = isCoverImage(raw.coverImage) ? raw.coverImage : null;
+  const coverFocus = cover ? parseCoverFocus((cover as { focus?: unknown }).focus) : undefined;
 
   return {
     slug: raw.slug,
@@ -74,6 +84,7 @@ export function parseArticlePayload(data: unknown): Article | null {
           coverImage: {
             src: cover.src.trim(),
             alt: cover.alt?.trim() || undefined,
+            ...(coverFocus ? { focus: coverFocus } : {}),
           },
         }
       : {}),

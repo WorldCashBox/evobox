@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatArticleDate } from "@/lib/articles";
-import type { ArticleListItem } from "@/types/article";
+import { coverObjectPosition, type ArticleListItem } from "@/types/article";
 
 export function ArticleCard({ article }: { article: ArticleListItem }) {
   return (
@@ -13,6 +13,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
             alt={article.coverImage.alt || article.title}
             fill
             className="object-cover transition-transform duration-[var(--duration-base)] ease-[var(--ease-out)] group-hover:scale-[1.02]"
+            style={{ objectPosition: coverObjectPosition(article.coverImage) }}
             sizes="(max-width: 768px) 100vw, 33vw"
           />
         </div>
