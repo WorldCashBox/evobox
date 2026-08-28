@@ -14,17 +14,18 @@ import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 
 export const metadata = buildMetadata({
-  title: "Услуги EVOBOX: подключение, регистрация ККТ, маркировка, поддержка",
+  title: "Услуги EVOBOX Владивосток: ККТ, маркировка, ФН, поддержка",
   description:
-    "Подбор и настройка касс Эвотор, регистрация ККТ, маркировка, УТМ, замена ФН, обучение и техподдержка во Владивостоке.",
+    "Подбор и настройка касс Эвотор во Владивостоке: регистрация ККТ, маркировка, ТС ПИоТ, УТМ, замена ФН, обучение и техподдержка. Удалённо по всей России.",
   path: "/services",
   keywords: [
-    "регистрация ККТ",
+    "регистрация ККТ Владивосток",
     "настройка Эвотор",
     "маркировка под ключ",
+    "ТС ПИоТ",
+    "замена ФН Эвотор",
     "УТМ ЕГАИС",
     "техподдержка касс",
-    "обучение кассиров Владивосток",
   ],
 });
 
@@ -104,13 +105,23 @@ export default function ServicesPage() {
                             <span />
                           )}
                           <Link
-                            href={`/services?service=${s.slug}#lead`}
+                            href={
+                              s.slug === "ts-piot"
+                                ? "/services/ts-piot"
+                                : s.slug === "fn-replacement"
+                                  ? "/news/zamena-fiskalnogo-nakopitelya-evotor"
+                                  : `/services?service=${s.slug}#lead`
+                            }
                             className={cn(
                               "btn-press inline-flex min-h-11 items-center text-sm font-semibold text-ink-accent",
                               "underline-offset-4 hover:underline",
                             )}
                           >
-                            Заказать
+                            {s.slug === "ts-piot"
+                              ? "Подробнее"
+                              : s.slug === "fn-replacement"
+                                ? "Инструкция и заказ"
+                                : "Заказать"}
                           </Link>
                         </div>
                       </li>

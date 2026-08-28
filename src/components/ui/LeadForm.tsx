@@ -293,7 +293,7 @@ function LeadFormInner({
     if (selectedService) {
       return "Оставьте контакты — перезвоним и согласуем сроки и формат работ.";
     }
-    if (sourcePage.startsWith("/blog")) {
+    if (sourcePage.startsWith("/news") || sourcePage.startsWith("/blog")) {
       return "Ответим по теме материала и подскажем по кассам и настройке Эвотор.";
     }
     if (resolvedFormType === "consultation") {

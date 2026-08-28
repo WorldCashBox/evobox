@@ -17,6 +17,7 @@ const staticRoutes = [
   "/offers",
   "/solutions",
   "/services",
+  "/services/ts-piot",
   "/news",
   "/contacts",
   "/privacy-policy",

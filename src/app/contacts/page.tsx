@@ -8,9 +8,15 @@ import { YandexMapEmbed } from "@/components/maps/YandexMapEmbed";
 import { LeadForm } from "@/components/ui/LeadForm";
 
 export const metadata = buildMetadata({
-  title: "Контакты EVOBOX",
-  description: `Телефон ${siteConfig.phone}, email ${siteConfig.email}, адрес: ${siteConfig.address}.`,
+  title: "Контакты EVOBOX Владивосток — телефон и адрес Толстого 32а",
+  description: `Офис EVOBOX во Владивостоке: ${siteConfig.address}. Телефон ${siteConfig.phone}, email ${siteConfig.email}. Кассы Эвотор, регистрация ККТ и техподдержка.`,
   path: "/contacts",
+  keywords: [
+    "контакты EVOBOX",
+    "Эвотор Владивосток адрес",
+    "WorldCashBox Толстого",
+    "техподдержка Эвотор телефон",
+  ],
 });
 
 export default function ContactsPage() {

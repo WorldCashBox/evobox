@@ -37,6 +37,12 @@ export function organizationJsonLd() {
       "@type": "AdministrativeArea",
       name: "Приморский край",
     },
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "09:00",
+      closes: "18:00",
+    },
     parentOrganization: {
       "@type": "Organization",
       name: legal.name,
@@ -116,9 +122,51 @@ export function articlePageJsonLd(article: Article) {
     });
   }
 
+  const howTo = howToJsonLdForArticle(article.slug);
+  if (howTo) graph.push(howTo);
+
   return {
     "@context": "https://schema.org",
     "@graph": graph,
+  };
+}
+
+/** Extra HowTo for ranking clusters (e.g. FN replacement) without Hub body edits. */
+export function howToJsonLdForArticle(slug: string): Record<string, unknown> | null {
+  if (slug !== "zamena-fiskalnogo-nakopitelya-evotor") return null;
+  return {
+    "@type": "HowTo",
+    name: "Замена фискального накопителя на кассе Эвотор",
+    description:
+      "Порядок замены ФН на Эвотор: закрытие архива, установка нового накопителя и перерегистрация в ФНС.",
+    totalTime: "PT2H",
+    step: [
+      {
+        "@type": "HowToStep",
+        name: "Проверить срок и причину замены",
+        text: "Убедитесь, что ФН заканчивается по сроку, памяти или ошибке. Сохраните отчёты и доступы к ЛК ОФД.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Закрыть архив ФН",
+        text: "Закройте архив на кассе Эвотор и дождитесь передачи данных в ОФД.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Установить новый ФН",
+        text: "Установите ФН 15 или 36 месяцев (для моделей 5, 5i, 7.2 и др. — по инструкции к корпусу).",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Перерегистрировать ККТ в ФНС",
+        text: "Подайте заявление на перерегистрацию в связи с заменой ФН и проверьте карточку ККТ.",
+      },
+      {
+        "@type": "HowToStep",
+        name: "Проверить чек и отчёты",
+        text: "Снимите отчёт о регистрации/перерегистрации и тестовый чек. При ошибках обратитесь в EVOBOX.",
+      },
+    ],
   };
 }
 

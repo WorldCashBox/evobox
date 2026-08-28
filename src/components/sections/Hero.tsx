@@ -42,7 +42,7 @@ export function Hero() {
             <div className="hero-enter hero-enter-d4 mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <HeroPrimaryCta className="hero-cta-glow" />
               <Link
-                href={`/?service=ts-piot#${homeAnchors.leadForm}`}
+                href="/services/ts-piot"
                 className="text-sm font-semibold text-[var(--signal-bright)] underline-offset-4 transition-colors hover:text-white hover:underline"
               >
                 Заявка на ТС ПИоТ

@@ -41,9 +41,9 @@
 
 Новости Evotor → draft/generate/approve → publish на сайт.
 
-- Cron/UI-ТЗ: `Content Hub/docs/evobox-evotor-sync-admin-tz.md`
+- Cron/UI-ТЗ: `internal/platform/content-hub/docs/evobox-evotor-sync-admin-tz.md`
 - Не править руками на проде: `scripts/state/evotor-news-seen.json` (курсор ingest), кроме осознанного сброса дедупа
-- Секреты и пароли: `Content Hub/deploy/*.local.txt` (gitignore)
+- Секреты и пароли: `internal/platform/content-hub/deploy/*.local.txt` (gitignore)
 
 ## Как не сломать себе утро
 

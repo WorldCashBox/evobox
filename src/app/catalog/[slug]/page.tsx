@@ -8,6 +8,7 @@ import {
   listProducts,
 } from "@/lib/catalog";
 import { buildMetadata, baseUrl } from "@/lib/seo";
+import { getProductSeoOverride } from "@/data/product-seo";
 import { Container } from "@/components/layout/Container";
 import { ProductLeadSection } from "@/components/catalog/ProductLeadSection";
 import { Reveal } from "@/components/motion/Reveal";
@@ -29,20 +30,34 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const product = await getProductBySlug(params.slug);
   if (!product) return {};
+  const priceLabel = formatProductPrice(product);
+  const seo = getProductSeoOverride(product.slug);
   const isEvopointBlack = product.slug === "evopoint-black";
-  const description = isEvopointBlack
-    ? `${product.shortDescription} Официальный партнёр Эвотор EVOBOX во Владивостоке: поставка, подключение и сервис. Цена ${formatProductPrice(product)}.`
-    : `${product.shortDescription} Цена ${formatProductPrice(product)}. Владивосток.`;
-  return buildMetadata({
-    title: isEvopointBlack
+  const title =
+    seo?.title ??
+    (isEvopointBlack
       ? `${product.name} — купить в EVOBOX Владивосток`
-      : `${product.name} — купить у партнёра EVOBOX`,
+      : `${product.name} — купить во Владивостоке`);
+  const description =
+    seo?.descriptionTemplate(priceLabel) ??
+    (isEvopointBlack
+      ? `${product.shortDescription} Официальный партнёр Эвотор EVOBOX во Владивостоке: поставка, подключение и сервис. Цена ${priceLabel}.`
+      : `${product.shortDescription} Цена ${priceLabel}. Купить во Владивостоке у партнёра EVOBOX — ФН, регистрация ККТ и запуск.`);
+  return buildMetadata({
+    title,
     description,
     path: `/catalog/${product.slug}`,
     image: product.image.startsWith("http")
       ? product.image
       : `${baseUrl.replace(/\/$/, "")}${product.image}`,
-    keywords: [product.name, product.category, "купить Эвотор", "EVOBOX", "Владивосток", ...(product.tags ?? [])],
+    keywords: [
+      product.name,
+      product.category,
+      "купить Эвотор Владивосток",
+      "EVOBOX",
+      "Владивосток",
+      ...(product.tags ?? []),
+    ],
   });
 }
 
@@ -52,6 +67,7 @@ export default async function ProductPage({ params }: PageProps) {
 
   const discontinued = product.status === "discontinued";
   const related = await getRelatedProducts(product, 3);
+  const seo = getProductSeoOverride(product.slug);
 
   return (
     <>
@@ -107,6 +123,21 @@ export default async function ProductPage({ params }: PageProps) {
                 </p>
               ) : null}
               <p className="mt-6 text-sm leading-relaxed text-[var(--ink-soft)]">{product.fullDescription}</p>
+              {seo?.partnerIncludes?.length ? (
+                <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-4">
+                  <h2 className="font-display text-sm font-semibold text-[var(--ink)]">
+                    Что входит у EVOBOX во Владивостоке
+                  </h2>
+                  <ul className="mt-3 space-y-1.5">
+                    {seo.partnerIncludes.map((item) => (
+                      <li key={item} className="flex gap-2 text-sm text-[var(--ink)]">
+                        <span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--mint)]" aria-hidden />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
               {product.highlights?.length > 0 ? (
                 <ul className="mt-4 space-y-1.5">
                   {product.highlights.map((h) => (

@@ -31,8 +31,6 @@ export async function POST(request: Request) {
     revalidatePath("/news");
     revalidatePath(`/news/${article.slug}`);
     revalidatePath(`/news/${article.slug}/opengraph-image`);
-    revalidatePath("/blog");
-    revalidatePath(`/blog/${article.slug}`);
     revalidatePath("/sitemap.xml");
   } catch {
     return NextResponse.json({ error: "Failed to save article" }, { status: 500 });

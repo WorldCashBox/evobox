@@ -8,12 +8,14 @@ import {
   getRelatedArticles,
   listArticles,
 } from "@/lib/articles";
+import { getArticleSeoOverride } from "@/data/article-seo";
 import { articlePageJsonLd } from "@/lib/schema";
 import { articleOgImageUrl, buildMetadata } from "@/lib/seo";
 import { coverFocusStyle } from "@/types/article";
 import { Container } from "@/components/layout/Container";
 import { ArticleFaq } from "@/components/blog/ArticleFaq";
 import { ArticleSections } from "@/components/blog/ArticleSections";
+import { FnReplacementExtras } from "@/components/blog/FnReplacementExtras";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LeadForm } from "@/components/ui/LeadForm";
 
@@ -29,11 +31,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const article = await getArticleBySlug(params.slug);
   if (!article) return {};
+  const seo = getArticleSeoOverride(article.slug);
   return buildMetadata({
-    title: article.title,
-    description: article.description,
+    title: seo?.title ?? article.title,
+    description: seo?.description ?? article.description,
     path: `/news/${article.slug}`,
-    keywords: article.keywords,
+    keywords: seo?.keywords ?? article.keywords,
     image: articleOgImageUrl(article.slug, article.coverImage?.src),
     type: "article",
     publishedTime: article.publishedAt,
@@ -45,11 +48,20 @@ export default async function NewsArticlePage({ params }: PageProps) {
   const article = await getArticleBySlug(params.slug);
   if (!article) notFound();
 
+  const seo = getArticleSeoOverride(article.slug);
+  const displayTitle = seo?.h1 ?? seo?.title ?? article.title;
+  const displayDescription = seo?.description ?? article.description;
   const related = await getRelatedArticles(article.slug, article.keywords);
 
   return (
     <>
-      <JsonLd data={articlePageJsonLd(article)} />
+      <JsonLd
+        data={articlePageJsonLd({
+          ...article,
+          title: seo?.title ?? article.title,
+          description: displayDescription,
+        })}
+      />
       <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-6 sm:py-8">
         <Container className="max-w-3xl">
           <Link
@@ -68,7 +80,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
               </li>
               <li aria-hidden>/</li>
               <li className="max-w-[min(100%,28rem)] truncate text-[var(--ink)]" aria-current="page">
-                {article.title}
+                {displayTitle}
               </li>
             </ol>
           </nav>
@@ -82,9 +94,9 @@ export default async function NewsArticlePage({ params }: PageProps) {
               {formatArticleDate(article.publishedAt)}
             </time>
             <h1 className="mt-3 font-display text-balance text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
-              {article.title}
+              {displayTitle}
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-[var(--ink-soft)]">{article.description}</p>
+            <p className="mt-5 text-lg leading-relaxed text-[var(--ink-soft)]">{displayDescription}</p>
             {article.coverImage?.src ? (
               <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper-muted)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,6 +113,8 @@ export default async function NewsArticlePage({ params }: PageProps) {
           <div className="mt-10">
             <ArticleSections sections={article.sections} />
           </div>
+
+          {article.slug === "zamena-fiskalnogo-nakopitelya-evotor" ? <FnReplacementExtras /> : null}
 
           <ArticleFaq items={article.faq} />
 

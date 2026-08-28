@@ -12,12 +12,12 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parents[1]
-WCB_ROOT = ROOT.parent
+WCB_ROOT = next(p for p in ROOT.parents if (p / ".worldcash").is_dir())
 CREDS = ROOT / ".ssh" / "credentials.local.txt"
 APP_DIR = "/home/evobox"
 ENV_FILE = f"{APP_DIR}/.env.production"
 ARTICLES_DIR = f"{APP_DIR}/data/articles"
-KEY_OUT = WCB_ROOT / "Content Hub" / "deploy" / "evobox-content-hub-api-key.local.txt"
+KEY_OUT = WCB_ROOT / "internal" / "platform" / "content-hub" / "deploy" / "evobox-content-hub-api-key.local.txt"
 HUB_KEY_OUT = ROOT / "deploy" / "content-hub-api-key.local.txt"
 
 HOST = "159.194.200.140"

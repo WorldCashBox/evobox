@@ -15,14 +15,15 @@ import { ProductCard } from "@/components/ui/ProductCard";
 import { cn } from "@/lib/utils/cn";
 
 export const metadata = buildMetadata({
-  title: "Каталог Эвотор — кассы, ФН, периферия и ПО",
+  title: "Каталог Эвотор Владивосток — кассы, ФН, ящики, сканеры",
   description:
-    "Полный каталог Эвотор от EVOBOX: смарт-терминалы, Power, фискальные накопители, сканеры, весы, ОФД и приложения. Подбор и запуск во Владивостоке.",
+    "Каталог Эвотор от EVOBOX во Владивостоке: смарт-терминалы, ФН 15/36, денежные ящики, сканеры, весы, ОФД. Подбор комплекта и запуск под ключ.",
   path: "/catalog",
   keywords: [
     "каталог Эвотор",
-    "купить смарт-терминал",
+    "купить смарт-терминал Владивосток",
     "фискальный накопитель",
+    "денежный ящик для эвотор",
     "периферия Эвотор",
     "Power-POS",
   ],
@@ -88,6 +89,29 @@ export default async function CatalogPage({ searchParams }: PageProps) {
       </PageHero>
       <section className="py-14 sm:py-20">
         <Container>
+          {!query && !active ? (
+            <Reveal className="mb-10 max-w-3xl rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-5 sm:p-6">
+              <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+                Периферия к кассе Эвотор
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
+                Денежный ящик, 2D-сканер, весы и ФН подбираем в комплект с терминалом — чтобы не
+                искать совместимость отдельно. Смотрите категории выше или сразу{" "}
+                <Link href="/catalog?q=%D1%8F%D1%89%D0%B8%D0%BA" className="font-medium text-ink-accent underline-offset-4 hover:underline">
+                  ящик
+                </Link>
+                ,{" "}
+                <Link href="/catalog/scanner-2d" className="font-medium text-ink-accent underline-offset-4 hover:underline">
+                  сканер
+                </Link>
+                ,{" "}
+                <Link href="/catalog/fn-36" className="font-medium text-ink-accent underline-offset-4 hover:underline">
+                  ФН 36 мес.
+                </Link>
+                .
+              </p>
+            </Reveal>
+          ) : null}
           <Reveal className="grid gap-px overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 lg:grid-cols-3">
             {current.map((p) => (
               <ProductCard key={p.id} product={p} />
