@@ -10,6 +10,8 @@ export type Product = {
   fullDescription: string;
   /** Локальный путь или CDN URL превью */
   image: string;
+  /** Доп. кадры для галереи на PDP / лендинге */
+  gallery?: string[];
   /** Минимальная цена «от N ₽» на момент наполнения каталога */
   priceFromRub: number;
   priceNote?: string;

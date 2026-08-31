@@ -42,6 +42,17 @@ export const productSeoOverrides: Record<string, ProductSeoOverride> = {
       "Сервис и техподдержка после продажи",
     ],
   },
+  "evotor-kso-kiosk": {
+    title: "КСО Киоск Эвотор купить во Владивостоке — касса самообслуживания",
+    descriptionTemplate: (price) =>
+      `Касса самообслуживания Эвотор от ${price}. EVOBOX: подбор конфигурации, регистрация ККТ, эквайринг и запуск зоны самообслуживания во Владивостоке.`,
+    partnerIncludes: [
+      "Расчёт конфигурации: пол, прилавок или полки",
+      "ФН / ФР, ОФД и регистрация ККТ в ФНС",
+      "Эквайринг, СБП и интеграция с учётом",
+      "Обучение персонала и поддержка после запуска",
+    ],
+  },
 };
 
 export function getProductSeoOverride(slug: string): ProductSeoOverride | undefined {

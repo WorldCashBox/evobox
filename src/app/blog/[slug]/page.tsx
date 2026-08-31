@@ -83,7 +83,7 @@ export default async function ArticlePage({ params }: PageProps) {
               {article.updatedAt !== article.publishedAt ? (
                 <>
                   {" "}
-                  · обновлено {formatArticleDate(article.updatedAt)}
+                  — обновлено {formatArticleDate(article.updatedAt)}
                 </>
               ) : null}
             </time>
@@ -104,7 +104,7 @@ export default async function ArticlePage({ params }: PageProps) {
             ) : null}
             {article.keywords.length > 0 ? (
               <p className="mt-6 text-sm text-[var(--ink-soft)]" aria-label="Ключевые темы">
-                {article.keywords.join(" · ")}
+                {article.keywords.join(", ")}
               </p>
             ) : null}
           </header>

@@ -98,6 +98,23 @@ export default async function SolutionDetailPage({ params }: Props) {
               ))}
             </div>
 
+            {solution.slug === "retail" ? (
+              <div className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-5">
+                <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
+                  Зона самообслуживания
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-[var(--ink-soft)]">
+                  Для пикового потока — КСО Киоск Эвотор. Конфигурации, спеки и заявка на расчёт.
+                </p>
+                <Link
+                  href="/kso"
+                  className="mt-4 inline-flex text-sm font-semibold text-ink-accent underline-offset-4 hover:underline"
+                >
+                  Смотреть лендинг КСО
+                </Link>
+              </div>
+            ) : null}
+
             {products.length > 0 ? (
               <div>
                 <h2 className="font-display text-lg font-semibold text-[var(--ink)]">

@@ -33,7 +33,7 @@ export function ArticleCard({ article }: { article: ArticleListItem }) {
         </p>
         {article.keywords.length > 0 ? (
           <p className="mt-5 text-xs leading-snug text-[var(--ink-soft)]">
-            {article.keywords.slice(0, 3).join(" · ")}
+            {article.keywords.slice(0, 3).join(", ")}
           </p>
         ) : null}
       </div>

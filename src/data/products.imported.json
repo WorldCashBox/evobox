@@ -1,4 +1,66 @@
-﻿[
+[
+  {
+    "id": "evotor-kso-kiosk",
+    "slug": "evotor-kso-kiosk",
+    "name": "КСО Киоск Эвотор",
+    "shortDescription": "Касса самообслуживания Эвотор: покупатель сканирует, оплачивает и забирает чек — без очереди к кассиру.",
+    "fullDescription": "КСО Киоск — моноблочная касса самообслуживания Эвотор с 27″ экраном. EVOBOX во Владивостоке подберёт конфигурацию (пол или прилавок), подключит эквайринг и учёт, зарегистрирует ККТ и обучит персонал. Цена «от» — ориентир по базовому комплекту; точный расчёт подтвердим по вашей точке.",
+    "image": "/images/products/evotor-kso-kiosk.jpg",
+    "gallery": [
+      "/images/products/evotor-kso-kiosk.jpg",
+      "/images/products/evotor-kso-kiosk-2.jpg",
+      "/images/products/evotor-kso-kiosk-3.jpg",
+      "/images/products/evotor-kso-kiosk-4.jpg"
+    ],
+    "priceFromRub": 139900,
+    "specifications": [
+      {
+        "label": "Экран",
+        "value": "27″, 1080×1920, сенсорный"
+      },
+      {
+        "label": "Производительность",
+        "value": "8 ядер, 8 ГБ RAM, SSD 128 ГБ"
+      },
+      {
+        "label": "Связь",
+        "value": "Ethernet, Wi‑Fi"
+      },
+      {
+        "label": "Защита",
+        "value": "IP54, встроенное УЗО"
+      },
+      {
+        "label": "ОС",
+        "value": "Эвотор ОС / Windows / Linux"
+      },
+      {
+        "label": "Комплектация",
+        "value": "Встроенный сканер, опция весов и ФР"
+      }
+    ],
+    "status": "current",
+    "sourceUrl": "https://retail.evotor.ru/kso",
+    "category": "КСО",
+    "highlights": [
+      "Зона самообслуживания без расширения штата",
+      "Конфигурации: пол, прилавок, полки",
+      "Маркировка, ЕГАИС, СБП и эквайринг",
+      "Внедрение и сервис у EVOBOX"
+    ],
+    "tags": [
+      "ксо",
+      "киоск",
+      "самообслуживание",
+      "ритейл",
+      "эвотор"
+    ],
+    "relatedSlugs": [
+      "evotor-power-pos-base",
+      "evotor-power-fr",
+      "scanner-2d"
+    ]
+  },
   {
     "id": "evotor-6",
     "slug": "evotor-6",
@@ -379,7 +441,7 @@
     "name": "Фискальный накопитель 15 мес.",
     "shortDescription": "ФН на 15 месяцев для касс Эвотор — с документами и гарантией.",
     "fullDescription": "Фискальный накопитель сроком 15 месяцев. Подберём совместимый ФН под вашу модель ККТ и режим налогообложения, поможем с активацией и регистрацией.",
-    "image": "/images/products/evotor-6.jpg",
+    "image": "/images/products/fn-15.png",
     "priceFromRub": 6000,
     "specifications": [
       {
@@ -418,7 +480,7 @@
     "name": "Фискальный накопитель 36 мес.",
     "shortDescription": "ФН на 36 месяцев — для большинства режимов и спокойного срока службы.",
     "fullDescription": "Фискальный накопитель на 36 месяцев. Частый выбор для магазинов и услуг. Установим, активируем и зарегистрируем вместе с кассой.",
-    "image": "/images/products/evotor-7-3.jpg",
+    "image": "/images/products/fn-36.png",
     "priceFromRub": 12000,
     "specifications": [
       {
@@ -457,7 +519,7 @@
     "name": "2D-сканер штрихкодов",
     "shortDescription": "Проводной или беспроводной 2D-сканер для маркировки и обычных штрихкодов.",
     "fullDescription": "2D-сканер для кассового места Эвотор: маркировка, ЕГАИС, обычные штрихкоды. Подберём модель под поток и способ подключения.",
-    "image": "/images/products/evotor-power-pos-base.png",
+    "image": "/images/products/scanner-2d.png",
     "priceFromRub": 4500,
     "specifications": [
       {
@@ -497,7 +559,7 @@
     "name": "Денежный ящик",
     "shortDescription": "Денежный ящик для кассового места — надёжное хранение наличных.",
     "fullDescription": "Денежный ящик подключается к смарт-терминалу или POS-комплекту Эвотор. Подберём размер и способ открывания.",
-    "image": "/images/products/evotor-power-st.jpg",
+    "image": "/images/products/cash-drawer.png",
     "priceFromRub": 3500,
     "specifications": [
       {
@@ -529,7 +591,7 @@
     "name": "Дисплей покупателя",
     "shortDescription": "Второй экран для суммы чека и рекламы на кассе.",
     "fullDescription": "Дисплей покупателя повышает прозрачность расчёта и разгружает кассира от вопросов «сколько к оплате».",
-    "image": "/images/products/evotor-10.jpg",
+    "image": "/images/products/customer-display.png",
     "priceFromRub": 5900,
     "specifications": [
       {
@@ -560,7 +622,7 @@
     "name": "Торговые весы",
     "shortDescription": "Весы для весового товара с передачей веса на кассу Эвотор.",
     "fullDescription": "Торговые весы для магазинов и отделов кулинарии. Настроим передачу веса в кассу и печать этикеток при необходимости.",
-    "image": "/images/products/evotor-7-3.jpg",
+    "image": "/images/products/scales-trade.png",
     "priceFromRub": 8900,
     "specifications": [
       {
@@ -591,7 +653,7 @@
     "name": "Чековая лента",
     "shortDescription": "Термолента для смарт-терминалов Эвотор — расходники с запасом.",
     "fullDescription": "Чековая термолента подходящей ширины под вашу модель Эвотор. Поставим упаковкой, чтобы касса не останавливалась.",
-    "image": "/images/products/evotor-5-st.jpg",
+    "image": "/images/products/receipt-paper.png",
     "priceFromRub": 120,
     "priceNote": "за рулон; выгоднее упаковкой",
     "specifications": [
@@ -623,7 +685,7 @@
     "name": "Эвотор.PAY",
     "shortDescription": "Эквайринг и приём карт/СБП на кассах Эвотор.",
     "fullDescription": "Подключение эквайринга Эвотор.PAY: карты, СБП и удобные отчёты. Поможем с договором и настройкой на терминале.",
-    "image": "/images/products/evotor-6.jpg",
+    "image": "/images/products/evotor-pay.png",
     "priceFromRub": 0,
     "priceNote": "тариф по банку-партнёру",
     "specifications": [
@@ -655,7 +717,7 @@
     "name": "ОФД для Эвотор",
     "shortDescription": "Подключение оператора фискальных данных и передача чеков в ФНС.",
     "fullDescription": "Поможем выбрать и подключить ОФД, проверить обмен с ФНС и настроить кассу на стабильную передачу фискальных документов.",
-    "image": "/images/products/evotor-5i.png",
+    "image": "/images/products/ofd-evotor.png",
     "priceFromRub": 0,
     "priceNote": "по тарифу ОФД",
     "specifications": [
@@ -686,7 +748,7 @@
     "name": "Приложения для маркировки",
     "shortDescription": "Набор приложений Маркета Эвотор под Честный ЗНАК и контроль марок.",
     "fullDescription": "Подключим приложения для работы с маркировкой: сканирование, проверка статусов, удобные сценарии для кассира.",
-    "image": "/images/products/evotor-6.jpg",
+    "image": "/images/products/marking-app.png",
     "priceFromRub": 0,
     "priceNote": "по тарифам Маркета",
     "specifications": [
@@ -722,7 +784,7 @@
     "name": "Управление ассортиментом",
     "shortDescription": "Учёт товаров, остатки и цены — приложения Маркета для розницы.",
     "fullDescription": "Настроим товарный учёт на Эвотор: номенклатура, остатки, цены и инвентаризация без лишней сложности.",
-    "image": "/images/products/evotor-7-3.jpg",
+    "image": "/images/products/inventory-app.png",
     "priceFromRub": 0,
     "priceNote": "по тарифам Маркета",
     "specifications": [
@@ -754,7 +816,7 @@
     "name": "Power-POS Optimum",
     "shortDescription": "Расширенный POS-комплект Power для магазинов с высокой нагрузкой.",
     "fullDescription": "Комплектация Power-POS Optimum — усиленный набор для точек с большим потоком. Точный состав и цену подтвердим по актуальному прайсу Эвотор.",
-    "image": "/images/products/evotor-power-pos-base.png",
+    "image": "/images/products/power-pos-optimum.png",
     "priceFromRub": 85000,
     "priceNote": "ориентир комплекта; уточняйте",
     "specifications": [
@@ -790,7 +852,7 @@
     "name": "Power-ФР",
     "shortDescription": "Power-ФР — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
     "fullDescription": "Power-ФР. Оставьте заявку — уточним цену и комплектацию, подскажем, подходит ли модель под вашу точку.",
-    "image": "https://evotor.ru/static/c33159bf29168ab10c01227b6ff80cc2/power_fr_2_10b73d40e0.png",
+    "image": "/images/products/evotor-power-fr.png",
     "priceFromRub": 45000,
     "specifications": [
       {
@@ -816,7 +878,7 @@
     "name": "Эвотор 6 lite",
     "shortDescription": "Эвотор 6 lite — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
     "fullDescription": "Эвотор 6 lite. Оставьте заявку — уточним цену и комплектацию, подскажем, подходит ли модель под вашу точку.",
-    "image": "https://evotor.ru/static/a4b1d1d5177886bbfb6eb8422109ef19/5st_cover_c16091f4ec.png",
+    "image": "/images/products/evotor-6-lite.png",
     "priceFromRub": 19900,
     "specifications": [
       {
@@ -842,7 +904,7 @@
     "name": "Сканер ЭвоСкан 012D BT",
     "shortDescription": "Сканер ЭвоСкан 012D BT — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.",
     "fullDescription": "Сканер ЭвоСкан 012D BT. Оставьте заявку — уточним цену и комплектацию, подскажем, подходит ли модель под вашу точку.",
-    "image": "https://evotor.ru/static/a4b1d1d5177886bbfb6eb8422109ef19/5st_cover_c16091f4ec.png",
+    "image": "/images/products/evoskan-012d-bt.png",
     "priceFromRub": 7500,
     "specifications": [
       {

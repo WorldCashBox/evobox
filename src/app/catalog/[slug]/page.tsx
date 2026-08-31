@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -10,6 +9,7 @@ import {
 import { buildMetadata, baseUrl } from "@/lib/seo";
 import { getProductSeoOverride } from "@/data/product-seo";
 import { Container } from "@/components/layout/Container";
+import { ProductGallery } from "@/components/catalog/ProductGallery";
 import { ProductLeadSection } from "@/components/catalog/ProductLeadSection";
 import { Reveal } from "@/components/motion/Reveal";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { LeadForm } from "@/components/ui/LeadForm";
 import { ProductCard } from "@/components/ui/ProductCard";
 import { productJsonLd } from "@/lib/schema";
+import { ksoProductSlug } from "@/data/kso";
 
 type PageProps = { params: { slug: string } };
 
@@ -98,16 +99,11 @@ export default async function ProductPage({ params }: PageProps) {
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-12 sm:py-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-            <div className="hero-enter-media relative aspect-square max-h-[440px] overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] lg:max-h-none">
-              <Image
-                src={product.image}
-                alt={product.name}
-                fill
-                className="object-contain p-6"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority
-              />
-            </div>
+            <ProductGallery
+              name={product.name}
+              image={product.image}
+              gallery={product.gallery}
+            />
             <div className="hero-enter hero-enter-d1">
               <p className="text-sm text-[var(--ink-soft)]">{product.category}</p>
               <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-4xl">
@@ -123,6 +119,13 @@ export default async function ProductPage({ params }: PageProps) {
                 </p>
               ) : null}
               <p className="mt-6 text-sm leading-relaxed text-[var(--ink-soft)]">{product.fullDescription}</p>
+              {product.slug === ksoProductSlug ? (
+                <p className="mt-4 text-sm">
+                  <Link href="/kso" className="font-semibold text-ink-accent underline-offset-4 hover:underline">
+                    Подробнее о КСО — лендинг самообслуживания
+                  </Link>
+                </p>
+              ) : null}
               {seo?.partnerIncludes?.length ? (
                 <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-4">
                   <h2 className="font-display text-sm font-semibold text-[var(--ink)]">

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
     default: siteConfig.seo.defaultTitle,
-    template: `%s · ${siteConfig.siteName}`,
+    template: `%s — ${siteConfig.siteName}`,
   },
   description: siteConfig.seo.defaultDescription,
   keywords: [...siteConfig.seo.keywords],

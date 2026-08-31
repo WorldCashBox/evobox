@@ -43,7 +43,7 @@ export function FnReplacementExtras() {
           <Link href="/catalog/fn-15" className="font-medium text-ink-accent underline-offset-4 hover:underline">
             15 месяцев
           </Link>
-          {" · "}
+          {" / "}
           <Link href="/catalog/fn-36" className="font-medium text-ink-accent underline-offset-4 hover:underline">
             36 месяцев
           </Link>

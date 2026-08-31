@@ -6,8 +6,8 @@ import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 
 /**
- * Dense mid-page beat: dark-stage product shot + active promo.
- * Uses hero cutout already composited on brand ink — no white studio plate.
+ * Dense mid-page beat: cutout flush on black + active promo.
+ * Same black as the PNG — no plate/frame; edge fade softens the cropped wrist.
  */
 export async function HomeSpotlightSection() {
   const promo = (await getActivePromotions())[0];
@@ -19,16 +19,24 @@ export async function HomeSpotlightSection() {
     <section className="bg-[var(--paper)] py-16 sm:py-20">
       <Container>
         <Reveal>
-          <div className="grid items-stretch overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--ink)] lg:grid-cols-12">
-            <div className="group relative min-h-[280px] overflow-hidden bg-[var(--ink)] lg:col-span-7 lg:min-h-[420px]">
+          <div className="grid items-stretch overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-black lg:grid-cols-12">
+            <div className="relative min-h-[280px] overflow-hidden bg-black lg:col-span-7 lg:min-h-[420px]">
               <Image
                 src="/images/hero-evotor-6.png"
                 alt={product.name}
                 fill
-                className="card-media-zoom object-contain object-center p-4 sm:p-8"
+                className="card-media-zoom scale-[1.06] object-cover object-[42%_55%]"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 quality={90}
                 priority={false}
+              />
+              <div
+                className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black to-transparent lg:w-[18%]"
+                aria-hidden
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-black to-transparent"
+                aria-hidden
               />
             </div>
             <div className="flex flex-col justify-center px-6 py-10 sm:px-10 lg:col-span-5 lg:px-12 lg:py-14">

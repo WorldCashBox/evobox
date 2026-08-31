@@ -41,7 +41,7 @@ export default function TsPiotServicePage() {
   return (
     <>
       <PageHero
-        eyebrow="Услуга · закон и учёт"
+        eyebrow="Услуга — закон и учёт"
         title="ТС ПИоТ для касс Эвотор"
         description="Удалённо подключим и проверим разрешительный режим «Честный знак» — из Владивостока и для точек в любом городе."
       >

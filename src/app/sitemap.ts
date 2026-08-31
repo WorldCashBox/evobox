@@ -13,6 +13,7 @@ const base = (process.env.NEXT_PUBLIC_SITE_URL || siteConfig.domain).replace(/\/
 const staticRoutes = [
   "",
   "/catalog",
+  "/kso",
   "/promotions",
   "/offers",
   "/solutions",

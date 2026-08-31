@@ -29,7 +29,7 @@ export function Hero() {
               <BrandMark href={null} size="lg" className="text-white" />
             </div>
             <p className="hero-enter hero-enter-d1 mt-5 text-sm font-medium tracking-wide text-orange-100/80">
-              Партнёр Эвотор · техподдержка и услуги
+              Партнёр Эвотор — техподдержка и услуги
             </p>
             <h1 className="hero-enter-bold hero-enter-d2 mt-6 font-display text-balance text-[1.75rem] font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.85rem] xl:text-[3.15rem]">
               Техподдержка и{" "}

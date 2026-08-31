@@ -28,7 +28,7 @@ export function buildMetadata(override: {
   const url = `${baseUrl.replace(/\/$/, "")}${override.path || ""}`;
   const image = override.image ?? ogImageUrl();
   const ogType = override.type ?? "website";
-  // Avoid "… EVOBOX · EVOBOX" when the page title already includes the brand.
+  // Avoid "… EVOBOX — EVOBOX" when the page title already includes the brand.
   const titleAlreadyBranded = override.title
     .toLowerCase()
     .includes(siteConfig.siteName.toLowerCase());

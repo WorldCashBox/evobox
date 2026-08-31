@@ -9,6 +9,7 @@ export const mainNav = [
 
 /** Доп. ссылки в подвале / мобильном «Ещё» */
 export const secondaryNav = [
+  { href: "/kso", label: "КСО самообслуживание" },
   { href: "/offers", label: "Предложения" },
 ] as const;
 
