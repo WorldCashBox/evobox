@@ -47,6 +47,9 @@ set_env NEXT_PUBLIC_SITE_URL "https://evoboxvl.ru"
 set_env NEXT_PUBLIC_YANDEX_METRIKA_ID "110560113"
 set_env YANDEX_WEBMASTER_VERIFICATION "3697b590ffb8ed6b"
 set_env NEXT_PUBLIC_GA_MEASUREMENT_ID "G-M4Z2M91TCD"
+# Эва → тот же Ollama-VPS, что у digital (firewall: открыть 11434 для IP этого сервера)
+set_env OLLAMA_URL "http://155.212.132.213:11434"
+set_env OLLAMA_MODEL "qwen2.5:3b"
 
 if [ -n "${SBIS_LOGIN:-}" ] && [ -n "${SBIS_PASSWORD:-}" ]; then
   echo "==> Upsert SBIS CRM env"

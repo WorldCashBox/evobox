@@ -66,6 +66,10 @@ docker compose up
 | `SMTP_FROM` | Адрес отправителя (если пусто — используется `SMTP_USER`) |
 | `SBIS_ENABLED` | `true` для будущей отправки в SBIS (сейчас заглушка) |
 | `SBIS_API_URL`, `SBIS_API_KEY` | Зарезервировано под API SBIS |
+| `OLLAMA_URL` | URL Ollama для чата Эвы (как у digital: `http://155.212.132.213:11434`). Без неё — только FAQ |
+| `OLLAMA_MODEL` | Модель (по умолчанию `qwen2.5:3b`) |
+
+На Ollama-VPS разрешите TCP **11434** с IP сервера evobox (`159.194.200.140`). Без доступа к Ollama чат отвечает по FAQ.
 
 Без настроенного SMTP API заявок вернёт ошибку с понятным текстом — формы при этом уже ходят в `POST /api/leads`.
 
@@ -75,7 +79,7 @@ docker compose up
 - **Навигация** — `src/data/navigation.ts`
 - **Каталог товаров** — `src/data/products.imported.json`; подхватывается в `src/data/products.ts`
 - **Акции / предложения / решения / сервисы** — `src/data/promotions.ts`, `offers.ts`, `solutions.ts`, `services.ts`
-- **Ассистент Эва** — `src/components/eva/EvaAssistant.tsx`, FAQ в `src/data/eva.ts`
+- **Ассистент Эва** — `src/components/eva/EvaAssistant.tsx`; FAQ — `src/data/assistant/faq.json`; чат API — `src/app/api/assistant/` + `src/lib/assistant/` (FAQ + Ollama). Мастер подбора — `src/data/eva.ts`
 - **Новости (seed)** — `src/data/news-seed.ts`; runtime-статьи — Content Hub → `data/articles`
 - **Услуги партнёра (блок на главной)** — `src/data/partner-services.ts`
 - **Нормализация/парсинг при импорте с evotor.ru** — `src/lib/evotor/` + `npm run import:products`

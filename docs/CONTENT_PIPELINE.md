@@ -7,7 +7,7 @@
 - `src/app/**` страницы и layout (кроме publish API — см. ниже)
 - `src/components/**` UI, секции, Эва, формы
 - `src/app/globals.css`, токены, шрифты
-- `src/data/promotions.ts`, `offers.ts`, `solutions.ts`, `services.ts`, `eva.ts`, `navigation.ts`, `site.ts` (контакты/SEO)
+- `src/data/promotions.ts`, `offers.ts`, `solutions.ts`, `services.ts`, `eva.ts` (мастер подбора), `assistant/faq.json` (чат Эвы), `navigation.ts`, `site.ts` (контакты/SEO)
 - `src/data/news-seed.ts` — только seed; боевые статьи живут в Hub → `data/articles/`
 - `public/images/**` (кроме массовой перезаписи product images ботом — пока бот картинки почти не качает)
 

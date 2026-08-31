@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
-import { businessTypes, evaFaq, matchEvaFaq } from "@/data/eva";
+import { businessTypes } from "@/data/eva";
+import assistantFaq from "@/data/assistant/faq.json";
 import { formatProductPrice, getProductBySlug as getSeedProduct } from "@/data/products";
 import { trackEvaLead } from "@/lib/yandex-metrika";
 import { Button } from "@/components/ui/button";
@@ -15,7 +16,7 @@ import { cn } from "@/lib/utils/cn";
 
 type Step = "welcome" | "business" | "needs" | "result" | "chat";
 
-type ChatMsg = { role: "eva" | "user"; text: string };
+type ChatMsg = { role: "eva" | "user"; text: string; isError?: boolean };
 
 type CatalogProduct = {
   id: string;
@@ -29,6 +30,8 @@ type CatalogProduct = {
   priceNote?: string;
 };
 
+type Suggestion = { id: string; label: string };
+
 const NEED_OPTIONS = [
   { id: "marking", label: "Маркировка / ЕГАИС" },
   { id: "acquiring", label: "Эквайринг и СБП" },
@@ -37,6 +40,12 @@ const NEED_OPTIONS = [
   { id: "start", label: "Старт под ключ" },
 ] as const;
 
+const WELCOME_CHIPS = assistantFaq.entries.filter((e) => e.id !== "fallback").slice(0, 4);
+
+const DEFAULT_WELCOME =
+  assistantFaq.welcome ||
+  "Я Эва. Помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор.";
+
 export function EvaAssistant() {
   const { isOpen, skipWelcome, closeEva, openEva } = useEva();
   const { openModal } = useLeadModal();
@@ -44,10 +53,12 @@ export function EvaAssistant() {
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
   const [catalog, setCatalog] = useState<CatalogProduct[]>([]);
-  const [messages, setMessages] = useState<ChatMsg[]>([
-    { role: "eva", text: "Я Эва. Помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
-  ]);
+  const [messages, setMessages] = useState<ChatMsg[]>([{ role: "eva", text: DEFAULT_WELCOME }]);
   const [input, setInput] = useState("");
+  const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+  const [chatBusy, setChatBusy] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -67,6 +78,36 @@ export function EvaAssistant() {
       });
     return () => {
       cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (step !== "chat") return;
+    let cancelled = false;
+    fetch("/api/assistant/suggestions")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { welcome?: string; suggestions?: Suggestion[] } | null) => {
+        if (cancelled || !data) return;
+        if (data.welcome) {
+          setMessages((m) => (m.length === 1 && m[0]?.role === "eva" ? [{ role: "eva", text: data.welcome! }] : m));
+        }
+        if (data.suggestions?.length) setSuggestions(data.suggestions);
+      })
+      .catch(() => {
+        setSuggestions(WELCOME_CHIPS.map((e) => ({ id: e.id, label: e.label })));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [step]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, chatBusy, step]);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
     };
   }, []);
 
@@ -95,28 +136,88 @@ export function EvaAssistant() {
   }, [businessId, catalog]);
 
   function reset() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setChatBusy(false);
     setStep("welcome");
     setBusinessId(null);
     setNeeds([]);
-    setMessages([
-      { role: "eva", text: "Я Эва. Помогу подобрать кассу Эвотор. Спросите или пройдите короткий подбор." },
-    ]);
+    setMessages([{ role: "eva", text: DEFAULT_WELCOME }]);
     setInput("");
+    setSuggestions([]);
   }
 
   function toggleNeed(id: string) {
     setNeeds((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   }
 
-  function sendChat() {
-    const text = input.trim();
-    if (!text) return;
-    const faq = matchEvaFaq(text);
-    const answer =
-      faq?.answer ??
-      "Могу подсказать по моделям, ценам, ФН, регистрации и маркировке. Или давайте подберём кассу по вопросам.";
-    setMessages((m) => [...m, { role: "user", text }, { role: "eva", text: answer }]);
+  function historyForApi(msgs: ChatMsg[]): { role: "user" | "assistant"; content: string }[] {
+    return msgs
+      .filter((m) => !m.isError)
+      .map((m) => ({
+        role: m.role === "eva" ? ("assistant" as const) : ("user" as const),
+        content: m.text,
+      }))
+      .slice(-6);
+  }
+
+  async function askEva(text: string, priorMessages?: ChatMsg[]) {
+    const trimmed = text.trim();
+    if (!trimmed || chatBusy) return;
+
+    const prior = priorMessages ?? messages;
+    const nextMessages: ChatMsg[] = [...prior, { role: "user", text: trimmed }];
+    setMessages(nextMessages);
     setInput("");
+    setChatBusy(true);
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    try {
+      const res = await fetch("/api/assistant/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({
+          message: trimmed,
+          history: historyForApi(prior),
+        }),
+      });
+
+      const data = (await res.json().catch(() => null)) as { answer?: string; error?: string } | null;
+
+      if (!res.ok) {
+        throw new Error(data?.error || `Ошибка ${res.status}`);
+      }
+
+      const answer =
+        data?.answer?.trim() ||
+        "Не удалось получить ответ. Попробуйте ещё раз или оставьте заявку менеджеру.";
+
+      setMessages((m) => [...m, { role: "eva", text: answer }]);
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        setMessages((m) => [...m, { role: "eva", text: "Ответ остановлен." }]);
+      } else {
+        setMessages((m) => [
+          ...m,
+          {
+            role: "eva",
+            text: "Сейчас не могу ответить. Попробуйте ещё раз или оставьте заявку менеджеру.",
+            isError: true,
+          },
+        ]);
+      }
+    } finally {
+      setChatBusy(false);
+      if (abortRef.current === controller) abortRef.current = null;
+    }
+  }
+
+  function stopChat() {
+    abortRef.current?.abort();
   }
 
   function openLeadFromEva() {
@@ -124,6 +225,10 @@ export function EvaAssistant() {
     closeEva();
     openModal();
   }
+
+  const chips = suggestions.length
+    ? suggestions
+    : WELCOME_CHIPS.map((e) => ({ id: e.id, label: e.label }));
 
   return (
     <>
@@ -191,21 +296,19 @@ export function EvaAssistant() {
                 <div>
                   <p className="text-sm text-[var(--ink-soft)]">Частые вопросы</p>
                   <ul className="mt-2 overflow-hidden rounded-[var(--radius-md)] border border-[var(--line)]">
-                    {evaFaq.slice(0, 4).map((f) => (
-                      <li key={f.question} className="border-b border-[var(--line)] last:border-b-0">
+                    {WELCOME_CHIPS.map((f) => (
+                      <li key={f.id} className="border-b border-[var(--line)] last:border-b-0">
                         <button
                           type="button"
                           className="block w-full bg-[var(--paper)] px-3 py-3 text-left text-sm text-[var(--ink)] transition-colors hover:bg-[var(--paper-muted)]"
                           onClick={() => {
+                            const base: ChatMsg[] = [{ role: "eva", text: DEFAULT_WELCOME }];
                             setStep("chat");
-                            setMessages((m) => [
-                              ...m,
-                              { role: "user", text: f.question },
-                              { role: "eva", text: f.answer },
-                            ]);
+                            setMessages(base);
+                            void askEva(f.label, base);
                           }}
                         >
-                          {f.question}
+                          {f.label}
                         </button>
                       </li>
                     ))}
@@ -300,20 +403,48 @@ export function EvaAssistant() {
             )}
 
             {step === "chat" && (
-              <div className="space-y-2.5" aria-live="polite">
-                {messages.map((m, i) => (
-                  <div
-                    key={`${m.role}-${i}`}
-                    className={cn(
-                      "max-w-[90%] rounded-[var(--radius-md)] px-3 py-2 text-sm leading-relaxed",
-                      m.role === "eva"
-                        ? "bg-[var(--paper-muted)] text-[var(--ink)]"
-                        : "ml-auto bg-[var(--signal)] text-white",
-                    )}
-                  >
-                    {m.text}
+              <div className="space-y-3">
+                <div className="space-y-2.5" aria-live="polite">
+                  {messages.map((m, i) => (
+                    <div
+                      key={`${m.role}-${i}`}
+                      className={cn(
+                        "max-w-[90%] rounded-[var(--radius-md)] px-3 py-2 text-sm leading-relaxed",
+                        m.role === "eva"
+                          ? m.isError
+                            ? "bg-red-50 text-red-900"
+                            : "bg-[var(--paper-muted)] text-[var(--ink)]"
+                          : "ml-auto bg-[var(--signal)] text-white",
+                      )}
+                    >
+                      {m.text}
+                    </div>
+                  ))}
+                  {chatBusy ? (
+                    <div className="max-w-[90%] rounded-[var(--radius-md)] bg-[var(--paper-muted)] px-3 py-2 text-sm text-[var(--ink-soft)]">
+                      Эва печатает…
+                    </div>
+                  ) : null}
+                  <div ref={messagesEndRef} />
+                </div>
+
+                {!chatBusy && messages.filter((m) => m.role === "user").length === 0 ? (
+                  <div>
+                    <p className="text-xs text-[var(--ink-soft)]">Быстрые вопросы</p>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {chips.slice(0, 6).map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          className="rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1.5 text-left text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--paper-muted)]"
+                          onClick={() => void askEva(s.label)}
+                        >
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                ))}
+                ) : null}
               </div>
             )}
           </div>
@@ -324,7 +455,7 @@ export function EvaAssistant() {
                 className="flex gap-2"
                 onSubmit={(e) => {
                   e.preventDefault();
-                  sendChat();
+                  void askEva(input);
                 }}
               >
                 <label className="sr-only" htmlFor="eva-chat-input">
@@ -335,19 +466,35 @@ export function EvaAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ваш вопрос…"
-                  className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] px-3 text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                  disabled={chatBusy}
+                  className="min-h-11 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper)] px-3 text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)] focus-visible:ring-2 focus-visible:ring-[var(--signal)] disabled:opacity-60"
                 />
-                <Button type="submit" size="sm" className="min-h-11 shrink-0">
-                  Отправить
-                </Button>
+                {chatBusy ? (
+                  <Button type="button" size="sm" variant="outline" className="min-h-11 shrink-0" onClick={stopChat}>
+                    Стоп
+                  </Button>
+                ) : (
+                  <Button type="submit" size="sm" className="min-h-11 shrink-0" disabled={!input.trim()}>
+                    Отправить
+                  </Button>
+                )}
               </form>
-              <button
-                type="button"
-                className="mt-2 inline-flex min-h-11 items-center text-xs font-medium text-ink-accent underline-offset-4 hover:underline"
-                onClick={() => setStep("business")}
-              >
-                Или подобрать кассу по шагам
-              </button>
+              <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                <button
+                  type="button"
+                  className="inline-flex min-h-9 items-center text-xs font-medium text-ink-accent underline-offset-4 hover:underline"
+                  onClick={openLeadFromEva}
+                >
+                  Оставить заявку
+                </button>
+                <button
+                  type="button"
+                  className="inline-flex min-h-9 items-center text-xs font-medium text-[var(--ink-soft)] underline-offset-4 hover:underline"
+                  onClick={() => setStep("business")}
+                >
+                  Или подобрать кассу по шагам
+                </button>
+              </div>
             </div>
           ) : null}
         </DialogContent>
