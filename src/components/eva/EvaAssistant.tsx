@@ -259,7 +259,8 @@ export function EvaAssistant() {
           showCloseButton={false}
           motion="corner"
           className={cn(
-            "fixed bottom-5 right-5 left-auto top-auto z-[var(--z-eva)] flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-0",
+            // Keep default DialogContent z (modal+1): z-eva (90) sits under overlay (100) and blocks clicks.
+            "fixed bottom-5 right-5 left-auto top-auto flex h-[min(640px,calc(100vh-2.5rem))] w-[min(400px,calc(100vw-1.5rem))] max-w-none translate-x-0 translate-y-0 flex-col gap-0 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--line)] bg-[var(--paper)] p-0",
           )}
         >
           <div className="flex items-center justify-between border-b border-[var(--line)] bg-[var(--ink)] px-4 py-3 text-white">
