@@ -56,3 +56,5 @@ _*.py
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+public/images/kso/_bak/
