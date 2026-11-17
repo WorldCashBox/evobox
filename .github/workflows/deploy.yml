@@ -1,38 +1,55 @@
-name: Deploy to server
-
+name: Deploy EVOBOX
 on:
   push:
     branches: [main]
+    paths-ignore: ['docs/**', '*.md']
   workflow_dispatch:
-
 concurrency:
-  group: deploy-production
-  cancel-in-progress: true
-
+  group: evobox-production
+  cancel-in-progress: false
+permissions:
+  contents: read
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
-      - name: Deploy via SSH
-        uses: appleboy/ssh-action@v1.2.0
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          host: ${{ secrets.SSH_HOST }}
-          username: ${{ secrets.SSH_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          port: 22
-          command_timeout: 20m
-          script: |
-            set -euo pipefail
-            export SBIS_LOGIN="$(printf '%s' '${{ secrets.SBIS_LOGIN_B64 }}' | base64 -d)"
-            export SBIS_PASSWORD="$(printf '%s' '${{ secrets.SBIS_PASSWORD_B64 }}' | base64 -d)"
-            export SBIS_CRM_REGLEMENT_ID="${{ secrets.SBIS_CRM_REGLEMENT_ID }}"
-            export SBIS_ENABLED="${{ secrets.SBIS_ENABLED }}"
-            export SBIS_JSONRPC="${{ secrets.SBIS_JSONRPC }}"
-            : "${SBIS_ENABLED:=true}"
-            : "${SBIS_JSONRPC:=true}"
-            : "${SBIS_CRM_REGLEMENT_ID:=24517567}"
-            bash /home/evobox/scripts/deploy.sh
-
+          node-version: 22
+          cache: npm
+      - name: Build release
+        env:
+          SKIP_STANDALONE: '1'
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          npm prune --omit=dev
+          tar -czf /tmp/evobox-release.tar.gz .next node_modules public package.json package-lock.json next.config.mjs
+      - name: Configure SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/id_ed25519 ~/.ssh/known_hosts
+      - name: Transfer and install
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER: ${{ secrets.DEPLOY_USER }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          ssh -o StrictHostKeyChecking=yes "$USER@$HOST" "mkdir -m 700 /tmp/evobox-release-$SHA"
+          scp -o StrictHostKeyChecking=yes /tmp/evobox-release.tar.gz scripts/deploy-timeweb.sh "$USER@$HOST:/tmp/evobox-release-$SHA/"
+          ssh -o StrictHostKeyChecking=yes "$USER@$HOST" "bash /tmp/evobox-release-$SHA/deploy-timeweb.sh $SHA"
+      - name: External smoke tests
+        run: |
+          curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://evoboxvl.ru/
+          curl -fsS --retry 5 --retry-delay 5 -o /dev/null https://evoboxvl.ru/news
       - name: Trigger Hub article sync
         if: success()
         continue-on-error: true
