@@ -12,7 +12,8 @@ import { baseUrl } from "@/lib/seo";
 import { organizationJsonLd } from "@/lib/schema";
 import "./globals.css";
 
-const yandexVerification = process.env.YANDEX_WEBMASTER_VERIFICATION?.trim();
+const yandexVerification =
+  process.env.YANDEX_WEBMASTER_VERIFICATION?.trim() || "3697b590ffb8ed6b";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

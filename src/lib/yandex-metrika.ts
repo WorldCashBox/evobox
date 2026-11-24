@@ -4,9 +4,12 @@ export const METRIKA_GOALS = {
   EVA_LEAD: "eva_lead",
 } as const;
 
+const DEFAULT_METRIKA_COUNTER_ID = 110560113;
+
 export function getMetrikaCounterId(): number | null {
   const raw = process.env.NEXT_PUBLIC_YANDEX_METRIKA_ID;
-  if (!raw || !/^\d+$/.test(raw)) return null;
+  if (!raw) return DEFAULT_METRIKA_COUNTER_ID;
+  if (!/^\d+$/.test(raw)) return null;
   return Number(raw);
 }
 
