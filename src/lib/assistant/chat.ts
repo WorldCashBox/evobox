@@ -1,5 +1,6 @@
 import { FAQ_STRONG_SCORE, matchFaqMessage } from "@/lib/assistant/faq";
 import { buildKnowledgeBase } from "@/lib/assistant/knowledge";
+import { formatProductPrice, getCurrentProducts } from "@/lib/catalog";
 import { chatWithOllama, type ChatTurn } from "@/lib/assistant/ollama";
 import { SYSTEM_PROMPT, buildUserMessage, trimAssistantAnswer } from "@/lib/assistant/prompt";
 
@@ -34,16 +35,24 @@ export async function generateAssistantReply(
   history: ChatTurn[] = [],
 ): Promise<AssistantReply> {
   const faqHit = matchFaqMessage(message);
+  async function faqReply() {
+    if (faqHit.id !== "price" && faqHit.id !== "kso") return { id: faqHit.id, answer: faqHit.answer };
+    const products = (await getCurrentProducts()).filter(p => faqHit.id === "kso"
+      ? p.slug === "evotor-kso-kiosk"
+      : ["Смарт-терминалы", "Линейка Power"].includes(p.category));
+    const prices = products.map(p => p.name + " — " + formatProductPrice(p)).join(", ");
+    return { id: faqHit.id, answer: (prices ? prices + ". " : "") + "Уточните комплектацию и стоимость у менеджера." };
+  }
 
   if (faqHit.score >= FAQ_STRONG_SCORE) {
-    return { id: faqHit.id, answer: faqHit.answer };
+    return faqReply();
   }
 
   try {
     const answer = trimAssistantAnswer(
       await chatWithOllama({
         system: SYSTEM_PROMPT,
-        user: buildUserMessage(buildKnowledgeBase(), message),
+        user: buildUserMessage(await buildKnowledgeBase(), message),
         history,
       }),
     );
@@ -51,6 +60,6 @@ export async function generateAssistantReply(
     return { id: "llm", answer };
   } catch (error) {
     console.warn("Ollama unavailable, FAQ fallback:", error instanceof Error ? error.message : error);
-    return { id: faqHit.id, answer: faqHit.answer };
+    return faqReply();
   }
 }

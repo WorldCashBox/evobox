@@ -1,17 +1,17 @@
 import { siteConfig } from "@/data/site";
-import { formatProductPrice, getCurrentProducts } from "@/data/products";
-import { ksoContent } from "@/data/kso";
+import { formatProductPrice, getCurrentProducts } from "@/lib/catalog";
 
 /** Краткая база знаний для промпта Эвы (сервер). */
-export function buildKnowledgeBase(): string {
+export async function buildKnowledgeBase(): Promise<string> {
+  const current = await getCurrentProducts();
   const terminalCats = new Set(["Смарт-терминалы", "Линейка Power", "КСО"]);
-  const terminals = getCurrentProducts()
+  const terminals = current
     .filter((p) => terminalCats.has(p.category))
     .slice(0, 14)
     .map((p) => `- ${p.name}: ${formatProductPrice(p)}. ${p.shortDescription}`)
     .join("\n");
 
-  const accessories = getCurrentProducts()
+  const accessories = current
     .filter((p) => ["fn-15", "fn-36", "scanner-2d", "ofd-evotor", "marking-app"].includes(p.slug))
     .map((p) => `- ${p.name}: ${formatProductPrice(p)}`)
     .join("\n");
@@ -29,7 +29,6 @@ export function buildKnowledgeBase(): string {
     "ФН, ОФД, сканеры, маркировка:",
     accessories || "- ФН 15/36 мес., ОФД, 2D-сканер, приложения маркировки — в каталоге",
     "",
-    `КСО Киоск: от ${ksoContent.priceFromRub.toLocaleString("ru-RU")} ₽. ${ksoContent.hero.subtitle}`,
     "Страница КСО: /kso",
     "",
     "Услуги: подбор и продажа Эвотор, регистрация/перерегистрация ККТ в ФНС, подключение ОФД, маркировка Честный ЗНАК, техподдержка, ТС ПИоТ, замена ФН, обучение, рассрочка/аренда/трейд-ин.",

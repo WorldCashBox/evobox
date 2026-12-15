@@ -215,3 +215,5 @@ function FilterPill({
     </Link>
   );
 }
+
+export const dynamic = 'force-dynamic';

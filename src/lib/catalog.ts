@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "fs/promises";
 import path from "path";
 import type { Product, ProductSpec, ProductStatus } from "@/types/product";
 import seedImported from "@/data/products.imported.json";
+import { published } from "./cms-catalog";
 
 const CATALOG_DIR = path.join(process.cwd(), "data");
 const CATALOG_FILE = path.join(CATALOG_DIR, "catalog.json");
@@ -70,6 +71,10 @@ async function readRuntimeCatalog(): Promise<Product[] | null> {
 
 /** Seed + runtime overrides (runtime wins by slug). */
 export async function listProducts(): Promise<Product[]> {
+  return (await published()) ?? localProducts();
+}
+
+async function localProducts(): Promise<Product[]> {
   const bySlug = new Map<string, Product>();
   for (const p of seedProducts()) {
     bySlug.set(p.slug, p);
@@ -143,7 +148,7 @@ export async function getLandingEquipment(): Promise<Product[]> {
     "evotor-power-pos-base",
   ];
   const products = await listProducts();
-  return order.map((id) => products.find((p) => p.id === id)).filter(Boolean) as Product[];
+  return order.map((id) => products.find((p) => p.id === id && p.status === "current")).filter(Boolean) as Product[];
 }
 
 export async function getRelatedProducts(product: Product, limit = 3): Promise<Product[]> {
@@ -272,7 +277,7 @@ export async function mergeCatalogPatches(body: unknown): Promise<CatalogMergeRe
   const patches = parsePatches(body);
   if (!patches) return null;
 
-  const products = await listProducts();
+  const products = await localProducts();
   const diff: CatalogMergeReport["diff"] = [];
   let changed = false;
 

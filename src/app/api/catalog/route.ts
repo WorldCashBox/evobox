@@ -11,6 +11,7 @@ export async function GET() {
     slug: p.slug,
     name: p.name,
     priceFromRub: p.priceFromRub,
+    priceNote: p.priceNote,
     status: p.status,
     category: p.category,
     image: p.image,

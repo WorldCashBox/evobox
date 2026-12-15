@@ -8,7 +8,7 @@ import { useEva } from "@/contexts/EvaContext";
 import { useLeadModal } from "@/contexts/LeadModalContext";
 import { businessTypes } from "@/data/eva";
 import assistantFaq from "@/data/assistant/faq.json";
-import { formatProductPrice, getProductBySlug as getSeedProduct } from "@/data/products";
+import { formatProductPrice } from "@/data/products";
 import { trackEvaLead } from "@/lib/yandex-metrika";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -53,7 +53,9 @@ export function EvaAssistant() {
   const [businessId, setBusinessId] = useState<string | null>(null);
   const [needs, setNeeds] = useState<string[]>([]);
   const [catalog, setCatalog] = useState<CatalogProduct[]>([]);
-  const [messages, setMessages] = useState<ChatMsg[]>([{ role: "eva", text: DEFAULT_WELCOME }]);
+  const [botName, setBotName] = useState("Эва");
+  const [welcome, setWelcome] = useState(DEFAULT_WELCOME);
+  const [messages, setMessages] = useState<ChatMsg[]>([{ role: "eva", text: welcome }]);
   const [input, setInput] = useState("");
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [chatBusy, setChatBusy] = useState(false);
@@ -82,13 +84,15 @@ export function EvaAssistant() {
   }, []);
 
   useEffect(() => {
-    if (step !== "chat") return;
+
     let cancelled = false;
     fetch("/api/assistant/suggestions")
       .then((r) => (r.ok ? r.json() : null))
-      .then((data: { welcome?: string; suggestions?: Suggestion[] } | null) => {
+      .then((data: { name?: string; welcome?: string; suggestions?: Suggestion[] } | null) => {
         if (cancelled || !data) return;
+        if (data.name) setBotName(data.name);
         if (data.welcome) {
+          setWelcome(data.welcome);
           setMessages((m) => (m.length === 1 && m[0]?.role === "eva" ? [{ role: "eva", text: data.welcome! }] : m));
         }
         if (data.suggestions?.length) setSuggestions(data.suggestions);
@@ -99,7 +103,7 @@ export function EvaAssistant() {
     return () => {
       cancelled = true;
     };
-  }, [step]);
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -115,23 +119,7 @@ export function EvaAssistant() {
     const bt = businessTypes.find((b) => b.id === businessId);
     const slugs = bt?.productSlugs ?? ["evotor-7-3", "evotor-6", "evotor-5i"];
     return slugs
-      .map((s) => {
-        const live = catalog.find((p) => p.slug === s);
-        if (live) return live;
-        const seed = getSeedProduct(s);
-        if (!seed) return null;
-        return {
-          id: seed.id,
-          slug: seed.slug,
-          name: seed.name,
-          priceFromRub: seed.priceFromRub,
-          status: seed.status,
-          category: seed.category,
-          image: seed.image,
-          shortDescription: seed.shortDescription,
-          priceNote: seed.priceNote,
-        } satisfies CatalogProduct;
-      })
+      .map((s) => catalog.find(p => p.slug === s && p.status === "current"))
       .filter((p): p is CatalogProduct => Boolean(p));
   }, [businessId, catalog]);
 
@@ -142,7 +130,7 @@ export function EvaAssistant() {
     setStep("welcome");
     setBusinessId(null);
     setNeeds([]);
-    setMessages([{ role: "eva", text: DEFAULT_WELCOME }]);
+    setMessages([{ role: "eva", text: welcome }]);
     setInput("");
     setSuggestions([]);
   }
@@ -243,7 +231,7 @@ export function EvaAssistant() {
         aria-haspopup="dialog"
         aria-expanded={isOpen}
       >
-        Эва
+        {botName}
       </button>
 
       <Dialog
@@ -269,7 +257,7 @@ export function EvaAssistant() {
                 Э
               </div>
               <div>
-                <DialogTitle className="font-display text-sm font-semibold text-white">Эва</DialogTitle>
+                <DialogTitle className="font-display text-sm font-semibold text-white">{botName}</DialogTitle>
                 <p className="text-xs text-white/65">Ассистент EVOBOX</p>
               </div>
             </div>
@@ -285,8 +273,7 @@ export function EvaAssistant() {
             {step === "welcome" && (
               <div className="space-y-4">
                 <p className="text-sm leading-relaxed text-[var(--ink-soft)]">
-                  Привет! Я <strong className="text-[var(--ink)]">Эва</strong>. Помогу подобрать кассу Эвотор
-                  под ваш бизнес во Владивостоке.
+                  {welcome}
                 </p>
                 <Button type="button" className="w-full" onClick={() => setStep("business")}>
                   Подобрать кассу
@@ -303,7 +290,7 @@ export function EvaAssistant() {
                           type="button"
                           className="block w-full bg-[var(--paper)] px-3 py-3 text-left text-sm text-[var(--ink)] transition-colors hover:bg-[var(--paper-muted)]"
                           onClick={() => {
-                            const base: ChatMsg[] = [{ role: "eva", text: DEFAULT_WELCOME }];
+                            const base: ChatMsg[] = [{ role: "eva", text: welcome }];
                             setStep("chat");
                             setMessages(base);
                             void askEva(f.label, base);
@@ -423,7 +410,7 @@ export function EvaAssistant() {
                   ))}
                   {chatBusy ? (
                     <div className="max-w-[90%] rounded-[var(--radius-md)] bg-[var(--paper-muted)] px-3 py-2 text-sm text-[var(--ink-soft)]">
-                      Эва печатает…
+                      {botName} печатает…
                     </div>
                   ) : null}
                   <div ref={messagesEndRef} />
@@ -452,6 +439,10 @@ export function EvaAssistant() {
 
           {step === "chat" ? (
             <div className="border-t border-[var(--line)] bg-[var(--paper)] p-3">
+              <p className="mb-2 text-xs">
+                Переписка может сохраняться и связываться с вашей заявкой.{" "}
+                <a className="underline" href="/privacy-policy" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a>
+              </p>
               <form
                 className="flex gap-2"
                 onSubmit={(e) => {
@@ -460,7 +451,7 @@ export function EvaAssistant() {
                 }}
               >
                 <label className="sr-only" htmlFor="eva-chat-input">
-                  Вопрос Эве
+                  Вопрос боту
                 </label>
                 <input
                   id="eva-chat-input"

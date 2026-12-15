@@ -1,3 +1,4 @@
+import { conversation, record } from "@/lib/sites";
 import { NextResponse } from "next/server";
 import { generateAssistantReply, sanitizeHistory } from "@/lib/assistant/chat";
 import { checkLeadRateLimit } from "@/lib/lead/rateLimit";
@@ -38,7 +39,9 @@ export async function POST(request: Request) {
   }
 
   try {
+    const conversationId = conversation(true);
     const reply = await generateAssistantReply(message, sanitizeHistory(data.history));
+    if (conversationId) await record("turns", { conversationId, message, answer: reply.answer });
     return NextResponse.json(reply);
   } catch (error) {
     console.error("Assistant chat error:", error);

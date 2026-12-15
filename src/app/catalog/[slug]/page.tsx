@@ -230,3 +230,5 @@ export default async function ProductPage({ params }: PageProps) {
     </>
   );
 }
+
+export const dynamic = 'force-dynamic';

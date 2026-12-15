@@ -1,3 +1,4 @@
+import { conversation, record } from "../sites";
 import type { SubmitLeadResult } from "@/types/lead";
 import { sendEmailLead } from "./sendEmailLead";
 import { sendSbisLead } from "./sendSbisLead";
@@ -60,6 +61,8 @@ export async function submitLead(raw: RawLeadBody): Promise<SubmitLeadResult> {
   const data: LeadApiInput = parsed.data;
   const sbisOn = process.env.SBIS_ENABLED === "true";
 
+  const { companyWebsite: _trap, ...fields } = data;
+  const conversationId = conversation();
   if (sbisOn) {
     const [emailResult, sbisResult] = await Promise.all([
       sendEmailLead(data),
@@ -76,7 +79,8 @@ export async function submitLead(raw: RawLeadBody): Promise<SubmitLeadResult> {
     const emailOk = emailResult.ok;
     const crmOk = sbisResult.ok;
 
-    if (emailOk || crmOk) {
+    const stored = await record("leads", { ...fields, conversationId, emailOk, crmOk });
+    if (emailOk || crmOk || stored) {
       return { ok: true, emailOk, crmOk };
     }
 
@@ -88,6 +92,8 @@ export async function submitLead(raw: RawLeadBody): Promise<SubmitLeadResult> {
   }
 
   const emailResult = await sendEmailLead(data);
+  const stored = await record("leads", { ...fields, conversationId, emailOk: emailResult.ok });
+  if (stored) return { ok: true, emailOk: emailResult.ok };
   if (!emailResult.ok) {
     return { ok: false, error: emailResult.error, code: "EMAIL" };
   }

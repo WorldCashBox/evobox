@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { getActivePromotions } from "@/lib/promotions";
-import { getProductBySlug } from "@/data/products";
+import { getCurrentProducts } from "@/lib/catalog";
 import { Container } from "@/components/layout/Container";
 import { Reveal } from "@/components/motion/Reveal";
 
@@ -11,7 +11,8 @@ import { Reveal } from "@/components/motion/Reveal";
  */
 export async function HomeSpotlightSection() {
   const promo = (await getActivePromotions())[0];
-  const product = getProductBySlug("evotor-6") ?? getProductBySlug("evotor-7-3");
+  const products = await getCurrentProducts();
+  const product = products.find(p => p.slug === "evotor-6") ?? products.find(p => p.slug === "evotor-7-3");
 
   if (!promo || !product) return null;
 
