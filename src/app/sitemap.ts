@@ -4,6 +4,8 @@ import { listProducts } from "@/lib/catalog";
 import { getActivePromotions } from "@/lib/promotions";
 import { offers } from "@/data/offers";
 import { solutions } from "@/data/solutions";
+import { cities, cityPath } from "@/data/geo";
+import { intentPath, seoIntents } from "@/data/seo-intents";
 import { siteConfig } from "@/data/site";
 
 export const revalidate = BLOG_REVALIDATE_SECONDS;
@@ -21,6 +23,8 @@ const staticRoutes = [
   "/services/ts-piot",
   "/news",
   "/contacts",
+  "/kassy-evotor",
+  "/kupit",
   "/privacy-policy",
   "/personal-data",
 ];
@@ -67,6 +71,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(a.publishedAt),
       changeFrequency: "monthly" as const,
       priority: 0.75,
+    })),
+    ...cities.map((city) => ({
+      url: `${base}${cityPath(city.slug)}`,
+      lastModified: new Date("2026-12-16"),
+      changeFrequency: "monthly" as const,
+      priority: city.presence === "office" ? 0.9 : city.presence === "visit" ? 0.7 : 0.55,
+    })),
+    ...seoIntents.map((intent) => ({
+      url: `${base}${intentPath(intent.slug)}`,
+      lastModified: new Date("2026-12-16"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
     })),
   ];
   return entries;

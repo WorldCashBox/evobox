@@ -93,6 +93,8 @@ type LeadFormProps = {
   productSlug?: string;
   /** Если не передан — берётся текущий путь */
   sourcePage?: string;
+  /** Город в заявке, если страница уже про конкретный город */
+  defaultCity?: string;
   title?: string;
   submitLabel?: string;
   redirectToThanks?: boolean;
@@ -107,6 +109,7 @@ function LeadFormInner({
   productName,
   productSlug,
   sourcePage: sourcePageProp,
+  defaultCity = "",
   title = "Оставить заявку",
   submitLabel = "Отправить",
   redirectToThanks = false,
@@ -143,7 +146,7 @@ function LeadFormInner({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
-      city: "",
+      city: defaultCity,
       phone: "",
       email: "",
       comment: "",
@@ -223,7 +226,7 @@ function LeadFormInner({
       setStatus("success");
       form.reset({
         name: "",
-        city: "",
+        city: defaultCity,
         phone: "",
         email: "",
         comment: "",

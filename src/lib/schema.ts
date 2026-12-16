@@ -33,10 +33,11 @@ export function organizationJsonLd() {
       latitude: map.lat,
       longitude: map.lng,
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Приморский край",
-    },
+    areaServed: [
+      { "@type": "City", name: "Владивосток" },
+      { "@type": "AdministrativeArea", name: "Приморский край" },
+      { "@type": "Country", name: "Россия" },
+    ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -167,6 +168,76 @@ export function howToJsonLdForArticle(slug: string): Record<string, unknown> | n
         text: "Снимите отчёт о регистрации/перерегистрации и тестовый чек. При ошибках обратитесь в EVOBOX.",
       },
     ],
+  };
+}
+
+export function jsonLdGraph(nodes: Record<string, unknown>[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": nodes,
+  };
+}
+
+export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.path === "/" ? baseUrl.replace(/\/$/, "") : abs(item.path),
+    })),
+  };
+}
+
+export function faqJsonLd(faq: { question: string; answer: string }[]) {
+  return {
+    "@type": "FAQPage",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+}
+
+export function cityServiceJsonLd(city: {
+  name: string;
+  inCity: string;
+  slug: string;
+  region: string;
+  scene: string;
+}) {
+  return {
+    "@type": "Service",
+    name: `Кассы Эвотор ${city.inCity}`,
+    serviceType: "Продажа и подключение онлайн-касс",
+    description: city.scene,
+    url: abs(`/kassy-evotor/${city.slug}`),
+    provider: { "@id": `${baseUrl.replace(/\/$/, "")}/#organization` },
+    areaServed: [
+      { "@type": "City", name: city.name },
+      { "@type": "AdministrativeArea", name: city.region },
+    ],
+  };
+}
+
+export function intentServiceJsonLd(intent: {
+  slug: string;
+  h1: string;
+  description: string;
+}) {
+  return {
+    "@type": "Service",
+    name: intent.h1,
+    serviceType: "Продажа и подключение онлайн-касс Эвотор",
+    description: intent.description,
+    url: abs(`/kupit/${intent.slug}`),
+    provider: { "@id": `${baseUrl.replace(/\/$/, "")}/#organization` },
+    areaServed: { "@type": "Country", name: "Россия" },
   };
 }
 
