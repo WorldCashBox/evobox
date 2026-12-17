@@ -36,6 +36,8 @@ async function post(raw, secret=key) {
   const autoRows = await catalog.listProducts();
   assert.equal(autoRows.length,1);
   assert.equal(autoRows[0].priceFromRub,12345);
+  assert.equal((await post(raw)).status,200);
+  assert.equal((await catalog.listProducts()).length,1);
   process.env.CMS_CATALOG_PUBLIC_RELEASE_ID=JSON.parse(updated).release_id;
   const rows=await catalog.listProducts();
   assert.equal(rows.length,1);

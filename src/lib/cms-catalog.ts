@@ -120,9 +120,16 @@ export async function receive(request: Request) {
   const ack = { release_id, manifest_checksum, applied_at, replay };
   await writeFile(tmp, JSON.stringify({ release_id, manifest_checksum, observed_at: applied_at }));
   await rename(tmp, path.join(dir, release_number.toString().padStart(16, "0") + ".ack"));
-  const pointerTmp = path.join(dir, randomUUID() + ".tmp");
-  await writeFile(pointerTmp, JSON.stringify({ release_id, release_number, manifest_checksum }));
-  await rename(pointerTmp, path.join(dir, "current.json"));
+  let promote = true;
+  try {
+    const current = JSON.parse(await readFile(path.join(dir, "current.json"), "utf8"));
+    promote = Number(current.release_number) <= release_number;
+  } catch { /* no public pointer yet */ }
+  if (promote) {
+    const pointerTmp = path.join(dir, randomUUID() + ".tmp");
+    await writeFile(pointerTmp, JSON.stringify({ release_id, release_number, manifest_checksum }));
+    await rename(pointerTmp, path.join(dir, "current.json"));
+  }
   return Response.json(ack);
 }
 
