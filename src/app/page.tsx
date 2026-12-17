@@ -5,6 +5,7 @@ import { EquipmentSection } from "@/components/sections/EquipmentSection";
 import { HomeTrustSection } from "@/components/sections/HomeTrustSection";
 import { CTASection } from "@/components/sections/CTASection";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { HomeReviews } from "@/components/maps/HomeReviews";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -31,6 +32,7 @@ export default function HomePage() {
       <HomeSpotlightSection />
       <EquipmentSection />
       <HomeTrustSection />
+      <HomeReviews />
       <CTASection />
       <ContactSection />
     </>

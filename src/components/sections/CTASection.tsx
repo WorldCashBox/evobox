@@ -6,7 +6,7 @@ import { LeadForm } from "@/components/ui/LeadForm";
 
 export function CTASection() {
   return (
-    <Section id={homeAnchors.leadForm} className="bg-[var(--paper)]">
+    <Section id={homeAnchors.leadForm} className="bg-[var(--paper)] pt-0 sm:pt-0">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
           <Reveal className="lg:col-span-5">

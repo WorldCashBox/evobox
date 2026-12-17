@@ -4,6 +4,7 @@ import { buildMetadata } from "@/lib/seo";
 import { formatPhoneHref } from "@/lib/utils/formatPhone";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/layout/Container";
+import { RatingBadges } from "@/components/maps/RatingBadges";
 import { YandexMapEmbed } from "@/components/maps/YandexMapEmbed";
 import { LeadForm } from "@/components/ui/LeadForm";
 
@@ -123,6 +124,13 @@ export default function ContactsPage() {
 
               <div className="mt-10">
                 <YandexMapEmbed title="Офис EVOBOX на карте" />
+              </div>
+
+              <div className="mt-10">
+                <h2 className="font-display text-lg font-semibold text-[var(--ink)]">Рейтинг</h2>
+                <div className="mt-4">
+                  <RatingBadges />
+                </div>
               </div>
             </div>
 
