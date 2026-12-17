@@ -123,7 +123,8 @@ export async function receive(request: Request) {
   let promote = true;
   try {
     const current = JSON.parse(await readFile(path.join(dir, "current.json"), "utf8"));
-    promote = Number(current.release_number) <= release_number;
+    const currentNumber = Number(current.release_number);
+    promote = !Number.isSafeInteger(currentNumber) || currentNumber <= release_number;
   } catch { /* no public pointer yet */ }
   if (promote) {
     const pointerTmp = path.join(dir, randomUUID() + ".tmp");
