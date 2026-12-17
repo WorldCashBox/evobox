@@ -72,7 +72,11 @@ function directory() {
 
 export async function published(): Promise<Product[] | null> {
   if (process.env.CMS_CATALOG_PUBLIC_RENDER_MODE !== "cms") return null;
-  const dir = directory();
+  let dir: string;
+  try { dir = directory(); } catch {
+    console.error("[catalog] Public catalog storage unavailable, using local catalog");
+    return null;
+  }
   const candidates: string[] = [];
   try {
     const pointer = JSON.parse(await readFile(path.join(dir, "current.json"), "utf8"));
