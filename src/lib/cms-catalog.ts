@@ -1,4 +1,4 @@
-﻿import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { link, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { z } from "zod";
@@ -72,15 +72,24 @@ function directory() {
 
 export async function published(): Promise<Product[] | null> {
   if (process.env.CMS_CATALOG_PUBLIC_RENDER_MODE !== "cms") return null;
+  const dir = directory();
+  const candidates: string[] = [];
   try {
-    const pin = z.string().uuid().parse(process.env.CMS_CATALOG_PUBLIC_RELEASE_ID);
-    const result = decode(await readFile(path.join(directory(), pin + ".json"), "utf8"));
-    if (result.data.release_id !== pin) throw Error();
-    return result.products;
-  } catch {
-    console.error("[catalog] Pinned release unavailable, using local catalog");
-    return null;
+    const pointer = JSON.parse(await readFile(path.join(dir, "current.json"), "utf8"));
+    candidates.push(z.string().uuid().parse(pointer.release_id));
+  } catch { /* use the configured release as a compatibility fallback */ }
+  try {
+    const configured = z.string().uuid().parse(process.env.CMS_CATALOG_PUBLIC_RELEASE_ID);
+    if (!candidates.includes(configured)) candidates.push(configured);
+  } catch { /* no configured fallback */ }
+  for (const releaseId of candidates) {
+    try {
+      const result = decode(await readFile(path.join(dir, releaseId + ".json"), "utf8"));
+      if (result.data.release_id === releaseId) return result.products;
+    } catch { /* try the next candidate */ }
   }
+  console.error("[catalog] Public release unavailable, using local catalog");
+  return null;
 }
 
 export async function receive(request: Request) {
@@ -111,6 +120,9 @@ export async function receive(request: Request) {
   const ack = { release_id, manifest_checksum, applied_at, replay };
   await writeFile(tmp, JSON.stringify({ release_id, manifest_checksum, observed_at: applied_at }));
   await rename(tmp, path.join(dir, release_number.toString().padStart(16, "0") + ".ack"));
+  const pointerTmp = path.join(dir, randomUUID() + ".tmp");
+  await writeFile(pointerTmp, JSON.stringify({ release_id, release_number, manifest_checksum }));
+  await rename(pointerTmp, path.join(dir, "current.json"));
   return Response.json(ack);
 }
 
