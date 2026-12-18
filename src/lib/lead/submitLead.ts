@@ -61,7 +61,8 @@ export async function submitLead(raw: RawLeadBody): Promise<SubmitLeadResult> {
   const data: LeadApiInput = parsed.data;
   const sbisOn = process.env.SBIS_ENABLED === "true";
 
-  const { companyWebsite: _trap, ...fields } = data;
+  const { companyWebsite, ...fields } = data;
+  void companyWebsite;
   const conversationId = conversation();
   if (sbisOn) {
     const [emailResult, sbisResult] = await Promise.all([

@@ -8,7 +8,7 @@ function abs(path: string): string {
 }
 
 export function organizationJsonLd() {
-  const { legal, phone, email, address, map } = siteConfig;
+  const { legal, phone, email, map } = siteConfig;
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",

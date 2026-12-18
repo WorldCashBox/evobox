@@ -292,7 +292,7 @@ function LeadFormInner({
     );
   }
 
-  const formDescription = useMemo(() => {
+  const formDescription = (() => {
     if (selectedService) {
       return "Оставьте контакты — перезвоним и согласуем сроки и формат работ.";
     }
@@ -303,7 +303,7 @@ function LeadFormInner({
       return "Перезвоним и ответим на ваш вопрос.";
     }
     return "Перезвоним и уточним детали по оборудованию Эвотор.";
-  }, [selectedService, sourcePage, resolvedFormType]);
+  })();
 
   const inputSm = compact ? "min-h-11 text-sm" : "";
   const labelSm = compact ? "text-xs" : "";

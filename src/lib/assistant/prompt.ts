@@ -37,7 +37,7 @@ ${question}
 
 export function trimAssistantAnswer(text: string): string {
   const maxChars = Number(process.env.ASSISTANT_MAX_CHARS ?? 420);
-  let cleaned = text
+  const cleaned = text
     .trim()
     .replace(/\*\*/g, "")
     .replace(/^#{1,6}\s+/gm, "")
