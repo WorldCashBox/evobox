@@ -1,3 +1,4 @@
+import path from "node:path";
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -8,6 +9,10 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  webpack(config) {
+    config.resolve.alias["@"] = path.resolve(process.cwd(), "src");
+    return config;
+  },
   experimental: {
     cpus: 1,
   },
