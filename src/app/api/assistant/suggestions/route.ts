@@ -1,6 +1,6 @@
-import { chatbotProfile } from "@/lib/sites";
+import { chatbotProfile } from "../../../../lib/sites";
 import { NextResponse } from "next/server";
-import { getSuggestions } from "@/lib/assistant/faq";
+import { getSuggestions } from "../../../../lib/assistant/faq";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

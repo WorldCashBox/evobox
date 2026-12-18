@@ -1,7 +1,7 @@
-import { conversation, record } from "@/lib/sites";
+import { conversation, record } from "../../../../lib/sites";
 import { NextResponse } from "next/server";
-import { generateAssistantReply, sanitizeHistory } from "@/lib/assistant/chat";
-import { checkLeadRateLimit } from "@/lib/lead/rateLimit";
+import { generateAssistantReply, sanitizeHistory } from "../../../../lib/assistant/chat";
+import { checkLeadRateLimit } from "../../../../lib/lead/rateLimit";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
