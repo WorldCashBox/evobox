@@ -1,4 +1,5 @@
 name: Deploy EVOBOX
+# Retry after the repository was made public.
 on:
   push:
     branches: [main]
