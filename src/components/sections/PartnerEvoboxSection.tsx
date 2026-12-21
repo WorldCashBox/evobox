@@ -19,7 +19,7 @@ export function PartnerEvoboxSection() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Почему выбирают EVOBOX</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Почему выбирают Эвобокс</h2>
             <p className="mt-4 text-slate-600">
               Мы не перепродаём «абстрактную автоматизацию» — продаём и внедряем оборудование и сервисы Эвотор, берём на
               себя рутину запуска и остаёмся на связи после старта.
@@ -36,7 +36,7 @@ export function PartnerEvoboxSection() {
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Button asChild variant="accent" size="lg">
-            <Link href={`/#${homeAnchors.leadForm}`}>Связаться с EVOBOX</Link>
+            <Link href={`/#${homeAnchors.leadForm}`}>Связаться с Эвобокс</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <Link href="/catalog">Смотреть каталог</Link>

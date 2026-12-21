@@ -9,11 +9,11 @@ import { YandexMapEmbed } from "@/components/maps/YandexMapEmbed";
 import { LeadForm } from "@/components/ui/LeadForm";
 
 export const metadata = buildMetadata({
-  title: "Контакты EVOBOX Владивосток — телефон и адрес Толстого 32а",
-  description: `Офис EVOBOX во Владивостоке: ${siteConfig.address}. Телефон ${siteConfig.phone}, email ${siteConfig.email}. Кассы Эвотор, регистрация ККТ и техподдержка.`,
+  title: "Контакты Эвобокс Владивосток — телефон и адрес Толстого 32а",
+  description: `Офис Эвобокс во Владивостоке: ${siteConfig.address}. Телефон ${siteConfig.phone}, email ${siteConfig.email}. Кассы Эвотор, регистрация ККТ и техподдержка.`,
   path: "/contacts",
   keywords: [
-    "контакты EVOBOX",
+    "контакты Эвобокс",
     "Эвотор Владивосток адрес",
     "WorldCashBox Толстого",
     "техподдержка Эвотор телефон",
@@ -25,7 +25,7 @@ export default function ContactsPage() {
     <>
       <PageHero
         eyebrow="Контакты"
-        title="Свяжитесь с EVOBOX"
+        title="Свяжитесь с Эвобокс"
         description="Позвоните, напишите или оставьте заявку на обратный звонок — ответим по кассам Эвотор во Владивостоке."
       />
       <section className="border-b border-[var(--line)] bg-[var(--paper)] py-14 sm:py-20">
@@ -82,7 +82,7 @@ export default function ContactsPage() {
                   <div>
                     <h3 className="font-display text-lg font-semibold text-[var(--ink)]">Юридическое лицо</h3>
                     <p className="mt-2 text-sm text-[var(--ink-soft)]">
-                      Бренд <strong className="text-[var(--ink)]">EVOBOX</strong> — направление{" "}
+                      Бренд <strong className="text-[var(--ink)]">Эвобокс</strong> — направление{" "}
                       {siteConfig.legal.brand} (
                       <a
                         href={siteConfig.parentSite}
@@ -123,7 +123,7 @@ export default function ContactsPage() {
               </div>
 
               <div className="mt-10">
-                <YandexMapEmbed title="Офис EVOBOX на карте" />
+                <YandexMapEmbed title="Офис Эвобокс на карте" />
               </div>
 
               <div className="mt-10">

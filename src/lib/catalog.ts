@@ -178,7 +178,7 @@ function productFromPatch(patch: CatalogPatch): Product | null {
   const category = (patch.category || "Смарт-терминалы").trim() || "Смарт-терминалы";
   const shortDescription =
     patch.shortDescription?.trim() ||
-    `${name} — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.`;
+    `${name} — оборудование Эвотор. Подбор и внедрение у партнёра Эвобокс во Владивостоке.`;
   const fullDescription =
     patch.fullDescription?.trim() ||
     `${name}. Цену и комплектацию сверяем с официальным прайсом Эвотор. Оставьте заявку — подскажем, подходит ли модель под вашу точку.`;
@@ -189,7 +189,7 @@ function productFromPatch(patch: CatalogPatch): Product | null {
   const highlights =
     patch.highlights && patch.highlights.length > 0
       ? patch.highlights
-      : ["Официальный прайс", "Подбор EVOBOX"];
+      : ["Официальный прайс", "Подбор Эвобокс"];
   const tags =
     patch.tags && patch.tags.length > 0 ? patch.tags : [category.toLowerCase(), patch.slug];
 

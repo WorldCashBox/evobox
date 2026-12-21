@@ -43,7 +43,7 @@ export function EvotorAdvantagesSection() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Преимущества Эвотор</h2>
           <p className="mt-3 text-slate-600">
-            Почему предприниматели выбирают экосистему Эвотор — и как EVOBOX помогает внедрить её под ключ.
+            Почему предприниматели выбирают экосистему Эвотор — и как Эвобокс помогает внедрить её под ключ.
           </p>
         </div>
         <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

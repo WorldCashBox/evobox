@@ -27,7 +27,7 @@ export function FnReplacementExtras() {
 
       <div>
         <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
-          Самостоятельно или с EVOBOX
+          Самостоятельно или с Эвобокс
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-[var(--ink-soft)]">
           Своими силами имеет смысл, если есть опыт закрытия архива и доступ в ЛК ФНС/ОФД. Если

@@ -7,7 +7,7 @@ export function RatingBadges() {
   return (
     <div className="flex flex-wrap items-center gap-3">
       <iframe
-        title="Рейтинг EVOBOX в 2ГИС"
+        title="Рейтинг Эвобокс в 2ГИС"
         src={twoGisSrc}
         width={150}
         height={50}
@@ -15,7 +15,7 @@ export function RatingBadges() {
         className="h-[50px] w-[150px] border-0"
       />
       <iframe
-        title="Рейтинг EVOBOX в Яндексе"
+        title="Рейтинг Эвобокс в Яндексе"
         src={yandexSrc}
         width={150}
         height={50}

@@ -22,7 +22,7 @@ const benefits = [
   {
     icon: ShieldCheck,
     title: "Официальный партнёр",
-    text: "Работаем от лица EVOBOX / WorldCashBox с понятными договорами и документами.",
+    text: "Работаем от лица Эвобокс / WorldCashBox с понятными договорами и документами.",
   },
 ];
 
@@ -30,7 +30,7 @@ export function HomeBenefitsSection() {
   return (
     <Section id={homeAnchors.benefits} className="bg-[var(--brand-dark)] text-white">
       <Container>
-        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Почему покупают у EVOBOX</h2>
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">Почему покупают у Эвобокс</h2>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {benefits.map((b) => (
             <div key={b.title}>

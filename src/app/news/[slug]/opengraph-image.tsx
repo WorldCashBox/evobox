@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/site";
 export const runtime = "nodejs";
 export const revalidate = BLOG_REVALIDATE_SECONDS;
 
-export const alt = "EVOBOX — новости и материалы";
+export const alt = "Эвобокс — новости и материалы";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,7 +59,7 @@ export default async function OgImage({ params }: OgProps) {
               borderRadius: 12,
             }}
           >
-            BOX
+            БОКС
           </div>
           <div
             style={{

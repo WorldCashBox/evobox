@@ -96,7 +96,7 @@ export function cityTitle(city: City): string {
 export function cityDescription(city: City): string {
   const tail =
     city.presence === "office"
-      ? "Офис EVOBOX: выдача, ФН и регистрация ККТ."
+      ? "Офис Эвобокс: выдача, ФН и регистрация ККТ."
       : "Доставка, ФН и удалённая регистрация ККТ. Офис во Владивостоке.";
   const text = `${city.scene} ${tail}`;
   if (text.length <= 170) return text;
@@ -113,7 +113,7 @@ export function cityParagraphs(city: City): string[] {
         : districtMeta[city.district].logistics;
 
   return [
-    `${city.scene} EVOBOX подберёт смарт-терминал Эвотор, фискальный накопитель и запустит онлайн-кассу ${city.inCity}.`,
+    `${city.scene} Эвобокс подберёт смарт-терминал Эвотор, фискальный накопитель и запустит онлайн-кассу ${city.inCity}.`,
     `${city.name} — ${city.inRegion}. ${where}`,
     profile.body,
     "В цену до оплаты входят модель, срок ФН и то, без чего точка не откроется: ОФД, сканер или эквайринг, если они нужны. Отдельной наценки за то, что офис на Дальнем Востоке, нет.",

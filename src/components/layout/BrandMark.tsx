@@ -24,15 +24,15 @@ export function BrandMark({ href = "/", className, size = "md", onClick }: Brand
         className,
       )}
     >
-      <span className="text-[var(--signal)]">EVO</span>
-      <span>BOX</span>
+      <span className="text-[var(--signal)]">ЭВО</span>
+      <span>БОКС</span>
     </span>
   );
 
   if (href === null) return inner;
 
   return (
-    <Link href={href} className="shrink-0" onClick={onClick} aria-label="EVOBOX — на главную">
+    <Link href={href} className="shrink-0" onClick={onClick} aria-label="Эвобокс — на главную">
       {inner}
     </Link>
   );

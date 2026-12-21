@@ -258,7 +258,7 @@ export function EvaAssistant() {
               </div>
               <div>
                 <DialogTitle className="font-display text-sm font-semibold text-white">{botName}</DialogTitle>
-                <p className="text-xs text-white/65">Ассистент EVOBOX</p>
+                <p className="text-xs text-white/65">Ассистент Эвобокс</p>
               </div>
             </div>
             <DialogClose

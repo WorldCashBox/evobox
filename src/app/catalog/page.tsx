@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils/cn";
 export const metadata = buildMetadata({
   title: "Каталог Эвотор Владивосток — кассы, ФН, ящики, сканеры",
   description:
-    "Каталог Эвотор от EVOBOX во Владивостоке: смарт-терминалы, ФН 15/36, денежные ящики, сканеры, весы, ОФД. Подбор комплекта и запуск под ключ.",
+    "Каталог Эвотор от Эвобокс во Владивостоке: смарт-терминалы, ФН 15/36, денежные ящики, сканеры, весы, ОФД. Подбор комплекта и запуск под ключ.",
   path: "/catalog",
   keywords: [
     "каталог Эвотор",
@@ -147,7 +147,7 @@ export default async function CatalogPage({ searchParams }: PageProps) {
           )}
           {current.length > 0 && (
             <p className="mt-8 text-center text-xs leading-relaxed text-[var(--ink-soft)]/70">
-              Цены «от» и комплектация — ориентир; итоговую стоимость уточнит менеджер EVOBOX.
+              Цены «от» и комплектация — ориентир; итоговую стоимость уточнит менеджер Эвобокс.
             </p>
           )}
         </Container>

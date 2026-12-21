@@ -12,8 +12,8 @@ import {
 import { formatKsoPrice } from "@/data/kso";
 
 export const metadata = buildMetadata({
-  title: "КСО Киоск Эвотор — касса самообслуживания | EVOBOX Владивосток",
-  description: `Касса самообслуживания Эвотор ${formatKsoPrice()}. EVOBOX во Владивостоке: подбор конфигурации, регистрация ККТ, эквайринг и запуск зоны без очереди.`,
+  title: "КСО Киоск Эвотор — касса самообслуживания | Эвобокс Владивосток",
+  description: `Касса самообслуживания Эвотор ${formatKsoPrice()}. Эвобокс во Владивостоке: подбор конфигурации, регистрация ККТ, эквайринг и запуск зоны без очереди.`,
   path: "/kso",
     image: "/images/kso/cropped/kiosk-front.jpg",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata = buildMetadata({
     "касса самообслуживания",
     "киоск самообслуживания",
     "КСО Владивосток",
-    "EVOBOX",
+    "Эвобокс",
   ],
 });
 

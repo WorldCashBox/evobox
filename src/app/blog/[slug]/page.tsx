@@ -145,7 +145,7 @@ export default async function ArticlePage({ params }: PageProps) {
         <Container className="max-w-xl">
           <h2 className="font-display text-xl font-semibold text-[var(--ink)]">Остались вопросы по теме?</h2>
           <p className="mt-2 text-sm text-[var(--ink-soft)]">
-            Опишите задачу — менеджер EVOBOX свяжется с вами. Или{" "}
+            Опишите задачу — менеджер Эвобокс свяжется с вами. Или{" "}
             <Link href="/catalog" className="font-medium text-ink-accent underline-offset-4 hover:underline">
               посмотрите каталог терминалов
             </Link>

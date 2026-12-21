@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
   const promo = await getPromotionBySlug(params.slug);
   if (!promo) return {};
   return buildMetadata({
-    title: `${promo.title} — акция EVOBOX`,
+    title: `${promo.title} — акция Эвобокс`,
     description: promo.description,
     path: `/promotions/${promo.slug}`,
   });

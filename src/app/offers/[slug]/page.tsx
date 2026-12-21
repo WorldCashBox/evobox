@@ -16,7 +16,7 @@ export function generateMetadata({ params }: Props) {
   const offer = getOfferBySlug(params.slug);
   if (!offer) return {};
   return buildMetadata({
-    title: `${offer.title} — EVOBOX`,
+    title: `${offer.title} — Эвобокс`,
     description: offer.description,
     path: `/offers/${offer.slug}`,
   });

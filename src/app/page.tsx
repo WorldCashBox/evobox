@@ -9,7 +9,7 @@ import { HomeReviews } from "@/components/maps/HomeReviews";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "EVOBOX — техподдержка Эвотор, ТС ПИоТ и кассы во Владивостоке",
+  title: "Эвобокс — техподдержка Эвотор, ТС ПИоТ и кассы во Владивостоке",
   description:
     "Партнёр Эвотор: удалённая техподдержка, настройка ТС ПИоТ и разрешительного режима, замена ФН, регистрация ККТ. Кассы и сервис — Владивосток и любой город.",
   path: "/",
@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
     "настройка ТС ПИоТ Эвотор",
     "купить Эвотор Владивосток",
     "замена ФН Эвотор",
-    "EVOBOX",
+    "Эвобокс",
     "партнёр Эвотор",
   ],
 });

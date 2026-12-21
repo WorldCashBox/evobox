@@ -117,7 +117,7 @@ function promotionFromPatch(patch: PromotionPatch): Promotion | null {
   if (!title) return null;
   const description =
     patch.description?.trim() ||
-    `${title}. Актуальные условия подтвердим на день заявки у партнёра EVOBOX.`;
+    `${title}. Актуальные условия подтвердим на день заявки у партнёра Эвобокс.`;
   const body =
     patch.body && patch.body.length > 0
       ? patch.body
@@ -127,7 +127,7 @@ function promotionFromPatch(patch: PromotionPatch): Promotion | null {
       ? patch.conditions
       : [
           "Условия и сроки зависят от актуальных предложений Эвотор.",
-          "Точные детали подтверждает менеджер EVOBOX.",
+          "Точные детали подтверждает менеджер Эвобокс.",
         ];
 
   return {

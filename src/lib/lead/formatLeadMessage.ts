@@ -11,7 +11,7 @@ const formTypeLabels: Record<LeadApiInput["formType"], string> = {
 export function formatLeadSubject(data: LeadApiInput): string {
   const type = formTypeLabels[data.formType];
   const extra = data.serviceTopic?.trim() || data.productName?.trim() || "";
-  return `[EVOBOX] ${type}${extra ? ` — ${extra}` : ""}`;
+  return `[Эвобокс] ${type}${extra ? ` — ${extra}` : ""}`;
 }
 
 export function formatLeadBody(data: LeadApiInput): string {

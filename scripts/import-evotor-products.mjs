@@ -125,7 +125,7 @@ function stubFromRow(row) {
     id: row.slug,
     slug: row.slug,
     name: row.name,
-    shortDescription: `${row.name} — оборудование Эвотор. Подбор и внедрение у партнёра EVOBOX во Владивостоке.`,
+    shortDescription: `${row.name} — оборудование Эвотор. Подбор и внедрение у партнёра Эвобокс во Владивостоке.`,
     fullDescription: `${row.name}. Цену и комплектацию сверяем с официальным прайсом Эвотор. Оставьте заявку — подскажем, подходит ли модель под вашу точку.`,
     image: row.image || "/images/products/evotor-6.jpg",
     priceFromRub: row.priceFromRub || 0,
@@ -134,7 +134,7 @@ function stubFromRow(row) {
     statusNote: row.discontinued ? "Снят с производства по данным производителя" : undefined,
     sourceUrl: row.sourceUrl,
     category: row.category,
-    highlights: ["Официальный прайс", "Подбор EVOBOX"],
+    highlights: ["Официальный прайс", "Подбор Эвобокс"],
     tags: [row.category.toLowerCase(), row.slug],
   };
 }

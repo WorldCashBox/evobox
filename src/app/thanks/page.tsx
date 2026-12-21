@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export const metadata = {
   ...buildMetadata({
     title: "Заявка отправлена",
-    description: "Спасибо за обращение в EVOBOX. Мы свяжемся с вами в ближайшее время.",
+    description: "Спасибо за обращение в Эвобокс. Мы свяжемся с вами в ближайшее время.",
     path: "/thanks",
   }),
   robots: { index: false, follow: true },

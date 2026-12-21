@@ -143,7 +143,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
         <Container className="max-w-xl">
           <h2 className="font-display text-xl font-semibold text-[var(--ink)]">Остались вопросы по теме?</h2>
           <p className="mt-2 text-sm text-[var(--ink-soft)]">
-            Опишите задачу — менеджер EVOBOX свяжется с вами.
+            Опишите задачу — менеджер Эвобокс свяжется с вами.
           </p>
           <LeadForm formType="consultation" className="mt-6" title="Задать вопрос" submitLabel="Отправить" />
         </Container>

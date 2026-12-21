@@ -25,7 +25,7 @@ export const serviceGroupOrder: ServiceGroup[] = [
   "payments",
 ];
 
-/** Единый каталог услуг EVOBOX (смысл с Evotorg, тексты под партнёра во Владивостоке) */
+/** Единый каталог услуг Эвобокс (смысл с Evotorg, тексты под партнёра во Владивостоке) */
 export const partnerServiceRows: PartnerServiceRow[] = [
   {
     slug: "selection",

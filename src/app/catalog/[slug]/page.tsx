@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: PageProps) {
   const title =
     seo?.title ??
     (isEvopointBlack
-      ? `${product.name} — купить в EVOBOX Владивосток`
+      ? `${product.name} — купить в Эвобокс Владивосток`
       : `${product.name} — купить во Владивостоке`);
   const description =
     seo?.descriptionTemplate(priceLabel) ??
     (isEvopointBlack
-      ? `${product.shortDescription} Официальный партнёр Эвотор EVOBOX во Владивостоке: поставка, подключение и сервис. Цена ${priceLabel}.`
-      : `${product.shortDescription} Цена ${priceLabel}. Купить во Владивостоке у партнёра EVOBOX — ФН, регистрация ККТ и запуск.`);
+      ? `${product.shortDescription} Официальный партнёр Эвотор Эвобокс во Владивостоке: поставка, подключение и сервис. Цена ${priceLabel}.`
+      : `${product.shortDescription} Цена ${priceLabel}. Купить во Владивостоке у партнёра Эвобокс — ФН, регистрация ККТ и запуск.`);
   return buildMetadata({
     title,
     description,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PageProps) {
       product.name,
       product.category,
       "купить Эвотор Владивосток",
-      "EVOBOX",
+      "Эвобокс",
       "Владивосток",
       ...(product.tags ?? []),
     ],
@@ -129,7 +129,7 @@ export default async function ProductPage({ params }: PageProps) {
               {seo?.partnerIncludes?.length ? (
                 <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-4">
                   <h2 className="font-display text-sm font-semibold text-[var(--ink)]">
-                    Что входит у EVOBOX во Владивостоке
+                    Что входит у Эвобокс во Владивостоке
                   </h2>
                   <ul className="mt-3 space-y-1.5">
                     {seo.partnerIncludes.map((item) => (
@@ -152,7 +152,7 @@ export default async function ProductPage({ params }: PageProps) {
                 </ul>
               ) : null}
               <p className="mt-4 text-xs text-[var(--ink-soft)]">
-                Актуальные цены и комплекты уточняйте у менеджера EVOBOX.
+                Актуальные цены и комплекты уточняйте у менеджера Эвобокс.
               </p>
               <h2 className="mt-8 font-display text-sm font-semibold text-[var(--ink)]">Характеристики</h2>
               <dl className="mt-3 divide-y divide-[var(--line)] border-t border-[var(--line)]">

@@ -19,7 +19,7 @@ export function generateMetadata({ params }: Props) {
   const solution = getSolutionBySlug(params.slug);
   if (!solution) return {};
   return buildMetadata({
-    title: `${solution.title} | EVOBOX Владивосток`,
+    title: `${solution.title} | Эвобокс Владивосток`,
     description: solution.description,
     path: `/solutions/${solution.slug}`,
     keywords: [
@@ -75,7 +75,7 @@ export default async function SolutionDetailPage({ params }: Props) {
 
             <div>
               <h2 className="font-display text-lg font-semibold text-[var(--ink)]">
-                Как внедряем с EVOBOX
+                Как внедряем с Эвобокс
               </h2>
               <ol className="mt-5 space-y-4">
                 {solution.steps.map((step, i) => (
