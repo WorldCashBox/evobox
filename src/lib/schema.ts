@@ -1,3 +1,4 @@
+import { availability } from "@/lib/availability";
 import type { Article } from "@/types/article";
 import type { Product } from "@/types/product";
 import { siteConfig } from "@/data/site";
@@ -258,10 +259,7 @@ export function productJsonLd(product: Product) {
       url: abs(`/catalog/${product.slug}`),
       priceCurrency: "RUB",
       price: price > 0 ? String(price) : undefined,
-      availability:
-        product.status === "discontinued"
-          ? "https://schema.org/Discontinued"
-          : "https://schema.org/InStock",
+      availability: availability(product).schema,
       seller: {
         "@type": "Organization",
         name: siteConfig.siteName,

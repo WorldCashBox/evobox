@@ -14,6 +14,9 @@ export type Product = {
   gallery?: string[];
   /** Минимальная цена «от N ₽» на момент наполнения каталога */
   priceFromRub: number;
+  stock?: number;
+  inStock?: boolean;
+  sales?: { backorder?: boolean; leadTime?: string; showQuantity?: boolean };
   priceNote?: string;
   specifications: ProductSpec[];
   status: ProductStatus;

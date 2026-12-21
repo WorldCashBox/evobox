@@ -1,5 +1,6 @@
 "use client";
 
+import { availability } from "@/lib/availability";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import type { Product } from "@/types/product";
@@ -8,6 +9,7 @@ import { LeadForm } from "@/components/ui/LeadForm";
 
 function ProductLeadSectionInner({ product }: { product: Product }) {
   const searchParams = useSearchParams();
+  const offer = availability(product);
   const consultation = searchParams.get("mode") === "consultation";
 
   return (
@@ -37,16 +39,16 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
         ) : (
           <>
             <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
-              Заявка на {product.name}
+              {offer.action} · {product.name}
             </h2>
             <p className="mt-2 text-sm text-[var(--ink-soft)]">
-              Уточним комплект, условия доставки и сроки запуска.
+              {offer.orderable ? "Уточним комплект, условия доставки и сроки запуска." : "Менеджер свяжется с вами и уточнит наличие и сроки поступления."}
             </p>
             <LeadForm
-              formType="product"
-              productName={product.name}
+              formType={offer.orderable ? "product" : "consultation"}
+              productName={offer.action + " · " + product.name}
               productSlug={product.slug}
-              title="Оставить заявку на этот товар"
+              title={offer.action}
               submitLabel="Отправить заявку"
               className="mt-6"
             />
@@ -55,12 +57,12 @@ function ProductLeadSectionInner({ product }: { product: Product }) {
         <p className="mt-8 text-center text-sm text-[var(--ink-soft)]">
           {consultation ? (
             <>
-              Нужна заявка на покупку?{" "}
+              Есть вопрос по товару?{" "}
               <a
                 href={`/catalog/${product.slug}?mode=product#lead-form`}
                 className="font-medium text-ink-accent underline-offset-4 hover:underline"
               >
-                Оформить заявку на товар
+                {offer.action}
               </a>
             </>
           ) : (

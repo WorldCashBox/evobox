@@ -1,3 +1,4 @@
+import { availability } from "@/lib/availability";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -42,11 +43,11 @@ export async function generateMetadata({ params }: PageProps) {
   const description =
     seo?.descriptionTemplate(priceLabel) ??
     (isEvopointBlack
-      ? `${product.shortDescription} Официальный партнёр Эвотор Эвобокс во Владивостоке: поставка, подключение и сервис. Цена ${priceLabel}.`
-      : `${product.shortDescription} Цена ${priceLabel}. Купить во Владивостоке у партнёра Эвобокс — ФН, регистрация ККТ и запуск.`);
+      ? `${product.shortDescription} Официальный партнёр Эвотор ??????? во Владивостоке: поставка, подключение и сервис. Цена ${priceLabel}.`
+      : `${product.name}. ${product.shortDescription} Цена ${priceLabel}. Условия подключения уточняйте в ??????? во Владивостоке.`);
   return buildMetadata({
-    title,
-    description,
+    title: availability(product).orderable ? title : product.name + " — EVOBOX Владивосток",
+    description: availability(product).orderable ? description : product.shortDescription + " " + availability(product).label + ".",
     path: `/catalog/${product.slug}`,
     image: product.image.startsWith("http")
       ? product.image
@@ -66,7 +67,8 @@ export default async function ProductPage({ params }: PageProps) {
   const product = await getProductBySlug(params.slug);
   if (!product) notFound();
 
-  const discontinued = product.status === "discontinued";
+  const discontinued = product.status !== "current";
+  const offer = availability(product);
   const related = await getRelatedProducts(product, 3);
   const seo = getProductSeoOverride(product.slug);
 
@@ -113,6 +115,7 @@ export default async function ProductPage({ params }: PageProps) {
               <p className="mt-4 font-display text-2xl font-bold text-ink-accent">
                 {formatProductPrice(product)}
               </p>
+              <p className="mt-3 break-words font-medium text-[var(--ink)]">{offer.label}</p>
               {product.statusNote ? (
                 <p className="mt-3 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] px-3 py-2 text-sm text-[var(--ink)]">
                   {product.statusNote}
@@ -129,7 +132,7 @@ export default async function ProductPage({ params }: PageProps) {
               {seo?.partnerIncludes?.length ? (
                 <div className="mt-6 rounded-[var(--radius-md)] border border-[var(--line)] bg-[var(--paper-muted)] p-4">
                   <h2 className="font-display text-sm font-semibold text-[var(--ink)]">
-                    Что входит у Эвобокс во Владивостоке
+                    {product.slug === "evotor-5-st" ? "Дополнительно к кассе без ФН" : "Что входит у ??????? во Владивостоке"}
                   </h2>
                   <ul className="mt-3 space-y-1.5">
                     {seo.partnerIncludes.map((item) => (
@@ -168,7 +171,7 @@ export default async function ProductPage({ params }: PageProps) {
                   <>
                     <Button asChild>
                       <Link href={`/catalog/${product.slug}?mode=product#lead-form`}>
-                        Оставить заявку на товар
+                        {offer.action}
                       </Link>
                     </Button>
                     <Button asChild variant="accent">
@@ -179,7 +182,7 @@ export default async function ProductPage({ params }: PageProps) {
                   </>
                 ) : (
                   <Button asChild>
-                    <Link href="/catalog/evotor-7-3">Перейти на Эвотор 7.3</Link>
+                    <Link href="#lead-form">Подобрать аналог</Link>
                   </Button>
                 )}
                 <Button asChild variant="secondary">
@@ -208,7 +211,7 @@ export default async function ProductPage({ params }: PageProps) {
 
       {!discontinued ? <ProductLeadSection product={product} /> : null}
       {discontinued ? (
-        <section className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-14">
+        <section id="lead-form" className="border-b border-[var(--line)] bg-[var(--paper-muted)] py-14">
           <Container className="max-w-xl">
             <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
               Помощь с заменой оборудования

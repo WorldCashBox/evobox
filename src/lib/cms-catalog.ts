@@ -10,6 +10,9 @@ const category = z.object({ id: z.string(), name: z.string().min(1) });
 const taxonomy = z.object({ categories: z.array(category.extend({ subcategories: z.array(category) })) });
 const product = z.object({
   id: z.string().min(1), name: z.string().min(1), description: z.string().min(1),
+  stock: z.number().nonnegative().optional(), inStock: z.boolean().optional(),
+  sales: z.object({ backorder: z.boolean().optional(), leadTime: z.string().max(80).optional(),
+    showQuantity: z.boolean().optional() }).strict().optional(),
   price: z.number().nonnegative().default(0), image, images: z.array(image).default([]),
   category: z.string(), subcategory: z.string().optional(), features: z.array(z.string()),
   specifications: z.record(z.string(), z.string()).default({}),
@@ -55,6 +58,7 @@ export function decode(raw: string) {
     return {
       ...extra, id: p.id, name: p.name, image: p.image, category: cat.name,
       ...(sub && { subcategory: sub.name }), fullDescription: p.description,
+      stock: p.stock, inStock: p.inStock, sales: p.sales,
       priceFromRub: p.price, highlights: p.features,
       ...((p.images.length || p.storefront.hasGallery) && { gallery: p.images }),
       specifications: labels.filter(k => Object.hasOwn(p.specifications, k))

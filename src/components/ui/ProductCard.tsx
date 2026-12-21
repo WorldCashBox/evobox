@@ -1,3 +1,4 @@
+import { availability } from "@/lib/availability";
 import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/product";
@@ -13,9 +14,10 @@ type ProductCardProps = {
 
 export function ProductCard({ product, featured = false }: ProductCardProps) {
   const priceLabel = formatProductPrice(product);
+  const offer = availability(product);
   const isDiscontinued = product.status === "discontinued";
   const detailHref = `/catalog/${product.slug}`;
-  const actionHref = isDiscontinued ? "/catalog/evotor-7-3" : `${detailHref}#lead-form`;
+  const actionHref = `${detailHref}#lead-form`;
 
   return (
     <article
@@ -77,10 +79,11 @@ export function ProductCard({ product, featured = false }: ProductCardProps) {
         >
           {priceLabel}
         </p>
+        {product.status === "current" && <p className="mt-2 break-words text-sm font-medium text-[var(--ink-soft)]">{offer.label}</p>}
         {product.statusNote ? <p className="mt-2 text-xs text-[var(--ink-soft)]">{product.statusNote}</p> : null}
         <div className={cn("mt-4 flex items-baseline gap-4", featured && "mt-6")}>
           <Link href={actionHref} className="text-sm font-semibold text-ink-accent hover:underline">
-            {isDiscontinued ? "Смотреть Эвотор 7.3" : "Оставить заявку"}
+            {offer.action}
           </Link>
           {!isDiscontinued ? (
             <Link href={detailHref} className="text-sm text-[var(--ink-soft)] hover:text-[var(--ink)]">
