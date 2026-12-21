@@ -7,6 +7,22 @@ app=/var/www/evobox
 backup=/root/backups/evobox-deploy-$(date -u +%Y%m%dT%H%M%SZ)-${sha:0:8}
 exec 9>/run/lock/wcb-evobox-deploy.lock
 flock -n 9 || exit 1
+# Failed deploys leave unpacked releases in /tmp. The current upload stays.
+for leftover in /tmp/evobox-release-*; do
+  [[ -d $leftover ]] || continue
+  [[ $leftover == "$release" ]] && continue
+  rm -rf -- "$leftover"
+done
+# Keep the two newest site backups; older copies are only for rollback.
+if [[ -d /root/backups ]]; then
+  mapfile -t old_backups < <(find /root/backups -mindepth 1 -maxdepth 1 -type d -name 'evobox-deploy-*' -printf '%T@\t%p\n' | sort -nr | awk -F '\t' 'NR>2 {print $2}')
+  for old in "${old_backups[@]:-}"; do
+    [[ -n ${old:-} ]] || continue
+    rm -rf -- "$old"
+  done
+fi
+echo "Disk after cleanup:"
+df -h /
 # Require headroom for backup and unpacking before touching running files.
 free_kb=$(df -Pk / | awk 'NR==2 {print $4}')
 (( free_kb >= 5242880 )) || { echo 'Less than 5 GiB free: refusing installation' >&2; exit 1; }
