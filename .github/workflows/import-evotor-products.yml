@@ -1,12 +1,14 @@
 name: Import Evotor products
 
 on:
-  # Catalog sync moved to Content Hub → POST /api/content/catalog
-  # Keep manual dispatch as emergency fallback.
+  schedule:
+    # Monday 08:00 Vladivostok (UTC+10)
+    - cron: "0 22 * * 0"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: import-evotor-products
@@ -15,7 +17,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,7 +27,7 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Scrape and merge prices
+      - name: Scrape Evotor cards and prices
         run: node scripts/import-evotor-products.mjs
 
       - name: Commit catalog updates
@@ -39,15 +41,20 @@ jobs:
           fi
           git config user.name "evobox-bot"
           git config user.email "bot@evoboxvl.ru"
-          git add src/data/products.imported.json src/data/import-diff.json
-          # debug dump can be large / noisy — keep only if useful locally
+          git add src/data/products.imported.json src/data/import-diff.json public/images/products
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          git commit -m "chore(catalog): sync Evotor prices from official site"
+          git commit -m "chore(catalog): sync Evotor products and prices"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
       - name: Push
         if: steps.commit.outputs.changed == 'true'
         run: git push origin HEAD:main
+
+      - name: Deploy catalog
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

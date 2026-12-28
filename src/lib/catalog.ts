@@ -69,9 +69,45 @@ async function readRuntimeCatalog(): Promise<Product[] | null> {
   }
 }
 
-/** Seed + runtime overrides (runtime wins by slug). */
+function isOfficialEvotorProduct(product: Product): boolean {
+  return /^https:\/\/evotor\.ru\/product\/[a-z0-9-]+\/?$/i.test(product.sourceUrl || "");
+}
+
+/** Weekly Evotor import writes prices and new cards into the seed catalog. */
+function applyEvotorSeed(products: Product[], seed: Product[]): Product[] {
+  const bySlug = new Map(products.map((product) => [product.slug, product]));
+  for (const item of seed) {
+    if (!isOfficialEvotorProduct(item)) continue;
+    const prev = bySlug.get(item.slug);
+    if (!prev) {
+      bySlug.set(item.slug, item);
+      continue;
+    }
+    bySlug.set(item.slug, {
+      ...prev,
+      priceFromRub: item.priceFromRub,
+      status: item.status,
+      statusNote: item.statusNote,
+      sourceUrl: item.sourceUrl,
+      image: item.image || prev.image,
+    });
+  }
+  return Array.from(bySlug.values());
+}
+
+/** CMS or local cards, then weekly Evotor prices and any new official cards. */
 export async function listProducts(): Promise<Product[]> {
-  return (await published()) ?? localProducts();
+  const seed = seedProducts();
+  const local = await localProducts();
+  const cms = await published();
+  const bySlug = new Map<string, Product>();
+  for (const product of cms ?? local) bySlug.set(product.slug, product);
+  if (cms) {
+    for (const product of local) {
+      if (!bySlug.has(product.slug)) bySlug.set(product.slug, product);
+    }
+  }
+  return applyEvotorSeed(Array.from(bySlug.values()), seed);
 }
 
 async function localProducts(): Promise<Product[]> {
