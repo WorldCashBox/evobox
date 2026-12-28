@@ -69,8 +69,14 @@ async function readRuntimeCatalog(): Promise<Product[] | null> {
   }
 }
 
+const HIDDEN_PRODUCT_SLUGS = new Set(["token-etsp2-0"]);
+
 function isOfficialEvotorProduct(product: Product): boolean {
   return /^https:\/\/evotor\.ru\/product\/[a-z0-9-]+\/?$/i.test(product.sourceUrl || "");
+}
+
+function visibleProducts(products: Product[]): Product[] {
+  return products.filter((product) => !HIDDEN_PRODUCT_SLUGS.has(product.slug));
 }
 
 /** Weekly Evotor import writes prices and new cards into the seed catalog. */
@@ -107,7 +113,7 @@ export async function listProducts(): Promise<Product[]> {
       if (!bySlug.has(product.slug)) bySlug.set(product.slug, product);
     }
   }
-  return applyEvotorSeed(Array.from(bySlug.values()), seed);
+  return visibleProducts(applyEvotorSeed(Array.from(bySlug.values()), seed));
 }
 
 async function localProducts(): Promise<Product[]> {

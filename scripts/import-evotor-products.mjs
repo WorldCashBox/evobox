@@ -46,6 +46,8 @@ const FALLBACK_SLUGS = [
   "power-pos-max",
 ];
 
+const EXCLUDED_SLUGS = new Set(["token-etsp2-0"]);
+
 const LOCAL_SLUG = {
   "power-st": "evotor-power-st",
   "power-fr": "evotor-power-fr",
@@ -214,7 +216,7 @@ async function discoverEvotorSlugs(existing) {
       const found = new Map();
       collectListingProducts(data?.result?.data, found);
       for (const slug of found.keys()) {
-        if (/^[a-z0-9-]+$/.test(slug)) slugs.add(slug);
+        if (/^[a-z0-9-]+$/.test(slug) && !EXCLUDED_SLUGS.has(slug)) slugs.add(slug);
       }
       console.error("listing", url, found.size);
     } catch (error) {
@@ -223,7 +225,7 @@ async function discoverEvotorSlugs(existing) {
     await sleep(250);
   }
 
-  return [...slugs];
+  return [...slugs].filter((slug) => !EXCLUDED_SLUGS.has(slug));
 }
 
 function specsFrom(product) {
@@ -369,6 +371,13 @@ async function mergeIntoImported(rows) {
   const diff = [];
   const images = [];
   let changed = false;
+
+  for (let i = imported.length - 1; i >= 0; i -= 1) {
+    if (!EXCLUDED_SLUGS.has(imported[i].slug)) continue;
+    diff.push({ slug: imported[i].slug, type: "removed" });
+    imported.splice(i, 1);
+    changed = true;
+  }
 
   for (const row of rows) {
     const idx = imported.findIndex((item) => item.slug === row.slug || item.sourceUrl === row.sourceUrl);
