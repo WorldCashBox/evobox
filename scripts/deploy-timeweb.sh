@@ -13,19 +13,33 @@ for leftover in /tmp/evobox-release-*; do
   [[ $leftover == "$release" ]] && continue
   rm -rf -- "$leftover"
 done
-# Keep the two newest site backups; older copies are only for rollback.
-if [[ -d /root/backups ]]; then
-  mapfile -t old_backups < <(find /root/backups -mindepth 1 -maxdepth 1 -type d -name 'evobox-deploy-*' -printf '%T@\t%p\n' | sort -nr | awk -F '\t' 'NR>2 {print $2}')
+prune_backups() {
+  local keep=$1
+  [[ -d /root/backups ]] || return 0
+  mapfile -t old_backups < <(find /root/backups -mindepth 1 -maxdepth 1 -type d -name 'evobox-deploy-*' -printf '%T@\t%p\n' | sort -nr | awk -F '\t' -v keep="$keep" 'NR>keep {print $2}')
   for old in "${old_backups[@]:-}"; do
     [[ -n ${old:-} ]] || continue
     rm -rf -- "$old"
   done
-fi
+}
+# Keep the two newest site backups; older copies are only for rollback.
+prune_backups 2
 echo "Disk after cleanup:"
 df -h /
 # Require headroom for backup and unpacking before touching running files.
 free_kb=$(df -Pk / | awk 'NR==2 {print $4}')
-(( free_kb >= 5242880 )) || { echo 'Less than 5 GiB free: refusing installation' >&2; exit 1; }
+if (( free_kb < 5242880 )); then
+  echo "Free space below 5 GiB; keeping one rollback backup."
+  prune_backups 1
+  echo "Disk after extra cleanup:"
+  df -h /
+  free_kb=$(df -Pk / | awk 'NR==2 {print $4}')
+fi
+if (( free_kb < 5242880 )); then
+  echo 'Less than 5 GiB free: refusing installation' >&2
+  rm -rf -- "$release"
+  exit 1
+fi
 umask 077
 mkdir -m 700 "$backup" "$release/new"
 cp -a "$app/.next" "$app/node_modules" "$app/public" "$app/data" "$app/package.json" "$app/package-lock.json" "$app/next.config.mjs" "$backup/"
